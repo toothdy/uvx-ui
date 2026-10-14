@@ -1,6 +1,6 @@
 # uvx-ui
 
-`uvx-ui` 是一个面向 [uni-app x](https://doc.dcloud.net.cn/uni-app-x/) 的跨平台 UI 组件库，使用 UTS 和 UVUE 编写，提供布局、表单、导航、数据展示和操作反馈等常用组件。
+`uvx-ui` 基于 [uni-app x](https://doc.dcloud.net.cn/uni-app-x/) 蒸汽模式（Vapor），原生渲染，无虚拟 DOM，一套代码同时运行于 Android、iOS、鸿蒙、H5 与微信小程序，组件丰富，开箱即用，提供布局、表单、导航、数据展示和操作反馈等常用丰富组件。
 
 - 官方文档：<https://www.uvxui.cn/>
 - 源码仓库：<https://gitee.com/toothdy/uvx-ui>
@@ -9,13 +9,12 @@
 
 - HBuilderX 3.9.0 及以上版本
 - uni-app x 5.21 及以上版本
-- Vue 3
 
-建议使用最新稳定版 HBuilderX。各组件的属性、事件和平台兼容性请查看[uvx-ui 官方文档](https://www.uvxui.cn/)。
+建议使用最新稳定版 HBuilderX。各组件的属性、事件和平台兼容性请查看[官方文档](https://www.uvxui.cn/)
 
 ## 安装
 
-访问 [uvx-ui 插件市场](https://ext.dcloud.net.cn/plugin?name=uvx-ui)，点击“使用 HBuilderX 导入插件”，选择目标 uni-app x 项目完成安装。如有依赖安装提示，请按照 HBuilderX 的提示一并安装。
+访问 [插件市场](https://ext.dcloud.net.cn/plugin?name=uvx-ui)，点击“使用 HBuilderX 导入插件”，选择目标 uni-app x 项目完成安装。如有依赖安装提示，请按照 HBuilderX 的提示一并安装。
 
 当前版本会读取项目根目录中的业务语言包，请同时准备：
 
@@ -100,4 +99,4 @@ const handleClick = () => {
 
 ## 更多用法
 
-请访问 [uvx-ui 官方文档](https://www.uvxui.cn/) 查看组件列表、API、示例和兼容性说明。
+请访问 [官方文档](https://www.uvxui.cn/) 查看组件列表、API、示例和兼容性说明。

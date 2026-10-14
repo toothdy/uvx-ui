@@ -56,7 +56,6 @@
 			class="uvx-text__value"
 			:class="[typeClass, linesClass]"
 			:style="valueStyle"
-			:max-lines="lines"
 		>{{ displayValue }}</text>
 		<!-- #endif -->
 
@@ -77,7 +76,9 @@
 			class="uvx-text__value"
 			:class="[typeClass, linesClass]"
 			:style="valueStyle"
+			// #ifdef APP
 			:max-lines="lines"
+			// #endif
 		>{{ displayValue }}</text>
 		<!-- #endif -->
 

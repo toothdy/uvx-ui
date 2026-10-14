@@ -1,16 +1,16 @@
 {
   "id": "uvx-ui",
-  "displayName": "uvx-ui",
+  "displayName": "uvx-ui  面向 Android、iOS、鸿蒙、H5和微信小程序的uni-app x UI组件库",
   "version": "1.0.0",
-  "description": "一个基于 uni-app x 的跨平台UI组件库",
+  "description": "一个基于 uni-app x 面向 Android、iOS、鸿蒙、H5 和微信小程序的跨平台UI组件库",
   "keywords": [
-    "uvx-ui,组件库,UI组件库"
+    "uvxui,uvui,uvx-ui,uv-ui,原生组件库,UI组件库,Vapor,蒸汽模式"
 ],
   "repository": "https://gitee.com/toothdy/uvx-ui",
   "engines": {
     "HBuilderX": "^3.9.0",
     "uni-app": "",
-    "uni-app-x": "^5.21"
+    "uni-app-x": "^5.31"
   },
   "dcloudext": {
     "type": "component-vue",
@@ -38,7 +38,6 @@
   },
   "uni_modules": {
     "dependencies": [
-      "lime-dayuts",
       "uvx-tools"
     ],
     "encrypt": [],

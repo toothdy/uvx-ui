@@ -4,7 +4,6 @@ dist/
 
 # 依赖目录
 node_modules/
-uni_modules/lime-dayuts/
 docs/
 
 # 日志文件

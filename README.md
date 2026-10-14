@@ -22,7 +22,6 @@
 | 环境 | 最低版本 | 说明 |
 | --- | --- | --- |
 | HBuilderX | 4.14 | 取依赖模块声明的最高要求 |
-| uni-app x | 4.74 | `lime-dayuts` 的最低要求 |
 | Vue | 3 | 项目使用 Vue 3 与组合式 API |
 
 建议使用最新稳定版 HBuilderX。不同发行目标还需要安装相应的模拟器、SDK 或开发者工具。
@@ -45,7 +44,6 @@ git clone https://gitee.com/toothdy/uvx-ui.git
 
 ```text
 uni_modules/
-├── lime-dayuts/
 ├── uvx-tools/
 └── uvx-ui/
 ```
@@ -138,7 +136,6 @@ const handleClick = () => {
 ├── pages/                      # 组件示例页面
 ├── static/                     # 图片与字体等静态资源
 ├── uni_modules/
-│   ├── lime-dayuts/            # 日期处理依赖
 │   ├── uvx-tools/              # 原生动画与系统能力
 │   └── uvx-ui/                 # 组件库源码
 ├── App.uvue                    # 应用入口与全局样式
