@@ -16,6 +16,18 @@ const data: GroupItem[] = [
 		groupName: '最新组件',
 		list: [
 			{
+				path: '/pages/data/barcode/barcode',
+				icon: 'color',
+				title: '条形码',
+				isNew: true,
+			},
+			{
+				path: '/pages/form/signature/signature',
+				icon: 'edit-pen',
+				title: '签名板',
+				isNew: true,
+			},
+			{
 				path: '/pages/layout/float-drawer/float-drawer',
 				icon: 'popup',
 				title: '浮动面板',
@@ -101,7 +113,7 @@ const data: GroupItem[] = [
 	{
 		groupName: '表单组件',
 		list: [
-			{
+						{
 				path: '/pages/form/form/form',
 				icon: 'form',
 				title: '表单',

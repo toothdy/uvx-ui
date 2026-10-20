@@ -191,6 +191,12 @@
 					"style": {
 						"navigationBarTitleText": "二维码"
 					}
+				},
+				{
+					"path": "barcode/barcode",
+					"style": {
+						"navigationBarTitleText": "条形码"
+					}
 				}
 			]
 		},
@@ -297,6 +303,12 @@
 					"path": "slider/slider",
 					"style": {
 						"navigationBarTitleText": "滑动选择器"
+					}
+				},
+				{
+					"path": "signature/signature",
+					"style": {
+						"navigationBarTitleText": "签名板"
 					}
 				},
 				{

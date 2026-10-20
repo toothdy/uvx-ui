@@ -12,6 +12,7 @@ docs/
 # 编辑器目录和文件
 # .vscode/
 .idea/
+.hbuilderv/
 *.suo
 *.ntvs*
 *.njsproj

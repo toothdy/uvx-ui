@@ -6,10 +6,9 @@
       :style="rootStyle"
    >
       <!-- 画布 -->
-      <canvas
+       <canvas
          v-if="matrix != null"
          :id="canvasId"
-         :canvas-id="canvasId"
          class="uvx-qrcode__canvas"
          :style="canvasStyle"
          @click="handleClick"
@@ -34,18 +33,13 @@
          :opacity="0.68"
          @click="handleCloseSaveTip"
       >
-         <view class="uvx-qrcode__save-content" @click.stop="()=>{}">
-            <slot name="h5save" :temp-file-path="tempFilePath">
-               <image class="uvx-qrcode__save-image" :src="tempFilePath"></image>
-               <text class="uvx-qrcode__save-text">{{ t("请长按二维码进行保存") }}</text>
-            </slot>
-            <uvx-icon
-               class="uvx-qrcode__save-close"
-               name="close"
-               color="#ffffff"
-               :size="24"
-               @click="handleCloseSaveTip"
-            ></uvx-icon>
+         <view class="uvx-qrcode__save-content">
+            <view class="uvx-qrcode__save-panel" @click.stop="()=>{}">
+               <slot name="h5save" :temp-file-path="tempFilePath">
+                  <image class="uvx-qrcode__save-image" :src="tempFilePath"></image>
+                  <text class="uvx-qrcode__save-text">{{ t("请长按二维码进行保存") }}</text>
+               </slot>
+            </view>
          </view>
       </uvx-overlay>
       <!-- #endif -->
@@ -121,6 +115,7 @@ const isMaking = ref(false);
 const isH5Save = ref(false);
 // 最近一次导出路径
 const tempFilePath = ref("");
+let context: CanvasRenderingContext2D | null = null;
 // 绘制令牌：重绘时递增，防止旧 logo 图片异步加载完成后覆盖新二维码
 let drawToken: number = 0;
 
@@ -177,13 +172,14 @@ const drawCanvas = (): void => {
       component,
       success: (canvasContext: CanvasContext): void => {
          drawToken = drawToken + 1;
-         const context = canvasContext.getContext("2d");
-         if (context == null) {
+         const currentContext = canvasContext.getContext("2d");
+         if (currentContext == null) {
             isMaking.value = false;
             emit("error", "canvas context is unavailable");
             return;
          }
-         const canvas = context.canvas;
+         context = currentContext;
+         const canvas = currentContext.canvas;
          const dpr = uni.getWindowInfo().pixelRatio;
          canvas.width = canvas.offsetWidth * dpr;
          canvas.height = canvas.offsetHeight * dpr;
@@ -196,13 +192,13 @@ const drawCanvas = (): void => {
          const areaColor = props.options.areaColor;
          if (areaColor != null && areaColor != "") {
             // 区域底色铺满整个画布，内容区再铺背景色
-            context.fillStyle = areaColor;
-            context.fillRect(0, 0, canvas.width, canvas.height);
-            context.fillStyle = background;
-            context.fillRect(marginPixels, marginPixels, canvasPixels - marginPixels * 2, canvasPixels - marginPixels * 2);
+            currentContext.fillStyle = areaColor;
+            currentContext.fillRect(0, 0, canvas.width, canvas.height);
+            currentContext.fillStyle = background;
+            currentContext.fillRect(marginPixels, marginPixels, canvasPixels - marginPixels * 2, canvasPixels - marginPixels * 2);
          } else {
-            context.fillStyle = background;
-            context.fillRect(0, 0, canvas.width, canvas.height);
+            currentContext.fillStyle = background;
+            currentContext.fillRect(0, 0, canvas.width, canvas.height);
          }
          if (cellPixels <= 0) {
             isMaking.value = false;
@@ -210,9 +206,9 @@ const drawCanvas = (): void => {
             return;
          }
          const moduleStyle = props.options.style;
-         context.fillStyle = foreground;
+         currentContext.fillStyle = foreground;
          // 所有模块累积到同一路径后一次性填充，绘制指令均为 W3C 标准方法
-         context.beginPath();
+         currentContext.beginPath();
          for (let row = 0; row < currentMatrix.size; row++) {
             for (let column = 0; column < currentMatrix.size; column++) {
                if (!currentMatrix.cells[row][column]) continue;
@@ -220,27 +216,27 @@ const drawCanvas = (): void => {
                const top = marginPixels + row * cellPixels;
                if (moduleStyle == "dot") {
                   const radius = cellPixels / 2;
-                  context.moveTo(left + cellPixels, top + radius);
-                  context.arc(left + radius, top + radius, radius, 0, Math.PI * 2, false);
-                  context.closePath();
+                   currentContext.moveTo(left + cellPixels, top + radius);
+                   currentContext.arc(left + radius, top + radius, radius, 0, Math.PI * 2, false);
+                   currentContext.closePath();
                } else if (moduleStyle == "round") {
                   const radius = cellPixels * 0.2;
-                  context.moveTo(left + radius, top);
-                  context.lineTo(left + cellPixels - radius, top);
-                  context.arcTo(left + cellPixels, top, left + cellPixels, top + radius, radius);
-                  context.lineTo(left + cellPixels, top + cellPixels - radius);
-                  context.arcTo(left + cellPixels, top + cellPixels, left + cellPixels - radius, top + cellPixels, radius);
-                  context.lineTo(left + radius, top + cellPixels);
-                  context.arcTo(left, top + cellPixels, left, top + cellPixels - radius, radius);
-                  context.lineTo(left, top + radius);
-                  context.arcTo(left, top, left + radius, top, radius);
-                  context.closePath();
-               } else {
-                  context.rect(left, top, cellPixels, cellPixels);
+                   currentContext.moveTo(left + radius, top);
+                   currentContext.lineTo(left + cellPixels - radius, top);
+                   currentContext.arcTo(left + cellPixels, top, left + cellPixels, top + radius, radius);
+                   currentContext.lineTo(left + cellPixels, top + cellPixels - radius);
+                   currentContext.arcTo(left + cellPixels, top + cellPixels, left + cellPixels - radius, top + cellPixels, radius);
+                   currentContext.lineTo(left + radius, top + cellPixels);
+                   currentContext.arcTo(left, top + cellPixels, left, top + cellPixels - radius, radius);
+                   currentContext.lineTo(left, top + radius);
+                   currentContext.arcTo(left, top, left + radius, top, radius);
+                   currentContext.closePath();
+                } else {
+                   currentContext.rect(left, top, cellPixels, cellPixels);
                }
             }
          }
-         context.fill();
+         currentContext.fill();
          const src = props.options.foregroundImageSrc;
          if (src != null && src != "") {
             // 默认占内容区四分之一并居中，所有逻辑像素乘 dpr 转为物理像素
@@ -259,18 +255,18 @@ const drawCanvas = (): void => {
             if (padRadius > padWidth / 2) padRadius = padWidth / 2;
             if (padRadius > padHeight / 2) padRadius = padHeight / 2;
             const padColor = props.options.foregroundImageBackgroundColor == null || props.options.foregroundImageBackgroundColor == "" ? "#FFFFFF" : props.options.foregroundImageBackgroundColor;
-            context.fillStyle = padColor;
+            currentContext.fillStyle = padColor;
             if (padRadius > 0) {
-               context.beginPath();
-               context.moveTo(padX + padRadius, padY);
-               context.arcTo(padX + padWidth, padY, padX + padWidth, padY + padHeight, padRadius);
-               context.arcTo(padX + padWidth, padY + padHeight, padX, padY + padHeight, padRadius);
-               context.arcTo(padX, padY + padHeight, padX, padY, padRadius);
-               context.arcTo(padX, padY, padX + padWidth, padY, padRadius);
-               context.closePath();
-               context.fill();
+               currentContext.beginPath();
+               currentContext.moveTo(padX + padRadius, padY);
+               currentContext.arcTo(padX + padWidth, padY, padX + padWidth, padY + padHeight, padRadius);
+               currentContext.arcTo(padX + padWidth, padY + padHeight, padX, padY + padHeight, padRadius);
+               currentContext.arcTo(padX, padY + padHeight, padX, padY, padRadius);
+               currentContext.arcTo(padX, padY, padX + padWidth, padY, padRadius);
+               currentContext.closePath();
+               currentContext.fill();
             } else {
-               context.fillRect(padX, padY, padWidth, padHeight);
+               currentContext.fillRect(padX, padY, padWidth, padHeight);
             }
             let clipRadius = logoRadius;
             if (clipRadius > logoWidth / 2) clipRadius = logoWidth / 2;
@@ -279,19 +275,19 @@ const drawCanvas = (): void => {
             const image = canvasContext.createImage();
             image.onload = (): void => {
                if (token != drawToken) return;
-               context.save();
+               currentContext.save();
                if (clipRadius > 0) {
-                  context.beginPath();
-                  context.moveTo(logoX + clipRadius, logoY);
-                  context.arcTo(logoX + logoWidth, logoY, logoX + logoWidth, logoY + logoHeight, clipRadius);
-                  context.arcTo(logoX + logoWidth, logoY + logoHeight, logoX, logoY + logoHeight, clipRadius);
-                  context.arcTo(logoX, logoY + logoHeight, logoX, logoY, clipRadius);
-                  context.arcTo(logoX, logoY, logoX + logoWidth, logoY, clipRadius);
-                  context.closePath();
-                  context.clip();
+                  currentContext.beginPath();
+                  currentContext.moveTo(logoX + clipRadius, logoY);
+                  currentContext.arcTo(logoX + logoWidth, logoY, logoX + logoWidth, logoY + logoHeight, clipRadius);
+                  currentContext.arcTo(logoX + logoWidth, logoY + logoHeight, logoX, logoY + logoHeight, clipRadius);
+                  currentContext.arcTo(logoX, logoY + logoHeight, logoX, logoY, clipRadius);
+                  currentContext.arcTo(logoX, logoY, logoX + logoWidth, logoY, clipRadius);
+                  currentContext.closePath();
+                  currentContext.clip();
                }
-               context.drawImage(image, logoX, logoY, logoWidth, logoHeight);
-               context.restore();
+               currentContext.drawImage(image, logoX, logoY, logoWidth, logoHeight);
+               currentContext.restore();
                isMaking.value = false;
                emit("complete");
             };
@@ -311,6 +307,7 @@ const drawCanvas = (): void => {
 /** 生成二维码。 */
 const make = (): void => {
    isMaking.value = true;
+   context = null;
    matrix.value = null;
    const value = getValue();
    if (value == "") {
@@ -353,9 +350,8 @@ const remake = (): void => {
 const handleExportSuccess = (path: string, shouldSave: boolean): void => {
    tempFilePath.value = path;
    // #ifdef WEB
-   isH5Save.value = props.h5SaveTip;
-   if (shouldSave) emit("save", path);
-   else emit("export", path);
+   if (shouldSave) isH5Save.value = props.h5SaveTip;
+   emit("export", path);
    return;
    // #endif
    // #ifndef WEB
@@ -385,7 +381,20 @@ const exportImage = (shouldSave: boolean): void => {
       emit("error", "make() has not completed");
       return;
    }
-   // #ifndef APP
+   // #ifdef WEB
+   if (context == null) {
+      emit("error", "canvas context is unavailable");
+      return;
+   }
+   const dataUrl = context!.canvas.toDataURL(props.fileType == "jpg" ? "image/jpeg" : "image/png");
+   if (dataUrl == "") {
+      emit("error", "canvas export returned an empty path");
+      return;
+   }
+   handleExportSuccess(dataUrl, shouldSave);
+   return;
+   // #endif
+   // #ifdef MP-WEIXIN
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       emit("error", "component is unavailable");
@@ -393,8 +402,13 @@ const exportImage = (shouldSave: boolean): void => {
    }
    uni.canvasToTempFilePath({
       canvasId,
+      canvas: context!.canvas,
       fileType: props.fileType,
       success: (result): void => {
+         if (result.tempFilePath == "") {
+            emit("error", "canvas export returned an empty path");
+            return;
+         }
          handleExportSuccess(result.tempFilePath, shouldSave);
       },
       fail: (result): void => {
@@ -403,6 +417,7 @@ const exportImage = (shouldSave: boolean): void => {
    }, component);
    return;
    // #endif
+   // #if APP-ANDROID || APP-IOS || APP-HARMONY
    const element = uni.getElementById(rootId);
    if (element == null) {
       emit("error", "root element is unavailable");
@@ -419,6 +434,7 @@ const exportImage = (shouldSave: boolean): void => {
          emit("error", err.errMsg);
       },
    });
+   // #endif
 };
 
 /** 导出二维码临时文件。 */
@@ -525,6 +541,13 @@ defineExpose({ make, remake, toTempFilePath, save, getInstance });
    height: 100%;
 }
 
+// Web 保存面板
+.uvx-qrcode__save-panel {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
 // 保存图片
 .uvx-qrcode__save-image {
    width: 512rpx;
@@ -540,9 +563,5 @@ defineExpose({ make, remake, toTempFilePath, save, getInstance });
    font-weight: 700;
 }
 
-// 保存提示关闭按钮
-.uvx-qrcode__save-close {
-   margin-top: 72rpx;
-}
 /* #endif */
 </style>

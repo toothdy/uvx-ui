@@ -1,0 +1,213 @@
+<template>
+   <uvx-page>
+      <view class="uvx-page-demo barcode-demo">
+         <!-- 基础使用 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="基本使用"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode value="UVX-2026-001" u-style="margin-bottom: 14px;"></uvx-barcode>
+            </view>
+         </view>
+
+         <!-- 自动选择编码集合 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="Code Set A / B / C"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode
+                  value="12345678901234567890"
+                  height="100"
+                  u-style="margin-bottom: 14px;"
+               ></uvx-barcode>
+               <uvx-barcode
+                  :value="controlValue"
+                  height="100"
+                  u-style="margin-bottom: 14px;"
+               ></uvx-barcode>
+            </view>
+         </view>
+
+         <!-- GS1-128 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="GS1-128"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode
+                  value="01069512345678921726123110ABC123{FNC1}211234"
+                  :gs1="true"
+                  :options="gs1Options"
+                  u-style="margin-bottom: 14px;"
+               ></uvx-barcode>
+            </view>
+         </view>
+
+         <!-- 自定义样式 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="自定义样式"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode
+                  value="CUSTOM-128"
+                  height="110"
+                  :options="customOptions"
+                  u-style="margin-bottom: 14px;"
+               ></uvx-barcode>
+               <uvx-barcode
+                  value="NO-TEXT-128"
+                  height="80"
+                  :options="hiddenTextOptions"
+                  u-style="margin-bottom: 14px;"
+               ></uvx-barcode>
+            </view>
+         </view>
+
+         <!-- 实例方法与导出 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="实例方法与导出"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode
+                  ref="barcodeRef"
+                  :value="manualValue"
+                  :auto="false"
+                  u-style="margin-bottom: 14px;"
+                  @complete="handleComplete"
+                  @error="handleError"
+                  @save="handleSaveSuccess"
+               ></uvx-barcode>
+               <view class="barcode-demo__actions">
+                  <uvx-button text="生成" size="small" u-style="margin: 0 8px 8px 0;" @click="handleMake"></uvx-button>
+                  <uvx-button text="重新生成" size="small" u-style="margin: 0 8px 8px 0;" @click="handleRemake"></uvx-button>
+                  <uvx-button text="保存" size="small" type="primary" u-style="margin: 0 0 8px 0;" @click="handleSave"></uvx-button>
+               </view>
+            </view>
+         </view>
+
+         <!-- 多实例 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="多实例"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content barcode-demo__content">
+               <uvx-barcode value="INSTANCE-A" height="90" u-style="margin-bottom: 14px;"></uvx-barcode>
+               <uvx-barcode value="INSTANCE-B" height="90" u-style="margin-bottom: 14px;"></uvx-barcode>
+            </view>
+         </view>
+      </view>
+   </uvx-page>
+</template>
+
+<script lang="uts" setup>
+import { verifyBarcodeVectors } from "@/uni_modules/uvx-ui/components/uvx-barcode/barcode.uts";
+
+// 包含 Code Set B 字符和 Code Set A 控制字符
+const controlValue = "ab\x01cd";
+// GS1 显示文本配置
+const gs1Options = ref({
+   displayText: "(01)06951234567892 (17)261231 (10)ABC123 (21)1234",
+   fontSize: 12,
+});
+// 自定义颜色配置
+const customOptions = ref({
+   foregroundColor: "#2979ff",
+   textColor: "#303133",
+   quietZone: 12,
+   displayText: "UVX CUSTOM BARCODE",
+});
+// 隐藏文本配置
+const hiddenTextOptions = ref({
+   showText: false,
+});
+// 手动条形码实例
+const barcodeRef = ref<UvxBarcodeComponentPublicInstance | null>(null);
+// 实例方法示例内容
+const manualValue = ref("MANUAL-2026-001");
+// 实例方法示例序号
+let manualIndex = 1;
+
+/**
+ * 生成条形码
+ * @returns null
+ */
+const handleMake = (): void => {
+   barcodeRef.value?.make();
+};
+
+/**
+ * 重新生成条形码
+ * @returns null
+ */
+const handleRemake = (): void => {
+   manualIndex++;
+   manualValue.value = "MANUAL-2026-" + manualIndex.toString().padStart(3, "0");
+   nextTick((): void => {
+      barcodeRef.value?.remake();
+   });
+};
+
+/**
+ * 保存条形码
+ * @returns null
+ */
+const handleSave = (): void => {
+   barcodeRef.value?.save();
+};
+
+/**
+ * 输出编码完成信息
+ * @returns null
+ */
+const handleComplete = (): void => {
+   const instance = barcodeRef.value?.getInstance();
+   if (instance != null) console.log("条形码码字", instance.result?.codewords);
+};
+
+/**
+ * 提示保存成功
+ * @param _tempFilePath 保存后的临时文件路径
+ * @returns null
+ */
+const handleSaveSuccess = (_tempFilePath: string): void => {
+   uni.showToast({ title: "保存成功", icon: "success" });
+};
+
+/**
+ * 提示操作失败
+ * @param message 错误信息
+ * @returns null
+ */
+const handleError = (message: string): void => {
+   console.error(message);
+   uni.showToast({ title: message, icon: "none" });
+};
+
+onMounted((): void => {
+   const failures = verifyBarcodeVectors();
+   if (failures.length > 0) console.error("CODE128 固定向量校验失败", failures);
+});
+</script>
+
+<style lang="scss" scoped>
+@import "@/common/demo.scss";
+
+// 示例内容
+.barcode-demo__content {
+   flex-direction: column;
+   align-items: flex-start;
+}
+
+// 操作按钮
+.barcode-demo__actions {
+   display: flex;
+   flex-direction: row;
+   flex-wrap: wrap;
+   margin-bottom: 6px;
+}
+
+</style>

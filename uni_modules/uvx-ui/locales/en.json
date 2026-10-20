@@ -59,5 +59,13 @@
 	["R", "R"],
 	["G", "G"],
 	["B", "B"],
-	["A", "A"]
+	["A", "A"],
+	["撤销", "Undo"],
+	["重做", "Redo"],
+	["画笔", "Pen"],
+	["橡皮", "Eraser"],
+	["颜色", "Color"],
+	["粗细", "Width"],
+	["清空", "Clear"],
+	["请长按条形码进行保存", "Press and hold the barcode to save"]
 ]

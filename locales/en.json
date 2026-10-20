@@ -83,5 +83,7 @@
 	["线条", "Line"],
 	["间隔槽", "Gap"],
 	["分割线", "Divider"],
-	["校验失败", "Validation failed"]
+	["校验失败", "Validation failed"],
+	["签名板", "Signature"],
+	["条形码", "Barcode"]
 ]

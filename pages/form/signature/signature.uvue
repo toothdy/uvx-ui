@@ -1,0 +1,207 @@
+<template>
+   <uvx-page>
+      <view class="uvx-page-demo signature-demo">
+         <!-- 基础使用 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text text="基础使用"></uvx-text>
+            </view>
+            <view class="signature-demo__content">
+               <uvx-signature
+                  ref="signatureRef"
+                  @ready="handleReady"
+                  @change="handleChange"
+                  @export="handleExport"
+                  @error="handleError"
+               ></uvx-signature>
+               <text class="signature-demo__status">{{ statusText }}</text>
+               <view class="signature-demo__actions">
+                  <uvx-button size="small" text="判空" @click="checkEmpty"></uvx-button>
+                  <uvx-button size="small" text="撤销" @click="handleUndo"></uvx-button>
+                  <uvx-button size="small" text="重做" @click="handleRedo"></uvx-button>
+                  <uvx-button size="small" text="清空" @click="handleClear"></uvx-button>
+                  <uvx-button type="primary" size="small" text="导出 PNG" @click="handleExportClick"></uvx-button>
+               </view>
+               <image
+                  v-if="tempFilePath != ''"
+                  class="signature-demo__preview"
+                  :src="tempFilePath"
+                  mode="widthFix"
+               ></image>
+            </view>
+         </view>
+
+         <!-- 自定义配置 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text text="自定义配置"></uvx-text>
+            </view>
+            <view class="signature-demo__content">
+               <uvx-signature
+                  height="200"
+                  background-color="#fff8ef"
+                  pen-color="#7c3aed"
+                  :pen-width="5"
+                  :eraser-width="24"
+                  :pen-colors="customColors"
+                  :pen-widths="customWidths"
+               ></uvx-signature>
+            </view>
+         </view>
+
+         <!-- 禁用状态 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text text="禁用状态"></uvx-text>
+            </view>
+            <view class="signature-demo__content">
+               <uvx-signature height="150" :disabled="true"></uvx-signature>
+            </view>
+         </view>
+
+         <!-- 隐藏工具栏与多实例 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text text="隐藏工具栏"></uvx-text>
+            </view>
+            <view class="signature-demo__content">
+               <uvx-signature height="150" :show-toolbar="false"></uvx-signature>
+            </view>
+         </view>
+      </view>
+   </uvx-page>
+</template>
+
+<script lang="uts" setup>
+import type { SignatureChangeEvent } from "@/uni_modules/uvx-ui/components/uvx-signature/types/index.uts";
+
+// 基础签名板实例
+const signatureRef = ref<UvxSignatureComponentPublicInstance | null>(null);
+// 签名状态文案
+const statusText = ref("等待初始化");
+// 导出图片路径
+const tempFilePath = ref("");
+// 自定义预设颜色
+const customColors: string[] = ["#7c3aed", "#0f766e", "#c2410c", "#111827"];
+// 自定义预设宽度
+const customWidths: number[] = [3, 5, 8];
+
+/**
+ * 处理画布就绪
+ * @returns null
+ */
+const handleReady = (): void => {
+   statusText.value = "画布已就绪";
+};
+
+/**
+ * 处理签名变化
+ * @param event 签名变化事件
+ * @returns null
+ */
+const handleChange = (event: SignatureChangeEvent): void => {
+   statusText.value = `笔画 ${event.strokeCount}，可撤销 ${event.canUndo ? "是" : "否"}，可重做 ${event.canRedo ? "是" : "否"}`;
+};
+
+/**
+ * 处理导出成功
+ * @param path 临时文件路径
+ * @returns null
+ */
+const handleExport = (path: string): void => {
+   tempFilePath.value = path;
+   uni.showToast({ title: "导出成功", icon: "success" });
+};
+
+/**
+ * 处理组件错误
+ * @param message 错误信息
+ * @returns null
+ */
+const handleError = (message: string): void => {
+   console.error(`[uvx-signature] ${message}`);
+   uni.showToast({ title: message, icon: "none" });
+};
+
+/**
+ * 检查签名是否为空
+ * @returns null
+ */
+const checkEmpty = (): void => {
+   const isEmpty = signatureRef.value?.isEmpty() ?? true;
+   uni.showToast({ title: isEmpty ? "签名为空" : "已有签名", icon: "none" });
+};
+
+/**
+ * 撤销最后一笔
+ * @returns null
+ */
+const handleUndo = (): void => {
+   signatureRef.value?.undo();
+};
+
+/**
+ * 恢复最后一次撤销
+ * @returns null
+ */
+const handleRedo = (): void => {
+   signatureRef.value?.redo();
+};
+
+/**
+ * 清空签名
+ * @returns null
+ */
+const handleClear = (): void => {
+   signatureRef.value?.clear();
+   tempFilePath.value = "";
+};
+
+/**
+ * 导出签名图片
+ * @returns null
+ */
+const handleExportClick = (): void => {
+   signatureRef.value?.toTempFilePath();
+};
+</script>
+
+<style lang="scss" scoped>
+@import "@/common/demo.scss";
+
+// 签名板演示页面
+.signature-demo {
+   display: flex;
+   flex-direction: column;
+}
+
+// 演示内容
+.signature-demo__content {
+   display: flex;
+   flex-direction: column;
+   width: 100%;
+}
+
+// 签名状态
+.signature-demo__status {
+   margin-top: 10px;
+   color: var(--uvx-text-content);
+   font-size: 13px;
+}
+
+// 外部操作按钮
+.signature-demo__actions {
+   display: flex;
+   flex-direction: row;
+   flex-wrap: wrap;
+   margin-top: 6px;
+}
+
+// 导出图片预览
+.signature-demo__preview {
+   width: 100%;
+   margin-top: 12px;
+   border: 1px solid var(--uvx-border);
+   border-radius: 8px;
+}
+</style>
