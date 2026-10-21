@@ -10,6 +10,12 @@
 
 > 各组件的平台实现程度不同，正式使用前请在目标平台运行对应示例验证。当前模块元数据尚未发布完整的平台兼容性矩阵。
 
+## 扫码体验
+
+使用微信扫描下方小程序码，体验 uvx-ui 组件示例：
+
+<img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="220" />
+
 ## 相关链接
 
 - [Gitee 仓库](https://gitee.com/toothdy/uvx-ui)
