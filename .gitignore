@@ -13,6 +13,8 @@ docs/
 # .vscode/
 .idea/
 .hbuilderv/
+.hbuilderx/
+.uni-agent/
 *.suo
 *.ntvs*
 *.njsproj

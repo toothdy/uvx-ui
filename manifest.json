@@ -1,13 +1,14 @@
 {
-	"name": "uvx-ui",
+	"name": "uvx-ui 组件库",
 	"appid": "__UNI__8654F0B",
 	"description": "",
-	"versionName": "1.0.0",
-	"versionCode": "100",
+	"versionName": "1.0.1",
+	"versionCode": "101",
 	"uni-app-x": {
 		"vapor": true,
 		"styleIsolationVersion": "2",
-		"vapor-render-target": "bytecode"
+		"vapor-render-target": "bytecode",
+		"vapor-default-script-lang": "ts"
 	},
 	/* 快应用特有相关 */
 	"quickapp": {},

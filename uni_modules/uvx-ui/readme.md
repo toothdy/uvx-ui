@@ -5,6 +5,12 @@
 - 官方文档：<https://www.uvxui.cn/>
 - 源码仓库：<https://gitee.com/toothdy/uvx-ui>
 
+## 扫码体验
+
+使用微信扫描下方小程序码，体验 uvx-ui 组件示例：
+
+<img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="220" />
+
 ## 环境要求
 
 - HBuilderX 3.9.0 及以上版本
