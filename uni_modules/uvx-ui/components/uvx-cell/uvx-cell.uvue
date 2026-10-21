@@ -29,7 +29,7 @@
 						<text
 							v-if="title"
 							class="uvx-cell__title-text"
-							:style="$uvx.style.parse(props.titleStyle)"
+							:style="$uvx.style.parse(titleStyle)"
 							:class="[disabled ? 'uvx-cell--disabled' : '',
                 			size == 'large' ? 'uvx-cell__title-text--large' : '']"
 						>

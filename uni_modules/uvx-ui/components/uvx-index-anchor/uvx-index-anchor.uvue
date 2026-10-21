@@ -1,13 +1,13 @@
 <template>
    <view
       class="uvx-index-anchor"
-      :class="props.uClass"
+      :class="uClass"
       :style="anchorStyle"
    >
       <text
          class="uvx-index-anchor__text"
          :style="textStyle"
-      >{{ props.text }}</text>
+      >{{ text }}</text>
    </view>
 </template>
 

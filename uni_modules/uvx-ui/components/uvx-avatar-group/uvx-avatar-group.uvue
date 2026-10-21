@@ -1,7 +1,7 @@
 <template>
    <view
       class="uvx-avatar-group"
-      :class="[props.uClass]"
+      :class="[uClass]"
       :style="groupStyle"
    >
       <view
@@ -13,8 +13,8 @@
          <uvx-avatar
             :src="getSource(item)"
             :size="props.size"
-            :shape="props.shape"
-            :mode="props.mode"
+            :shape="shape"
+            :mode="mode"
          />
 
          <!-- 超出数量提示 -->

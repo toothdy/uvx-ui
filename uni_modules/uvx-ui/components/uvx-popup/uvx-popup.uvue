@@ -30,10 +30,10 @@
             <!-- #endif -->
          >
             <!-- 顶部状态栏安全区 -->
-            <uvx-status-bar v-if="props.safeArea && props.safeAreaInsetTop"></uvx-status-bar>
+            <uvx-status-bar v-if="safeArea && safeAreaInsetTop"></uvx-status-bar>
             <slot></slot>
             <!-- 底部手势安全区 -->
-            <uvx-safe-bottom v-if="props.safeArea && props.safeAreaInsetBottom"></uvx-safe-bottom>
+            <uvx-safe-bottom v-if="safeArea && safeAreaInsetBottom"></uvx-safe-bottom>
             <!-- 关闭按钮 -->
             <view
                v-if="closeable"

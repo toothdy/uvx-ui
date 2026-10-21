@@ -4,7 +4,7 @@
       :show="isShow"
       :duration="300"
       :u-style="$uvx.style.stringify(overlayStyle)"
-      :u-class="props.uClass"
+      :u-class="uClass"
    >
       <!-- 遮罩和筛选列表 -->
       <view

@@ -1,0 +1,212 @@
+<template>
+   <uvx-page ref="uPage">
+      <view>
+         <!-- 演示入口 -->
+         <uvx-cell-group>
+            <uvx-cell
+               title="基础选择"
+               :value="resultLabels[0]"
+               :is-link="true"
+               @click="handleOpenBasic"
+            ></uvx-cell>
+            <uvx-cell
+               title="默认回显"
+               :value="resultLabels[1]"
+               :is-link="true"
+               @click="handleOpenDefault"
+            ></uvx-cell>
+            <uvx-cell
+               title="空数据"
+               value="暂无数据"
+               :is-link="true"
+               @click="handleOpenEmpty"
+            ></uvx-cell>
+            <uvx-cell
+               title="禁止遮罩关闭"
+               :value="resultLabels[3]"
+               :is-link="true"
+               @click="handleOpenLocked"
+            ></uvx-cell>
+         </uvx-cell-group>
+      </view>
+
+      <!-- 地区选择器 -->
+      <uvx-region-picker
+         ref="uRegionPicker"
+         v-model="regionValue"
+         :options="currentOptions"
+         :close-on-click-overlay="canCloseOnOverlay"
+         @confirm="handleConfirm"
+         @cancel="handleCancel"
+         @close="handleClose"
+      ></uvx-region-picker>
+   </uvx-page>
+</template>
+
+<script lang="uts" setup>
+import type {
+   ConfirmEvent,
+   RegionNode,
+   RegionValue,
+} from "@/uni_modules/uvx-ui/components/uvx-region-picker/types/index.uts";
+
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
+// 地区选择器实例
+const uRegionPicker = ref<UvxRegionPickerComponentPublicInstance | null>(null);
+// 当前地区值路径
+const regionValue = ref<RegionValue[]>([]);
+// 当前地区树
+const currentOptions = ref<RegionNode[]>([]);
+// 遮罩是否可关闭
+const canCloseOnOverlay = ref(true);
+// 当前演示项索引
+const activeDemoIndex = ref(0);
+// 各演示项地区值路径
+const resultValues = ref<RegionValue[][]>([
+   [],
+   ["guangdong", "shenzhen", "nanshan", "yuehai"],
+   [],
+   [],
+]);
+// 各演示项选择结果
+const resultLabels = ref<string[]>([
+   "请选择",
+   "广东省 / 深圳市 / 南山区 / 粤海街道",
+   "暂无数据",
+   "请选择",
+]);
+
+// 示例地区树
+const REGION_OPTIONS: RegionNode[] = [
+   {
+      value: "beijing",
+      label: "北京市",
+      children: [
+         { value: "chaoyang", label: "朝阳区" },
+         { value: "haidian", label: "海淀区" },
+      ],
+   },
+   {
+      value: "guangdong",
+      label: "广东省",
+      children: [
+         {
+            value: "shenzhen",
+            label: "深圳市",
+            children: [
+               {
+                  value: "nanshan",
+                  label: "南山区",
+                  children: [
+                     { value: "yuehai", label: "粤海街道" },
+                     { value: "shahe", label: "沙河街道", disabled: true },
+                  ],
+               },
+               { value: "futian", label: "福田区" },
+            ],
+         },
+         { value: "guangzhou", label: "广州市", disabled: true },
+      ],
+   },
+   {
+      value: "zhejiang",
+      label: "浙江省",
+      children: [
+         {
+            value: "hangzhou",
+            label: "杭州市",
+            children: [
+               { value: "xihu", label: "西湖区" },
+               { value: "gongshu", label: "拱墅区" },
+            ],
+         },
+      ],
+   },
+   { value: "disabled", label: "禁用地区", disabled: true },
+];
+
+/**
+ * 打开选择器
+ * @param options 地区树
+ * @param closeOnOverlay 遮罩是否可关闭
+ * @param demoIndex 演示项索引
+ * @returns null
+ */
+const openPicker = (
+   options: RegionNode[],
+   closeOnOverlay: boolean,
+   demoIndex: number,
+): void => {
+   currentOptions.value = options;
+   regionValue.value = resultValues.value[demoIndex];
+   canCloseOnOverlay.value = closeOnOverlay;
+   activeDemoIndex.value = demoIndex;
+   nextTick(() => {
+      uRegionPicker.value?.open();
+   });
+};
+
+/**
+ * 打开基础选择
+ * @returns null
+ */
+const handleOpenBasic = (): void => {
+   openPicker(REGION_OPTIONS, true, 0);
+};
+
+/**
+ * 打开默认回显示例
+ * @returns null
+ */
+const handleOpenDefault = (): void => {
+   openPicker(REGION_OPTIONS, true, 1);
+};
+
+/**
+ * 打开空数据示例
+ * @returns null
+ */
+const handleOpenEmpty = (): void => {
+   openPicker([], true, 2);
+};
+
+/**
+ * 打开禁止遮罩关闭示例
+ * @returns null
+ */
+const handleOpenLocked = (): void => {
+   openPicker(REGION_OPTIONS, false, 3);
+};
+
+/**
+ * 处理地区确认
+ * @param event 确认结果
+ * @returns null
+ */
+const handleConfirm = (event: ConfirmEvent): void => {
+   const SELECTED_LABEL = event.selectedOptions.map((item: RegionNode): string => item.label).join(" / ");
+   resultValues.value[activeDemoIndex.value] = event.value;
+   resultLabels.value[activeDemoIndex.value] = SELECTED_LABEL;
+   uPage.value?.toast({
+      message: SELECTED_LABEL,
+      type: "success",
+   });
+};
+
+/**
+ * 处理取消
+ * @returns null
+ */
+const handleCancel = (): void => {
+   console.log("region-picker cancel");
+};
+
+/**
+ * 处理关闭
+ * @returns null
+ */
+const handleClose = (): void => {
+   console.log("region-picker close");
+};
+</script>

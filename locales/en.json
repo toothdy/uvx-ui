@@ -85,5 +85,6 @@
 	["分割线", "Divider"],
 	["校验失败", "Validation failed"],
 	["签名板", "Signature"],
-	["条形码", "Barcode"]
+	["条形码", "Barcode"],
+	["地区选择", "RegionPicker"]
 ]

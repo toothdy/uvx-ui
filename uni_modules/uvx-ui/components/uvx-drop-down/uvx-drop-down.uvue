@@ -2,7 +2,7 @@
    <view
       ref="anchor"
       class="uvx-drop-down__anchor"
-      :class="props.isSticky ? 'uvx-drop-down__anchor--sticky' : ''"
+      :class="isSticky ? 'uvx-drop-down__anchor--sticky' : ''"
       :style="anchorStyle"
    >
       <view

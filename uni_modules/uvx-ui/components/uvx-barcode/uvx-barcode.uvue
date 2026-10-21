@@ -2,7 +2,7 @@
    <view
       :id="rootId"
       class="uvx-barcode"
-      :class="[props.uClass, { 'uvx-barcode--hidden': props.hide }]"
+      :class="[uClass, { 'uvx-barcode--hidden': hide }]"
       :style="rootStyle"
    >
       <!-- 条形码画布 -->
@@ -15,7 +15,7 @@
       ></canvas>
 
       <!-- 加载效果 -->
-      <view v-if="props.loading || isMaking" class="uvx-barcode__loading">
+      <view v-if="loading || isMaking" class="uvx-barcode__loading">
          <slot name="loading">
             <uvx-loading-icon mode="circle" color="#3c9cff" :size="24"></uvx-loading-icon>
          </slot>

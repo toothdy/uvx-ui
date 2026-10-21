@@ -1,7 +1,7 @@
 <template>
    <text
       class="uvx-count-to"
-      :class="[props.uClass]"
+      :class="[uClass]"
       :style="countStyle"
    >{{ displayValue }}</text>
 </template>

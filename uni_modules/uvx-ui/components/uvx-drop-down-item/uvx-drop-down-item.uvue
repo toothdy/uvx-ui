@@ -1,7 +1,7 @@
 <template>
    <view
       class="uvx-drop-down-item"
-      :class="props.uClass"
+      :class="uClass"
       :style="rootStyle"
       hover-class="uvx-drop-down-item--hover"
       :hover-stay-time="150"
@@ -11,9 +11,9 @@
          class="uvx-drop-down-item__text"
          :class="textClass"
          :style="textStyle"
-      >{{ props.label }}</text>
+       >{{ label }}</text>
       <uvx-icon
-         v-if="props.type.toString() != '1'"
+         v-if="type.toString() != '1'"
          :name="itemIcon.name"
          :size="itemIcon.size"
          :color="itemIcon.color"

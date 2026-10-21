@@ -20,9 +20,9 @@
          <!-- 图标头像 -->
          <uvx-icon
             v-else-if="hasIcon"
-            :name="props.icon"
-            :size="props.fontSize"
-            :color="props.color"
+            :name="icon"
+            :size="fontSize"
+            :color="color"
          />
 
          <!-- 文字头像 -->
@@ -30,14 +30,14 @@
             v-else-if="hasText"
             class="uvx-avatar__text"
             :style="textStyle"
-         >{{ props.text }}</text>
+          >{{ text }}</text>
 
          <!-- 图片头像 -->
          <image
             v-else-if="showImage"
             class="uvx-avatar__image"
             :src="resolvedSrc"
-            :mode="props.mode"
+            :mode="mode"
             :style="contentStyle"
             @error="handleImageError"
          ></image>
@@ -46,8 +46,8 @@
          <uvx-icon
             v-else
             name="account-fill"
-            :size="props.fontSize"
-            :color="props.color"
+            :size="fontSize"
+            :color="color"
          />
       </slot>
    </view>

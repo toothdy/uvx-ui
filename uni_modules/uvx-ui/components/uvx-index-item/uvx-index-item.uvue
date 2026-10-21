@@ -2,7 +2,7 @@
    <view
       ref="itemElement"
       class="uvx-index-item"
-      :class="props.uClass"
+      :class="uClass"
       :style="itemStyle"
    >
       <slot></slot>

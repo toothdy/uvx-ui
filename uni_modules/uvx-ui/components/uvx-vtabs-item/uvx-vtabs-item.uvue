@@ -3,7 +3,7 @@
    <view
       ref="itemElement"
       class="uvx-vtabs-item"
-      :class="props.uClass"
+      :class="uClass"
       :style="itemStyle"
    >
       <slot></slot>

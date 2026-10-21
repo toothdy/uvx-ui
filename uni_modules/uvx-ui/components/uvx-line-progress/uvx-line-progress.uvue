@@ -1,7 +1,7 @@
 <template>
    <view
       class="uvx-line-progress"
-      :class="props.uClass"
+      :class="uClass"
       :style="rootStyle"
    >
       <!-- 激活轨道 -->

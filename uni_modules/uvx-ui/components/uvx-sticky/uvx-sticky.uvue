@@ -2,7 +2,7 @@
    <view
       ref="anchor"
       class="uvx-sticky"
-      :class="props.uClass"
+      :class="uClass"
       :style="anchorStyle"
    >
       <!-- 吸顶内容 -->

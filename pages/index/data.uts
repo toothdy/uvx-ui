@@ -16,6 +16,12 @@ const data: GroupItem[] = [
 		groupName: '最新组件',
 		list: [
 			{
+				path: '/pages/form/region-picker/region-picker',
+				icon: 'picker',
+				title: '地区选择',
+				isNew: true,
+			},
+			{
 				path: '/pages/data/barcode/barcode',
 				icon: 'color',
 				title: '条形码',

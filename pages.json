@@ -252,6 +252,12 @@
 					}
 				},
 				{
+					"path": "region-picker/region-picker",
+					"style": {
+						"navigationBarTitleText": "地区选择"
+					}
+				},
+				{
 					"path": "pick-color/pick-color",
 					"style": {
 						"navigationBarTitleText": "选择颜色"

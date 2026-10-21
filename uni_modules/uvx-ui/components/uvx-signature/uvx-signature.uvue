@@ -1,7 +1,7 @@
 <template>
    <view
       class="uvx-signature"
-      :class="[props.uClass, { 'uvx-signature--disabled': props.disabled }]"
+      :class="[uClass, { 'uvx-signature--disabled': disabled }]"
       :style="rootStyle"
    >
       <!-- 签名画布 -->
@@ -46,11 +46,11 @@
       <!-- #endif -->
 
       <!-- 编辑工具栏 -->
-      <view v-if="props.showToolbar" class="uvx-signature__toolbar">
+       <view v-if="showToolbar" class="uvx-signature__toolbar">
          <view class="uvx-signature__actions">
             <view
                class="uvx-signature__action"
-               :class="{ 'uvx-signature__action--disabled': !canUndo || props.disabled }"
+               :class="{ 'uvx-signature__action--disabled': !canUndo || disabled }"
                @click="undo"
             >
                <uvx-icon name="backspace" :size="18"></uvx-icon>
@@ -58,7 +58,7 @@
             </view>
             <view
                class="uvx-signature__action"
-               :class="{ 'uvx-signature__action--disabled': !canRedo || props.disabled }"
+               :class="{ 'uvx-signature__action--disabled': !canRedo || disabled }"
                @click="redo"
             >
                <uvx-icon name="reload" :size="18"></uvx-icon>
@@ -82,7 +82,7 @@
             </view>
             <view
                class="uvx-signature__action"
-               :class="{ 'uvx-signature__action--disabled': (!canUndo && !canRedo) || props.disabled }"
+               :class="{ 'uvx-signature__action--disabled': (!canUndo && !canRedo) || disabled }"
                @click="clear"
             >
                <uvx-icon name="close-circle" :size="18"></uvx-icon>

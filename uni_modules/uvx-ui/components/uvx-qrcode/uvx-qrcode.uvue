@@ -2,7 +2,7 @@
    <view
       class="uvx-qrcode"
       :id="rootId"
-      :class="[props.uClass, { 'uvx-qrcode--hidden': props.hide }]"
+      :class="[uClass, { 'uvx-qrcode--hidden': hide }]"
       :style="rootStyle"
    >
       <!-- 画布 -->

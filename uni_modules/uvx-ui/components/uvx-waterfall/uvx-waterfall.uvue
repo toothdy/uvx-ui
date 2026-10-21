@@ -2,33 +2,33 @@
    <!-- #ifdef APP -->
    <waterflow
       class="uvx-waterfall"
-      :class="[props.uClass]"
+      :class="[uClass]"
       :style="nativeStyle"
       :cross-axis-count="columnCountValue"
       :main-axis-gap="rowGapValue"
       :cross-axis-gap="columnGapValue"
-      :show-scrollbar="props.showScrollbar"
-      :lower-threshold="props.lowerThreshold"
+      :show-scrollbar="showScrollbar"
+      :lower-threshold="lowerThreshold"
       @scrolltolower="handleScrollToLower"
    >
-      <flow-item
-         v-for="(item, index) in props.modelValue"
+       <flow-item
+         v-for="(item, index) in modelValue"
          :key="getItemKey(item, index)"
-         :item-key="getItemKey(item, index)"
          :type="1"
       >
          <slot :item="item" :index="index"></slot>
       </flow-item>
 
-      <!-- 原生瀑布流整行加载区 -->
-      <flow-item
+       <!-- 原生瀑布流整行加载区 -->
+       <!-- @vue-ignore：slot="load-more" 是 waterflow 官方特殊插槽，当前语言服务元数据未声明。 -->
+       <flow-item
          slot="load-more"
          :type="2"
          class="uvx-waterfall__loadmore"
       >
          <slot name="loadmore">
             <uvx-load-more
-               :status="props.loadStatus"
+               :status="loadStatus"
                @loadmore="handleLoadMore"
             ></uvx-load-more>
          </slot>
@@ -39,11 +39,11 @@
    <!-- #ifndef APP -->
    <scroll-view
       class="uvx-waterfall"
-      :class="[props.uClass]"
+      :class="[uClass]"
       :style="rootStyle"
       direction="vertical"
-      :show-scrollbar="props.showScrollbar"
-      :lower-threshold="props.lowerThreshold"
+      :show-scrollbar="showScrollbar"
+      :lower-threshold="lowerThreshold"
       @scrolltolower="handleScrollToLower"
    >
       <!-- Web 和小程序使用高度元数据确定性分列 -->
@@ -69,7 +69,7 @@
       <view class="uvx-waterfall__loadmore">
          <slot name="loadmore">
             <uvx-load-more
-               :status="props.loadStatus"
+               :status="loadStatus"
                @loadmore="handleLoadMore"
             ></uvx-load-more>
          </slot>

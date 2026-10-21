@@ -2,7 +2,7 @@
    <!-- 垂直选项卡主体 -->
    <view
       class="uvx-vtabs"
-      :class="props.uClass"
+      :class="uClass"
       :style="rootStyle"
    >
       <!-- 左侧标签栏 -->
@@ -74,11 +74,13 @@
          direction="vertical"
          :show-scrollbar="false"
          :scroll-top="contentScrollTarget"
-         :scroll-with-animation="chain"
-         :style="contentStyleValue"
-         @scroll="handleContentScroll"
-         @scrollend="handleContentScrollEnd"
-         @scrolltolower="handleScrollToLower"
+          :scroll-with-animation="chain"
+          :style="contentStyleValue"
+          @scroll="handleContentScroll"
+          <!-- #if APP-ANDROID || APP-IOS || APP-HARMONY -->
+          @scrollend="handleContentScrollEnd"
+          <!-- #endif -->
+          @scrolltolower="handleScrollToLower"
       >
          <view class="uvx-vtabs__content-inner">
             <slot></slot>
@@ -744,8 +746,8 @@ const handleBarScroll = (event: UniScrollEvent): void => {
  */
 const handleContentScroll = (event: UniScrollEvent): void => {
    contentScrollPosition.value = Math.max(0, event.detail.scrollTop);
-   // Web 端不支持 scrollend，程序滚动完成后的 scroll 事件负责解除锁定
-   // #ifdef WEB
+   // Web 和微信端由 scroll 事件负责解除程序滚动锁定
+   // #if WEB || MP-WEIXIN
    if (programmaticIndex.value != -1) {
       programmaticIndex.value = -1;
       return;
