@@ -24,16 +24,16 @@ export type TouchPoint = {
 };
 
 export type Props = {
-   color: Color;
-   prefabColor: Color[];
-   closeOnClickOverlay: boolean;
-   title: string;
-   cancelText: string;
-   confirmText: string;
-   cancelColor: string;
-   confirmColor: string;
-   uStyle: string;
-   uClass: string;
+   color?: Color;
+   prefabColor?: Color[];
+   closeOnClickOverlay?: boolean;
+   title?: string;
+   cancelText?: string;
+   confirmText?: string;
+   cancelColor?: string;
+   confirmColor?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type ConfirmEvent = {

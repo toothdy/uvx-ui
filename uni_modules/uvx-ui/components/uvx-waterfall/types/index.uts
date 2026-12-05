@@ -17,19 +17,19 @@ export type SlotProps = {
 
 /** 瀑布流组件属性 */
 export type Props = {
-   modelValue: Item[];
-   idKey: string;
-   heightKey: string;
-   columnCount: string | number;
-   columnGap: string | number;
-   rowGap: string | number;
-   leftGap: string | number;
-   rightGap: string | number;
-   showScrollbar: boolean;
-   lowerThreshold: number;
-   loadStatus: Status;
-   uStyle: string;
-   uClass: string;
+   modelValue?: Item[];
+   idKey?: string;
+   heightKey?: string;
+   columnCount?: string | number;
+   columnGap?: string | number;
+   rowGap?: string | number;
+   leftGap?: string | number;
+   rightGap?: string | number;
+   showScrollbar?: boolean;
+   lowerThreshold?: number;
+   loadStatus?: Status;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 瀑布流组件事件 */

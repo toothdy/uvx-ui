@@ -1,15 +1,15 @@
 export type Props = {
-   show: boolean;
-   showBorder: boolean;
-   showCancel: boolean;
-   showConfirm: boolean;
-   cancelText: string;
-   confirmText: string;
-   cancelColor: string;
-   confirmColor: string;
-   title: string;
-   uStyle: string;
-   uClass: string;
+   show?: boolean;
+   showBorder?: boolean;
+   showCancel?: boolean;
+   showConfirm?: boolean;
+   cancelText?: string;
+   confirmText?: string;
+   cancelColor?: string;
+   confirmColor?: string;
+   title?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

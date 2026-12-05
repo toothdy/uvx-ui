@@ -31,27 +31,27 @@ export type ExtraIcon = {
 };
 
 export type Props = {
-   direction: ItemDirection;
-   title: string;
-   note: string;
-   ellipsis: number;
-   disabled: boolean;
-   clickable: boolean;
-   showArrow: boolean;
-   link: Link;
-   to: string;
-   showSwitch: boolean;
-   switchChecked: boolean;
-   showBadge: boolean;
-   badge: Badge;
-   rightText: string;
-   thumb: string;
-   thumbSize: ThumbSize;
-   showExtraIcon: boolean;
-   extraIcon: ExtraIcon;
-   border: boolean;
-   uStyle: string;
-   uClass: string;
+   direction?: ItemDirection;
+   title?: string;
+   note?: string;
+   ellipsis?: number;
+   disabled?: boolean;
+   clickable?: boolean;
+   showArrow?: boolean;
+   link?: Link;
+   to?: string;
+   showSwitch?: boolean;
+   switchChecked?: boolean;
+   showBadge?: boolean;
+   badge?: Badge;
+   rightText?: string;
+   thumb?: string;
+   thumbSize?: ThumbSize;
+   showExtraIcon?: boolean;
+   extraIcon?: ExtraIcon;
+   border?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

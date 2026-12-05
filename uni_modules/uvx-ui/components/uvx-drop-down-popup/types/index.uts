@@ -19,14 +19,14 @@ export type Menu = {
 
 /** 下拉筛选弹层属性 */
 export type Props = {
-   sign: Sign;
-   zIndex: string | number;
-   opacity: string | number;
-   clickOverlayOnClose: boolean;
-   currentDropItem: Menu;
-   keyName: string;
-   uStyle: string;
-   uClass: string;
+   sign?: Sign;
+   zIndex?: string | number;
+   opacity?: string | number;
+   clickOverlayOnClose?: boolean;
+   currentDropItem?: Menu;
+   keyName?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 下拉筛选弹层状态 */

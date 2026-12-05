@@ -22,12 +22,12 @@ export type Config = Array<ConfigItem>;
 
 /** 骨架屏组件属性 */
 export type Props = {
-   loading: boolean;
-   skeleton: Config;
-   animate: boolean;
-   round: boolean;
-   uStyle: string;
-   uClass: string;
+   loading?: boolean;
+   skeleton?: Config;
+   animate?: boolean;
+   round?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 已展开的骨架屏节点 */

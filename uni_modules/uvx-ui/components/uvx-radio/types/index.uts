@@ -20,20 +20,20 @@ export type GroupConfig = {
 };
 
 export type Props = {
-   name: Value;
-   shape: Shape | "";
-   disabled: string | boolean;
-   labelDisabled: string | boolean;
-   activeColor: string;
-   inactiveColor: string;
-   iconSize: string | number;
-   label: Value;
-   labelSize: string | number;
-   labelColor: string;
-   size: string | number;
-   iconColor: string;
-   uStyle: string;
-   uClass: string;
+   name?: Value;
+   shape?: Shape | "";
+   disabled?: string | boolean;
+   labelDisabled?: string | boolean;
+   activeColor?: string;
+   inactiveColor?: string;
+   iconSize?: string | number;
+   label?: Value;
+   labelSize?: string | number;
+   labelColor?: string;
+   size?: string | number;
+   iconColor?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

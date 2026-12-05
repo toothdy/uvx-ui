@@ -20,29 +20,29 @@ export type BlurDetail = {
 };
 
 export type Props = {
-   modelValue: Value;
-   name: Name;
-   min: Value;
-   max: Value;
-   step: Value;
-   integer: boolean;
-   disabled: boolean;
-   disabledInput: boolean;
-   asyncChange: boolean;
-   inputWidth: Value;
-   showMinus: boolean;
-   showPlus: boolean;
+   modelValue?: Value;
+   name?: Name;
+   min?: Value;
+   max?: Value;
+   step?: Value;
+   integer?: boolean;
+   disabled?: boolean;
+   disabledInput?: boolean;
+   asyncChange?: boolean;
+   inputWidth?: Value;
+   showMinus?: boolean;
+   showPlus?: boolean;
    decimalLength?: Value;
-   longPress: boolean;
-   color: string;
-   buttonSize: Value;
-   bgColor: string;
-   cursorSpacing: Value;
-   disablePlus: boolean;
-   disableMinus: boolean;
-   iconStyle: string;
-   uStyle: string;
-   uClass: string;
+   longPress?: boolean;
+   color?: string;
+   buttonSize?: Value;
+   bgColor?: string;
+   cursorSpacing?: Value;
+   disablePlus?: boolean;
+   disableMinus?: boolean;
+   iconStyle?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

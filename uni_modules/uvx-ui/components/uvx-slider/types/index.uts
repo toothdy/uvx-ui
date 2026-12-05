@@ -1,19 +1,19 @@
 export type Value = number | string;
 
 export type Props = {
-   value: Value;
-   modelValue: Value;
-   min: Value;
-   max: Value;
-   step: Value;
-   activeColor: string;
-   backgroundColor: string;
-   blockSize: Value;
-   blockColor: string;
-   showValue: boolean;
-   disabled: boolean;
-   uStyle: string;
-   uClass: string;
+   value?: Value;
+   modelValue?: Value;
+   min?: Value;
+   max?: Value;
+   step?: Value;
+   activeColor?: string;
+   backgroundColor?: string;
+   blockSize?: Value;
+   blockColor?: string;
+   showValue?: boolean;
+   disabled?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

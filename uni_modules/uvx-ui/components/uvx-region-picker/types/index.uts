@@ -13,14 +13,14 @@ export type ConfirmEvent = {
 };
 
 export type Props = {
-   modelValue: RegionValue[];
-   options: RegionNode[];
-   title: string;
-   placeholder: string;
-   closeOnClickOverlay: boolean;
-   round: string | number;
-   uStyle: string;
-   uClass: string;
+   modelValue?: RegionValue[];
+   options?: RegionNode[];
+   title?: string;
+   placeholder?: string;
+   closeOnClickOverlay?: boolean;
+   round?: string | number;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

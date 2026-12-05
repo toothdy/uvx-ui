@@ -6,16 +6,16 @@ export type Complete = () => void;
 
 /** Notify 组件属性 */
 export type Props = {
-   top: string | number;
-   type: Type;
-   color: string;
-   bgColor: string;
-   message: string;
-   duration: string | number;
-   fontSize: string | number;
-   safeAreaInsetTop: boolean;
-   uStyle: string;
-   uClass: string;
+   top?: string | number;
+   type?: Type;
+   color?: string;
+   bgColor?: string;
+   message?: string;
+   duration?: string | number;
+   fontSize?: string | number;
+   safeAreaInsetTop?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** Notify 命令式配置 */

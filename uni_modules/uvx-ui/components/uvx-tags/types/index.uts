@@ -5,25 +5,25 @@ export type Value = string | number;
 
 /** 标签属性 */
 export type Props = {
-   type: Type;
-   disabled: boolean;
-   size: Size;
-   shape: Shape;
-   text: Value;
-   bgColor: string;
-   color: string;
-   borderColor: string;
-   name: Value;
-   plainFill: boolean;
-   plain: boolean;
-   closable: boolean;
-   closeColor: string;
-   show: boolean;
-   icon: string;
-   iconColor: string;
-   cellChild: boolean;
-   uStyle: string;
-   uClass: string;
+   type?: Type;
+   disabled?: boolean;
+   size?: Size;
+   shape?: Shape;
+   text?: Value;
+   bgColor?: string;
+   color?: string;
+   borderColor?: string;
+   name?: Value;
+   plainFill?: boolean;
+   plain?: boolean;
+   closable?: boolean;
+   closeColor?: string;
+   show?: boolean;
+   icon?: string;
+   iconColor?: string;
+   cellChild?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 标签事件 */

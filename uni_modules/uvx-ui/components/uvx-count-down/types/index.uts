@@ -9,10 +9,10 @@ export type TimeData = {
 };
 
 export type Props = {
-   time: Value;
-   format: string;
-   autoStart: boolean;
-   millisecond: boolean;
+   time?: Value;
+   format?: string;
+   autoStart?: boolean;
+   millisecond?: boolean;
 };
 
 export type Emits = {

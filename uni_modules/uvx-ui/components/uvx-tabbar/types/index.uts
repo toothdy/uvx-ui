@@ -3,17 +3,17 @@ import type { ComponentPublicInstance, ComputedRef } from "vue";
 export type Value = string | number;
 
 export type Props = {
-   value: Value;
-   safeAreaInsetBottom: boolean;
-   border: boolean;
-   zIndex: string | number;
-   activeColor: string;
-   inactiveColor: string;
-   fixed: boolean;
-   placeholder: boolean;
-   iconSize: string | number;
-   uStyle: string;
-   uClass: string;
+   value?: Value;
+   safeAreaInsetBottom?: boolean;
+   border?: boolean;
+   zIndex?: string | number;
+   activeColor?: string;
+   inactiveColor?: string;
+   fixed?: boolean;
+   placeholder?: boolean;
+   iconSize?: string | number;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Config = {

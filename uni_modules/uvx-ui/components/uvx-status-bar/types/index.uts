@@ -1,4 +1,4 @@
 export type Props = {
-   bgColor: string;
-   uStyle: string;
+   bgColor?: string;
+   uStyle?: string;
 };

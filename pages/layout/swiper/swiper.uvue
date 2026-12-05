@@ -164,7 +164,6 @@ const VIDEO_LIST: Item[] = [
    {
       url: "https://cdn.uviewui.com/uview/resources/video.mp4",
       title: "昨夜星辰昨夜风，画楼西畔桂堂东",
-      poster: "https://picsum.photos/750/400?random=13",
       type: "video",
    },
    { url: "https://picsum.photos/750/400?random=14", title: "身无彩凤双飞翼，心有灵犀一点通" },

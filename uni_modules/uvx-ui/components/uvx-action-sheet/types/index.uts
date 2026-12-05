@@ -18,22 +18,22 @@ export type Item = {
 
 /** ActionSheet 组件属性 */
 export type Props = {
-   title: string;
-   description: string;
-   actions: Item[];
-   cancelText: string;
-   closeOnClickAction: boolean;
-   safeAreaInsetBottom: boolean;
-   openType: OpenType;
-   closeOnClickOverlay: boolean;
-   round: number;
-   lang: Lang;
-   sessionFrom: string;
-   sendMessageTitle: string;
-   sendMessagePath: string;
-   sendMessageImg: string;
-   showMessageCard: boolean;
-   appParameter: string;
+   title?: string;
+   description?: string;
+   actions?: Item[];
+   cancelText?: string;
+   closeOnClickAction?: boolean;
+   safeAreaInsetBottom?: boolean;
+   openType?: OpenType;
+   closeOnClickOverlay?: boolean;
+   round?: number;
+   lang?: Lang;
+   sessionFrom?: string;
+   sendMessageTitle?: string;
+   sendMessagePath?: string;
+   sendMessageImg?: string;
+   showMessageCard?: boolean;
+   appParameter?: string;
 };
 
 /** ActionSheet 组件事件 */

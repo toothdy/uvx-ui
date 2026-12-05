@@ -6,11 +6,11 @@ export type ClickValue = UTSJSONObject | DataItem[] | string | number;
 export type CustomStyle = string;
 
 export type Props = {
-   col: string | number;
-   border: boolean;
-   align: Align;
-   customStyle: CustomStyle;
-   customClass: string;
+   col?: string | number;
+   border?: boolean;
+   align?: Align;
+   customStyle?: CustomStyle;
+   customClass?: string;
 };
 
 export type Config = {

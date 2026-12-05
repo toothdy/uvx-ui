@@ -3,15 +3,15 @@ import type { ComponentPublicInstance, ComputedRef } from "vue";
 export type Direction = "row" | "column";
 
 export type Props = {
-   direction: Direction;
-   current: string | number;
-   activeColor: string;
-   inactiveColor: string;
-   activeIcon: string;
-   inactiveIcon: string;
-   dot: boolean;
-   uStyle: string;
-   uClass: string;
+   direction?: Direction;
+   current?: string | number;
+   activeColor?: string;
+   inactiveColor?: string;
+   activeIcon?: string;
+   inactiveIcon?: string;
+   dot?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Config = {

@@ -2,11 +2,11 @@ export type Justify = "flex-start" | "flex-end" | "center" | "space-around" | "s
 export type Align = "top" | "center" | "bottom";
 
 export type Props = {
-   gutter: number;
-   justify: Justify;
-   align: Align;
-   uStyle: string;
-   uClass: string;
+   gutter?: number;
+   justify?: Justify;
+   align?: Align;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

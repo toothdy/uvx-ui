@@ -338,6 +338,8 @@ const nativeStyle = computed((): UTSJSONObject => {
       const value = uStyle.getString(`border-${corner}-radius`);
 		style.set(`border-${corner}-radius`, $uvx.format.unit(value != null ? value : br != null ? br : radius));
    }
+   // 禁用或加载中时隐藏原生层，避免露出原生按钮的默认禁用样式
+   if (props.disabled || props.loading) style.set("opacity", 0);
    return style;
 });
 
@@ -600,14 +602,13 @@ const handleLiveActivity = (event: UniEvent): void => { emit("createliveactivity
    padding: 0;
    border-width: 0;
    color: transparent;
-   background-color: #000000;
+   background-color: transparent;
    font-size: 0;
    line-height: 1em;
-   opacity: 0;
 }
 
 // 按钮按压遮罩
 .uvx-button--active {
-   opacity: 0.15;
+   background-color: rgba(0, 0, 0, 0.15);
 }
 </style>

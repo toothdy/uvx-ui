@@ -398,7 +398,6 @@ const handleChooseAvatar = (event : UniEvent): void => {
 	flex-direction: row;
 	align-items: center;
 	flex-wrap: nowrap;
-	flex: 1;
 	width: 100%;
 	/* #ifdef WEB */
 	min-width: 0;

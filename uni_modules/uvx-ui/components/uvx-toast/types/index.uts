@@ -9,22 +9,22 @@ export type Complete = () => void;
 
 /** Toast 组件属性 */
 export type Props = {
-   zIndex: string | number;
-   loading: boolean;
-   message: string | number;
-   icon: boolean | string;
-   type: Type;
-   show: boolean;
-   overlay: boolean;
-   position: Position;
-   params: UTSJSONObject;
-   duration: string | number;
-   isTab: boolean;
-   url: string;
-   complete: Complete;
-   back: boolean;
-   uStyle: string;
-   uClass: string;
+   zIndex?: string | number;
+   loading?: boolean;
+   message?: string | number;
+   icon?: boolean | string;
+   type?: Type;
+   show?: boolean;
+   overlay?: boolean;
+   position?: Position;
+   params?: UTSJSONObject;
+   duration?: string | number;
+   isTab?: boolean;
+   url?: string;
+   complete?: Complete;
+   back?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** Toast 命令式配置 */
