@@ -2,9 +2,9 @@ export type Mode = "number" | "card";
 export type Key = string | number;
 
 export type Props = {
-   mode: Mode;
-   dotDisabled: boolean;
-   random: boolean;
+   mode?: Mode;
+   dotDisabled?: boolean;
+   random?: boolean;
 };
 
 export type Emits = {

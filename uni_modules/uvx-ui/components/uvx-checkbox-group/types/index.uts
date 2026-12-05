@@ -8,24 +8,24 @@ import type {
 } from "../../uvx-checkbox/types/index.uts";
 
 export type Props = {
-   value: Value[];
-   modelValue: Value[];
-   name: string;
-   shape: Shape;
-   disabled: boolean;
-   activeColor: string;
-   inactiveColor: string;
-   size: string | number;
-   placement: Placement;
-   labelSize: string | number;
-   labelColor: string;
-   labelDisabled: boolean;
-   iconColor: string;
-   iconSize: string | number;
-   iconPlacement: IconPlacement;
-   borderBottom: boolean;
-   uStyle: string;
-   uClass: string;
+   value?: Value[];
+   modelValue?: Value[];
+   name?: string;
+   shape?: Shape;
+   disabled?: boolean;
+   activeColor?: string;
+   inactiveColor?: string;
+   size?: string | number;
+   placement?: Placement;
+   labelSize?: string | number;
+   labelColor?: string;
+   labelDisabled?: boolean;
+   iconColor?: string;
+   iconSize?: string | number;
+   iconPlacement?: IconPlacement;
+   borderBottom?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

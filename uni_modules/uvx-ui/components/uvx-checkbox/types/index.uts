@@ -20,21 +20,21 @@ export type GroupConfig = {
 };
 
 export type Props = {
-   name: Value;
-   shape: Shape | "";
-   size: string | number;
-   checked: boolean;
-   disabled: string | boolean;
-   activeColor: string;
-   inactiveColor: string;
-   iconSize: string | number;
-   iconColor: string;
-   label: Value;
-   labelSize: string | number;
-   labelColor: string;
-   labelDisabled: string | boolean;
-   uStyle: string;
-   uClass: string;
+   name?: Value;
+   shape?: Shape | "";
+   size?: string | number;
+   checked?: boolean;
+   disabled?: string | boolean;
+   activeColor?: string;
+   inactiveColor?: string;
+   iconSize?: string | number;
+   iconColor?: string;
+   label?: Value;
+   labelSize?: string | number;
+   labelColor?: string;
+   labelDisabled?: string | boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Emits = {

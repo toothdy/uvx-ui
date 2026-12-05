@@ -12,17 +12,17 @@ export type Icon = {
 
 /** 下拉筛选容器属性 */
 export type Props = {
-   isSticky: boolean;
-   sign: Sign;
-   defaultValue: Value[];
-   textSize: string | number;
-   textColor: string;
-   textActiveSize: string | number;
-   textActiveColor: string;
-   extraIcon: Icon;
-   extraActiveIcon: Icon;
-   uStyle: string;
-   uClass: string;
+   isSticky?: boolean;
+   sign?: Sign;
+   defaultValue?: Value[];
+   textSize?: string | number;
+   textColor?: string;
+   textActiveSize?: string | number;
+   textActiveColor?: string;
+   extraIcon?: Icon;
+   extraActiveIcon?: Icon;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 下拉筛选子项共享配置 */

@@ -7,9 +7,9 @@ import type {
 export type Props = {
    name?: string | number;
    data?: UTSJSONObject | DataItem[] | string;
-   bgColor: string;
-   customStyle: CustomStyle;
-   customClass: string;
+   bgColor?: string;
+   customStyle?: CustomStyle;
+   customClass?: string;
 };
 
 export type Emits = {

@@ -89,24 +89,24 @@ import { $uvx } from "../../index.uts";
 type Mode = "box" | "line";
 
 type Props = {
-   value: string | number;
-   modelValue: string | number;
-   adjustPosition: boolean;
-   maxlength: string | number;
-   dot: boolean;
-   mode: Mode;
-   hairline: boolean;
-   space: string | number;
-   focus: boolean;
-   bold: boolean;
-   color: string;
-   fontSize: string | number;
-   size: string | number;
-   disabledKeyboard: boolean;
-   borderColor: string;
-   disabledDot: boolean;
-   uStyle: string;
-   uClass: string;
+   value?: string | number;
+   modelValue?: string | number;
+   adjustPosition?: boolean;
+   maxlength?: string | number;
+   dot?: boolean;
+   mode?: Mode;
+   hairline?: boolean;
+   space?: string | number;
+   focus?: boolean;
+   bold?: boolean;
+   color?: string;
+   fontSize?: string | number;
+   size?: string | number;
+   disabledKeyboard?: boolean;
+   borderColor?: string;
+   disabledDot?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 type Emits = {

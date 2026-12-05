@@ -378,7 +378,6 @@ onUnmounted((): void => {
 // 输入框布局及边框
 .uvx-input {
    display: flex;
-   flex: 1;
    flex-direction: row;
    align-items: center;
    min-width: 0;

@@ -35,16 +35,16 @@ export type FieldError = {
 
 /** 表单属性 */
 export type Props = {
-   model: any;
-   rules: UTSJSONObject;
-   errorType: ErrorType;
-   borderBottom: boolean;
-   labelPosition: LabelPosition;
-   labelWidth: string | number;
-   labelAlign: LabelAlign;
-   labelStyle: string;
-   uStyle: string;
-   uClass: string;
+   model?: any;
+   rules?: UTSJSONObject;
+   errorType?: ErrorType;
+   borderBottom?: boolean;
+   labelPosition?: LabelPosition;
+   labelWidth?: string | number;
+   labelAlign?: LabelAlign;
+   labelStyle?: string;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 表单项共享配置 */

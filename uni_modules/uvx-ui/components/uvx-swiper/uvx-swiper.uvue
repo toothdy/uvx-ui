@@ -20,12 +20,22 @@
          :duration="durationValue"
          :autoplay="autoplay"
          :current="currentValue"
+         <!-- #ifdef APP | WEB -->
          :current-item-id="currentItemId"
+         <!-- #endif -->
+         <!-- #ifdef APP | MP -->
          :previous-margin="$uvx.format.unit(previousMargin)"
          :next-margin="$uvx.format.unit(nextMargin)"
+         <!-- #endif -->
+         <!-- #ifdef MP-ALIPAY -->
          :acceleration="acceleration"
+         <!-- #endif -->
+         <!-- #ifdef MP -->
          :display-multiple-items="safeDisplayMultipleItems"
+         <!-- #endif -->
+         <!-- #ifndef WEB -->
          :easing-function="easingFunction"
+         <!-- #endif -->
          @change="handleChange"
       >
          <swiper-item
@@ -51,16 +61,24 @@
                <!-- 视频轮播项 -->
                <video
                   v-else
+                  object-fit="fill"
                   class="uvx-swiper__video"
                   :id="getVideoId(index)"
                   :src="getSource(item)"
                   :poster="getPoster(item)"
+                  <!-- #ifdef WEB | MP-WEIXIN | APP-ANDROID | APP-IOS -->
                   :title="showTitle ? getTitle(item) : ''"
-                  :style="getVideoStyle(index)"
+                  <!-- #endif -->
+                  <!-- #ifndef APP-HARMONY -->
                   :enable-progress-gesture="false"
-                  controls
+                  <!-- #endif -->
+                  <!-- #ifdef APP-ANDROID | APP-IOS -->
+                  :http-cache="true"
+                  <!-- #endif -->
+                  <!-- #ifdef APP-ANDROID -->
+                  :show-fullscreen-btn="false"
+                  <!-- #endif -->
                   @tap="handleClick(item, index)"
-                  @fullscreenchange="handleVideoFullscreenChange($event, index)"
                ></video>
 
                <!-- 标题遮罩 -->
@@ -181,12 +199,6 @@ const emit = defineEmits<Emits>();
 const instance = getCurrentInstance()!.proxy!;
 // 当前激活索引
 const currentIndex = ref(Math.max(0, Number(props.current)));
-// #ifdef APP-ANDROID
-// Android 当前全屏视频索引
-const fullscreenVideoIndex = ref(-1);
-// Android 全屏视频高度
-const fullscreenVideoHeight = ref(0);
-// #endif
 
 /**
  * 当前索引数值
@@ -396,42 +408,6 @@ const getItemId = (item: Item, index: number): string => {
  */
 const getVideoId = (index: number): string => {
    return `uvx-swiper-video-${index}`;
-};
-
-/**
- * 获取视频动态样式
- * @param index 轮播项索引
- * @returns UTSJSONObject
- */
-const getVideoStyle = (index: number): UTSJSONObject => {
-   const style: UTSJSONObject = {};
-   // #ifdef APP-ANDROID
-   if (index == fullscreenVideoIndex.value && fullscreenVideoHeight.value > 0) {
-      style.set("height", $uvx.format.unit(fullscreenVideoHeight.value));
-   }
-   // #endif
-   return style;
-};
-
-/**
- * 处理 Android 视频全屏尺寸
- * @param event 视频全屏变化事件
- * @param index 轮播项索引
- * @returns null
- */
-const handleVideoFullscreenChange = (event: UniVideoFullScreenChangeEvent, index: number): void => {
-   // #ifdef APP-ANDROID
-   if (event.detail.fullScreen) {
-      const windowInfo = uni.getWindowInfo();
-      fullscreenVideoIndex.value = index;
-      fullscreenVideoHeight.value = event.detail.direction == "horizontal"
-         ? Math.min(windowInfo.windowWidth, windowInfo.windowHeight)
-         : Math.max(windowInfo.windowWidth, windowInfo.windowHeight);
-      return;
-   }
-   fullscreenVideoIndex.value = -1;
-   fullscreenVideoHeight.value = 0;
-   // #endif
 };
 
 /**

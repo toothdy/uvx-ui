@@ -6,39 +6,39 @@ export type Item = UTSJSONObject;
 /** 垂直选项卡属性 */
 export type Props = {
    /** 标签数据 */
-   list: Item[];
+   list?: Item[];
    /** 标签文字字段名 */
-   keyName: string;
+   keyName?: string;
    /** 当前标签下标 */
-   current: string | number;
+   current?: string | number;
    /** 内容区域头部占位高度 */
-   hdHeight: string | number;
+   hdHeight?: string | number;
    /** 是否启用左右联动 */
-   chain: boolean;
+   chain?: boolean;
    /** 组件高度 */
-   height: string | number;
+   height?: string | number;
    /** 左侧导航宽度 */
-   barWidth: string | number;
+   barWidth?: string | number;
    /** 左侧导航是否允许滚动 */
-   barScrollable: boolean;
+   barScrollable?: boolean;
    /** 左侧导航背景颜色 */
-   barBgColor: string;
+   barBgColor?: string;
    /** 左侧导航自定义样式 */
-   barStyle: string;
+   barStyle?: string;
    /** 标签项自定义样式 */
-   barItemStyle: string;
+   barItemStyle?: string;
    /** 激活标签项自定义样式 */
-   barItemActiveStyle: string;
+   barItemActiveStyle?: string;
    /** 激活线自定义样式 */
-   barItemActiveLineStyle: string;
+   barItemActiveLineStyle?: string;
    /** 徽标容器自定义样式 */
-   barItemBadgeStyle: string;
+   barItemBadgeStyle?: string;
    /** 右侧内容区域自定义样式 */
-   contentStyle: string;
+   contentStyle?: string;
    /** 根节点自定义样式 */
-   uStyle: string;
+   uStyle?: string;
    /** 根节点自定义类名 */
-   uClass: string;
+   uClass?: string;
 };
 
 /** 垂直选项卡事件 */

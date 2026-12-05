@@ -6,8 +6,8 @@ export type Status = "open" | "close";
 
 export type Props = {
    value?: Value;
-   accordion: boolean;
-   border: boolean;
+   accordion?: boolean;
+   border?: boolean;
 };
 
 export type Config = {

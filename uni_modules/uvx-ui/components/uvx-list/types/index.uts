@@ -4,12 +4,12 @@ export type Direction = "row" | "column";
 export type Padding = string | number;
 
 export type Props = {
-   border: boolean;
-   borderColor: string;
-   direction: Direction;
-   padding: Padding;
-   uStyle: string;
-   uClass: string;
+   border?: boolean;
+   borderColor?: string;
+   direction?: Direction;
+   padding?: Padding;
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type Config = {

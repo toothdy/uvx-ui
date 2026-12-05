@@ -1,11 +1,11 @@
 export type Props = {
-   size: number;
-   left: number;
-   bottom: number;
-   gap: number;
-   zIndex: number;
-   disabled: boolean;
-   noSnapping: boolean;
+   size?: number;
+   left?: number;
+   bottom?: number;
+   gap?: number;
+   zIndex?: number;
+   disabled?: boolean;
+   noSnapping?: boolean;
 };
 
 export type Position = {

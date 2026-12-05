@@ -175,7 +175,6 @@ const handleLoadMore = (): void => {
 // 加载更多主体
 .uvx-load-more {
    display: flex;
-   flex: 1;
    flex-direction: row;
    align-items: center;
    justify-content: center;

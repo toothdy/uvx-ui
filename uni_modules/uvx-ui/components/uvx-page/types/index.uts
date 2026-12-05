@@ -1,13 +1,13 @@
 export type Direction = "none" | "vertical" | "horizontal" | "all";
 
 export type Props = {
-   direction: Direction;
-   bounces: boolean;
-   showScrollbar: boolean;
-   upperThreshold: number;
-   lowerThreshold: number;
-   scrollTop: number;
-   scrollWithAnimation: boolean;
+   direction?: Direction;
+   bounces?: boolean;
+   showScrollbar?: boolean;
+   upperThreshold?: number;
+   lowerThreshold?: number;
+   scrollTop?: number;
+   scrollWithAnimation?: boolean;
 };
 
 export type Emits = {

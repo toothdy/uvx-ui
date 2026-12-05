@@ -2,10 +2,10 @@ export type Key = string | number;
 export type Rows = Key[][];
 
 export type Props = {
-   random: boolean;
-   autoChange: boolean;
-   disKeys: Key[];
-   uSwitchKey: boolean;
+   random?: boolean;
+   autoChange?: boolean;
+   disKeys?: Key[];
+   uSwitchKey?: boolean;
 };
 
 export type Emits = {

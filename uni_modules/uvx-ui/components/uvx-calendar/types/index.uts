@@ -88,27 +88,27 @@ export type ChangeEvent = {
 
 /** 日历属性 */
 export type Props = {
-   cancelColor: string;
-   confirmColor: string;
-   title: string;
-   color: string;
-   date: DateValue;
-   selected: SelectedItem[];
-   lunar: boolean;
-   startDate: string;
-   endDate: string;
-   mode: Mode;
-   insert: boolean;
-   showMonth: boolean;
-   clearDate: boolean;
-   round: string | number;
-   closeOnClickOverlay: boolean;
-   startText: string;
-   endText: string;
-   allowSameDay: boolean;
-   readonly: boolean;
-   uStyle: string;
-   uClass: string;
+   cancelColor?: string;
+   confirmColor?: string;
+   title?: string;
+   color?: string;
+   date?: DateValue;
+   selected?: SelectedItem[];
+   lunar?: boolean;
+   startDate?: string;
+   endDate?: string;
+   mode?: Mode;
+   insert?: boolean;
+   showMonth?: boolean;
+   clearDate?: boolean;
+   round?: string | number;
+   closeOnClickOverlay?: boolean;
+   startText?: string;
+   endText?: string;
+   allowSameDay?: boolean;
+   readonly?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 日历事件 */

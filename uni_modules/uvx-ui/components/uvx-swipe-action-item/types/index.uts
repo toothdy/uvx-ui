@@ -21,13 +21,13 @@ export type Option = {
 };
 
 export type Props = {
-   show: boolean;
-   name: Name;
-   disabled: boolean;
-   autoClose: boolean;
-   threshold: number;
-   options: Option[];
-   duration: string | number;
+   show?: boolean;
+   name?: Name;
+   disabled?: boolean;
+   autoClose?: boolean;
+   threshold?: number;
+   options?: Option[];
+   duration?: string | number;
 };
 
 export type StateEvent = {

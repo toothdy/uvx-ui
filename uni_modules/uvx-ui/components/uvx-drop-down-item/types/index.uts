@@ -5,13 +5,13 @@ import type {
 
 /** 下拉筛选菜单项属性 */
 export type Props = {
-   name: string | number;
-   type: string | number;
-   label: string;
-   value: Value;
-   isDrop: boolean;
-   uStyle: string;
-   uClass: string;
+   name?: string | number;
+   type?: string | number;
+   label?: string;
+   value?: Value;
+   isDrop?: boolean;
+   uStyle?: string;
+   uClass?: string;
 };
 
 /** 下拉筛选菜单项事件 */

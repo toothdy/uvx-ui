@@ -3,25 +3,25 @@ export type Column = Item[];
 export type Columns = Column[];
 
 export type Props = {
-   showToolbar: boolean;
-   title: string;
-   round: string | number;
-   columns: Columns;
-   loading: boolean;
-   itemHeight: number;
-   cancelText: string;
-   confirmText: string;
-   cancelColor: string;
-   confirmColor: string;
-   color: string;
-   activeColor: string;
-   visibleItemCount: number;
-   keyName: string;
-   closeOnClickOverlay: boolean;
-   closeOnClickConfirm: boolean;
-   defaultIndex: number[];
-   uStyle: string;
-   uClass: string;
+   showToolbar?: boolean;
+   title?: string;
+   round?: string | number;
+   columns?: Columns;
+   loading?: boolean;
+   itemHeight?: number;
+   cancelText?: string;
+   confirmText?: string;
+   cancelColor?: string;
+   confirmColor?: string;
+   color?: string;
+   activeColor?: string;
+   visibleItemCount?: number;
+   keyName?: string;
+   closeOnClickOverlay?: boolean;
+   closeOnClickConfirm?: boolean;
+   defaultIndex?: number[];
+   uStyle?: string;
+   uClass?: string;
 };
 
 export type ChangeEvent = {

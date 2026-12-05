@@ -23,10 +23,11 @@
             :class="contentClasses"
             :style="contentStyle"
             @click.stop="handleContentClick"
-            <!-- #ifdef APP-HARMONY -->
-            @touchmove.stop="handleTouchMove"
-            <!-- #else -->
+            <!-- #ifdef WEB -->
             @touchmove.stop.prevent="handleTouchMove"
+            <!-- #endif -->
+            <!-- #ifdef APP -->
+            @touchmove.stop="handleTouchMove"
             <!-- #endif -->
          >
             <!-- 顶部状态栏安全区 -->
