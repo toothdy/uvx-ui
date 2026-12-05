@@ -1,7 +1,7 @@
 {
   "id": "uvx-ui",
   "displayName": "uvx-ui  面向 Android、iOS、鸿蒙、H5和微信小程序的uni-app x UI组件库",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "一个基于 uni-app x 面向 Android、iOS、鸿蒙、H5 和微信小程序的跨平台UI组件库",
   "keywords": [
     "uvxui,uvui,uvx-ui,uv-ui,原生组件库,UI组件库,Vapor,蒸汽模式"
