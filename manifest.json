@@ -2,8 +2,8 @@
 	"name": "uvx-ui 组件库",
 	"appid": "__UNI__8654F0B",
 	"description": "",
-	"versionName": "1.0.1",
-	"versionCode": "101",
+	"versionName": "1.0.2",
+	"versionCode": "102",
 	"uni-app-x": {
 		"vapor": true,
 		"styleIsolationVersion": "2",
