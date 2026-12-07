@@ -123,10 +123,26 @@ const itemStyle = computed((): UTSJSONObject => {
  */
 const refreshItemSize = (): void => {
    nextTick((): void => {
+      // #ifdef MP
+      // 小程序端不支持同步的 getBoundingClientRect，改用选择器测量
+      uni.createSelectorQuery()
+         .in(instance)
+         .select(".uvx-grid-item")
+         .boundingClientRect()
+         .exec((result): void => {
+            if (result.length == 0 || result[0] == null) return;
+            const rect = result[0] as NodeInfo;
+            if (rect.width == null) return;
+            if (rect.width > 0) itemSize.value = rect.width;
+         });
+      // #endif
+
+      // #ifndef MP
       const element = itemElement.value;
       if (element == null) return;
       const width = element.getBoundingClientRect().width;
       if (width > 0) itemSize.value = width;
+      // #endif
    });
 };
 

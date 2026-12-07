@@ -90,6 +90,10 @@ const scrollLeft = ref(0);
 const contentWidth = ref(0);
 // 滚动可视宽度
 const viewportWidth = ref(0);
+// #ifdef MP
+// 组件实例，用于限定选择器作用范围
+const instance = getCurrentInstance()!.proxy!;
+// #endif
 
 /**
  * 获取有效的尺寸数值
@@ -213,6 +217,21 @@ const handleScrollToLower = (): void => {
  */
 const init = (): void => {
    nextTick((): void => {
+      // #ifdef MP
+      // 小程序端不支持同步的 getBoundingClientRect，改用选择器测量
+      uni.createSelectorQuery()
+         .in(instance)
+         .select("#" + scrollId)
+         .boundingClientRect()
+         .exec((result): void => {
+            if (result.length == 0 || result[0] == null) return;
+            const rect = result[0] as NodeInfo;
+            if (rect.width == null) return;
+            viewportWidth.value = Math.max(0, rect.width);
+         });
+      // #endif
+
+      // #ifndef MP
       const element = uni.getElementById<UniScrollViewElement>(scrollId);
       if (element == null) return;
       try {
@@ -220,6 +239,7 @@ const init = (): void => {
       } catch (_error) {
          return;
       }
+      // #endif
    });
 };
 
