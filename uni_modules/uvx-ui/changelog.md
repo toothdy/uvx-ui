@@ -1,5 +1,13 @@
+## 1.0.3 (2026-12-07)
+- 新增 Signature 保存到相册能力（Web 端弹出长按保存提示）和 NumberBox 的 disableColor 属性
+- 适配支付宝小程序（QRCode、Barcode、Signature 画布组件及多个组件的属性兼容）
+- 修复 Text 放入 Cell 值插槽后标题被挤没、外边距不生效及微信小程序长文本不换行的问题
+- 修复 Input/Textarea/Search 在表单中占不满宽度、LoadMore 挤出兄弟节点的问题
+- 重构 Subsection 选中态为独立滑块，修复快速切换残留选中背景、分段模式边框有缝、App 端文字先于滑块变色的问题
+- 修复 Picker 暗色模式越界拖拽露白和 Calendar 选中背景残留的问题
+- 优化 DatetimePicker 默认可选范围、Switch 禁用态样式及禁用文字与背景配色
 ## 1.0.2 (2026-12-06)
-- 修复弹层内 Picker 滚轮、Calendar 年月选择无法滑动的问题（弹层触摸拦截按平台分级放行）
+- 修复弹层内 Picker 滚轮、Calendar 年月选择无法滑动的问题
 - 修复 Text/Input/Textarea/Search/LoadMore 多实例同页时内容上下被压裁的问题
 - 修复 Input/Textarea 未传入 formatter 时控制台 Missing required prop 告警（全库带默认值 Props 属性改为可选）
 - 优化 Button 点击态与 Swiper 视频轮播的跨平台兼容性

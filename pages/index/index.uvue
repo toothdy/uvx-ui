@@ -6,7 +6,7 @@
 				<view class="page-header__info">
 					<view class="page-header__info-title">
 						<text class="page-header__info-title-main">uvx-ui</text>
-						<text class="page-header__info-title-version">1.0.0</text>
+						<text class="page-header__info-title-version">1.0.3</text>
 					</view>
 					<text class="page-header__info-desc">{{ t("多平台快速开发的UI框架") }}</text>
 				</view>
