@@ -315,12 +315,10 @@ const hasMargin = (value: string | number): boolean => {
  */
 const getItemStyle = (index: number): UTSJSONObject => {
    const style: UTSJSONObject = {};
-   // #ifndef APP-ANDROID
    if (hasMargin(props.previousMargin) && hasMargin(props.nextMargin)) {
       style.set("border-radius", $uvx.format.unit(props.radius));
       if (index != currentIndex.value) style.set("transform", "scale(0.92)");
    }
-   // #endif
    return style;
 };
 

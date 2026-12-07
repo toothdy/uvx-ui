@@ -102,7 +102,6 @@
             </uvx-swiper>
          </view>
 
-         <!-- #ifndef APP-ANDROID -->
          <!-- 卡片式轮播 -->
          <view class="uvx-demo-block">
             <view class="uvx-demo-block__title">
@@ -115,10 +114,8 @@
                circular
                :autoplay="false"
                radius="5"
-               bg-color="var(--uvx-container)"
             ></uvx-swiper>
          </view>
-         <!-- #endif -->
       </view>
    </uvx-page>
 </template>

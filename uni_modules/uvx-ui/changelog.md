@@ -6,6 +6,7 @@
 - 重构 Subsection 选中态为独立滑块，修复快速切换残留选中背景、分段模式边框有缝、App 端文字先于滑块变色的问题
 - 修复 Picker 暗色模式越界拖拽露白和 Calendar 选中背景残留的问题
 - 修复 Subsection、Tabs、Vtabs、Grid、ScrollList、Album、Parse 在小程序端无法测量节点尺寸的问题
+- 修复 Swiper 卡片式在安卓端不生效的问题
 - 优化 DatetimePicker 默认可选范围、Switch 禁用态样式及禁用文字与背景配色
 ## 1.0.2 (2026-12-06)
 - 修复弹层内 Picker 滚轮、Calendar 年月选择无法滑动的问题
