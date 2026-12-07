@@ -6,7 +6,9 @@
          :value="innerValue"
          :style="fieldStyle"
          :placeholder="placeholder"
+         <!-- #ifdef APP -->
          :placeholder-class="placeholderClass"
+         <!-- #endif -->
          :placeholder-style="placeholderStyleText"
          :disabled="disabled"
          :focus="focus"
@@ -15,7 +17,9 @@
          :cursor="cursor"
          :selection-start="selectionStart"
          :selection-end="selectionEnd"
+         <!-- #ifndef MP-ALIPAY -->
          :confirm-hold="confirmHold"
+         <!-- #endif -->
          <!-- #ifdef WEB || MP-WEIXIN || APP-IOS || APP-HARMONY -->
          :confirm-type="confirmType"
          <!-- #endif -->
@@ -362,6 +366,9 @@ onUnmounted((): void => {
 .uvx-textarea {
    position: relative;
    display: flex;
+   // 横向容器（如 uvx-form-item 插槽）里占满剩余宽度
+   // 基准取内容尺寸，纵向父高 auto 时不会被均分压裁（不能用 flex: 1）
+   flex: 1 1 auto;
    flex-direction: row;
    padding: 9px;
    border-radius: 4px;
@@ -394,6 +401,11 @@ onUnmounted((): void => {
       padding: 0;
       font-size: 15px;
       line-height: 20px;
+
+      /* #ifdef WEB */
+      // Web 运行时给内置 textarea 默认加了白底，会盖住外层容器的背景（如禁用底色）
+      background-color: transparent;
+      /* #endif */
    }
 
    // 字数统计固定在容器右下角
@@ -405,7 +417,6 @@ onUnmounted((): void => {
       font-size: 12px;
       line-height: 16px;
       color: var(--uvx-text-tips);
-      background-color: var(--uvx-container);
 
       &--disabled {
          background-color: transparent;

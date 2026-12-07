@@ -489,7 +489,7 @@ defineExpose({ open, close });
       }
 
       &--disabled {
-         color: var(--uvx-disabled);
+         color: var(--uvx-text-disabled);
       }
    }
 

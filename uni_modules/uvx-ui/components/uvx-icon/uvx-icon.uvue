@@ -251,7 +251,7 @@ $uvx-icon-label-line-height: 1 !default;
 		&--error   { color: var(--uvx-error); }
 		&--info    { color: var(--uvx-info); }
 		&--main    { color: var(--uvx-text-main); }
-		&--disabled { color: var(--uvx-disabled); }
+		&--disabled { color: var(--uvx-text-disabled); }
 	}
 
 	&__img {

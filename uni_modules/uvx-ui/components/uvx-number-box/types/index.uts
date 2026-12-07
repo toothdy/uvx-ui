@@ -37,6 +37,7 @@ export type Props = {
    color?: string;
    buttonSize?: Value;
    bgColor?: string;
+   disableColor?: string;
    cursorSpacing?: Value;
    disablePlus?: boolean;
    disableMinus?: boolean;

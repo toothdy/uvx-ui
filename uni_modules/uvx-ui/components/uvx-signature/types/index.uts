@@ -29,7 +29,9 @@ export type SignatureChangeEvent = {
 
 /** 组件属性。 */
 export type Props = {
+   /** 签名板宽度 */
    width?: string | number;
+   /** 签名区域高度 */
    height?: string | number;
    backgroundColor?: string;
    penColor?: string;
@@ -39,6 +41,7 @@ export type Props = {
    penWidths?: number[];
    showToolbar?: boolean;
    disabled?: boolean;
+   h5SaveTip?: boolean;
    uStyle?: string;
    uClass?: string;
 };
@@ -48,5 +51,6 @@ export type Emits = {
    ready: [];
    change: [event: SignatureChangeEvent];
    export: [tempFilePath: string];
+   save: [tempFilePath: string];
    error: [message: string];
 };

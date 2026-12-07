@@ -12,7 +12,9 @@
             class="uvx-image__image"
             :src="src"
             :mode="imageMode"
+            <!-- #ifdef MP -->
             :lazy-load="lazyLoad"
+            <!-- #endif -->
             :style="imageStyle"
             @load="handleLoad"
             @error="handleError"

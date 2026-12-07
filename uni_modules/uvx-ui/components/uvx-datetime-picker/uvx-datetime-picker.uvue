@@ -34,8 +34,8 @@
  * @property {Boolean} showToolbar 是否显示顶部操作栏，默认 true
  * @property {String} title 顶部标题
  * @property {String} mode date、time、year-month、datetime 或 year，默认 datetime
- * @property {Number} maxDate 可选的最大时间戳，默认当前时间后十年
- * @property {Number} minDate 可选的最小时间戳，默认当前时间前十年
+ * @property {Number} maxDate 可选的最大时间戳，默认当前时间50年后
+ * @property {Number} minDate 可选的最小时间戳，默认当前时间50年前
  * @property {Number} minHour 时间模式的最小小时，默认 0
  * @property {Number} maxHour 时间模式的最大小时，默认 23
  * @property {Number} minMinute 时间模式的最小分钟，默认 0
@@ -94,8 +94,8 @@ const props = withDefaults(defineProps<Props>(), {
    showToolbar: true,
    title: "",
    mode: "datetime",
-   maxDate: new Date(new Date().getFullYear() + 10, 0, 1).getTime(),
-   minDate: new Date(new Date().getFullYear() - 10, 0, 1).getTime(),
+   maxDate: new Date(new Date().getFullYear() + 50, 0, 1).getTime(),
+   minDate: new Date(new Date().getFullYear() - 50, 0, 1).getTime(),
    minHour: 0,
    maxHour: 23,
    minMinute: 0,
@@ -193,14 +193,16 @@ const pad = (value: number): string => {
  * @returns number
  */
 const parseDateValue = (value: PickerValue): number => {
-   let timestamp = 0;
+   // 空值默认落到最小日期，避免 minDate 为负时被夹成 0
+   let timestamp = props.minDate;
    if (typeof value == "number") {
       timestamp = value;
    } else if (value.trim() != "") {
       const numericValue = Number(value);
       timestamp = isNaN(numericValue) ? new Date(value).getTime() : numericValue;
    }
-   if (isNaN(timestamp) || timestamp <= 0) timestamp = props.minDate;
+   // 负时间戳是 1970 年前的合法日期，仅 NaN 视为无效
+   if (isNaN(timestamp)) timestamp = props.minDate;
    return Math.min(props.maxDate, Math.max(props.minDate, timestamp));
 };
 

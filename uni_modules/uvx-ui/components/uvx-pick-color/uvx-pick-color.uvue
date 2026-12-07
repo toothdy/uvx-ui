@@ -157,7 +157,7 @@
  * uvx-pick-color 颜色选择器
  * @description 从底部弹出并通过面板、色相条和透明度条选择颜色。
  * @tutorial https://www.uvxui.cn/components/pick-color.html
- * @property {Color} color 初始颜色，默认透明黑色
+ * @property {Color} color 初始颜色，默认不透明黑色
  * @property {Color[]} prefabColor 预设颜色列表
  * @property {Boolean} closeOnClickOverlay 是否允许点击遮罩关闭，默认 true
  * @property {String} title 顶部标题
@@ -220,7 +220,8 @@ const DEFAULT_COLORS: Color[] = [
 ];
 
 const props = withDefaults(defineProps<Props>(), {
-   color: (): Color => ({ r: 0, g: 0, b: 0, a: 0 }),
+   // 默认不透明：透明度从 0 起步时预览圆始终是空的
+   color: (): Color => ({ r: 0, g: 0, b: 0, a: 1 }),
    prefabColor: (): Color[] => [],
    closeOnClickOverlay: true,
    title: "",

@@ -110,7 +110,8 @@ const onClick = () : void => {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	background-color: var(--uvx-disabled);
+	// 底色借用文字禁用色，保证白色图标可读
+	background-color: var(--uvx-text-disabled);
 
 	&__text {
 		font-size: 12px;

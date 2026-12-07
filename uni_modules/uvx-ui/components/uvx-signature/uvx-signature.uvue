@@ -31,6 +31,21 @@
          ></canvas>
       </view>
       <!-- #endif -->
+      <!-- #ifdef MP-ALIPAY -->
+      <!-- 支付宝端必须等 canvas 的 ready 事件后才能获取上下文 -->
+      <view :id="surfaceId" ref="surfaceRef" class="uvx-signature__surface">
+         <canvas
+            :id="canvasId"
+            class="uvx-signature__canvas"
+            :style="canvasStyle"
+            @ready="handleCanvasReady"
+            @touchstart.stop.prevent="handleTouchStart"
+            @touchmove.stop.prevent="handleTouchMove"
+            @touchend.stop.prevent="handleTouchEnd"
+            @touchcancel.stop.prevent="handleTouchCancel"
+         ></canvas>
+      </view>
+      <!-- #endif -->
       <!-- #if APP-ANDROID || APP-IOS || APP-HARMONY -->
       <view :id="surfaceId" ref="surfaceRef" class="uvx-signature__surface">
          <canvas
@@ -121,6 +136,29 @@
             </view>
          </view>
       </view>
+
+      <!-- 保存提示 -->
+      <!-- #ifdef WEB -->
+      <uvx-overlay
+         :show="isH5Save"
+         :z-index="100"
+         :opacity="0.68"
+         @click="handleCloseSaveTip"
+      >
+         <view class="uvx-signature__save-content">
+            <view class="uvx-signature__save-panel" @click.stop="()=>{}">
+               <slot name="h5save" :temp-file-path="tempFilePath">
+                  <image
+                     class="uvx-signature__save-image"
+                     mode="aspectFit"
+                     :src="tempFilePath"
+                  ></image>
+                  <text class="uvx-signature__save-text">{{ t("请长按签名进行保存") }}</text>
+               </slot>
+            </view>
+         </view>
+      </uvx-overlay>
+      <!-- #endif -->
    </view>
 </template>
 
@@ -139,18 +177,22 @@
  * @property {Number[]} penWidths 工具栏预设宽度
  * @property {Boolean} showToolbar 是否显示内置工具栏，默认 true
  * @property {Boolean} disabled 是否禁用绘制和工具栏，默认 false
+ * @property {Boolean} h5SaveTip Web 端保存时是否显示长按保存提示，默认 true
  * @property {String} uStyle 根节点自定义样式
  * @property {String} uClass 根节点自定义类名
  * @event {Function} ready 画布初始化完成时触发
  * @event {Function} change 签名内容变化时触发
- * @event {Function} export PNG 临时文件导出完成时触发
+ * @event {Function} export PNG 临时文件导出完成时触发（Web 端为 dataURL）
+ * @event {Function} save 保存到系统相册成功时触发，返回文件路径（Web 端不触发，改为弹长按保存面板并触发 export）
  * @event {Function} error 初始化或导出失败时触发，返回错误信息
+ * @slot h5save Web 端自定义保存提示，提供 tempFilePath
  * @method init() 重新测量画布并重绘签名
  * @method undo() 撤销最后一笔
  * @method redo() 恢复最后一次撤销
  * @method clear() 清空签名，清空操作不可撤销
  * @method isEmpty() 判断是否存在画笔笔画，不执行像素级判空
  * @method toTempFilePath() 导出 PNG 临时文件
+ * @method save() 保存签名到系统相册，Web 端弹出长按保存提示
  * @example <uvx-signature ref="signature" @export="handleExport"></uvx-signature>
  */
 import { $uvx } from "../../index.uts";
@@ -190,6 +232,7 @@ const props = withDefaults(defineProps<Props>(), {
    penWidths: (): number[] => [],
    showToolbar: true,
    disabled: false,
+   h5SaveTip: true,
    uStyle: "",
    uClass: "",
 });
@@ -215,6 +258,10 @@ const canRedo = ref(false);
 const isReady = ref(false);
 // 是否正在导出
 const isExporting = ref(false);
+// 最近一次导出路径（Web 端为 dataURL，供保存提示面板使用）
+const tempFilePath = ref("");
+// Web 端保存提示面板显隐
+const isH5Save = ref(false);
 
 let canvasContext: CanvasContext | null = null;
 let context: CanvasRenderingContext2D | null = null;
@@ -231,6 +278,10 @@ let lastTouchTime = 0;
 let initTimer = 0;
 let initToken = 0;
 let isUnmounted = false;
+// #ifdef MP-ALIPAY
+// 画布是否已 ready
+let isCanvasReady = false;
+// #endif
 // #ifdef WEB
 let mouseDownCallback: UniCallbackWrapper | null = null;
 let mouseMoveCallback: UniCallbackWrapper | null = null;
@@ -413,8 +464,15 @@ const measureCanvas = async (): Promise<boolean> => {
    const promise = surface.getBoundingClientRectAsync();
    if (promise == null) return false;
    const rect = await promise;
+   // #ifdef MP-ALIPAY
+   // 支付宝端 offsetWidth/offsetHeight 为部分支持，容器与画布同尺寸，改取容器测量值
+   const width = rect.width;
+   const height = rect.height;
+   // #endif
+   // #ifndef MP-ALIPAY
    const width = canvas.offsetWidth;
    const height = canvas.offsetHeight;
+   // #endif
    if (rect.width <= 0 || rect.height <= 0 || width <= 0 || height <= 0) return false;
    canvasRect = rect;
    canvasWidth = width;
@@ -445,7 +503,7 @@ const scheduleInit = (attempt: number, token: number): void => {
             return;
          }
          if (!hasMeasured) {
-            emit("error", "canvas size is invalid");
+            emit("error", "画布尺寸无效");
             return;
          }
          isReady.value = true;
@@ -467,19 +525,25 @@ const init = (): void => {
    activeStroke = null;
    inputSource = "none";
    activeTouchId = -1;
+   // #ifdef MP-ALIPAY
+   // 支付宝端画布 ready 前无法获取上下文，等 ready 事件回调后再初始化
+   if (!isCanvasReady) return;
+   // #endif
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
-      emit("error", "component is unavailable");
+      emit("error", "组件实例不可用");
       return;
    }
    uni.createCanvasContextAsync({
       id: canvasId,
+      // #ifndef MP-ALIPAY
       component,
+      // #endif
       success: (value: CanvasContext): void => {
          if (isUnmounted || token != initToken) return;
          const valueContext = value.getContext("2d");
          if (valueContext == null) {
-            emit("error", "canvas context is unavailable");
+            emit("error", "画布上下文不可用");
             return;
          }
          canvasContext = value;
@@ -491,6 +555,17 @@ const init = (): void => {
          emit("error", error.errMsg);
       },
    });
+};
+
+/**
+ * 画布就绪（支付宝端首次获取上下文必须在此回调中进行）
+ * @returns null
+ */
+const handleCanvasReady = (): void => {
+   // #ifdef MP-ALIPAY
+   isCanvasReady = true;
+   init();
+   // #endif
 };
 
 /**
@@ -841,35 +916,90 @@ const clear = (): void => {
 };
 
 /**
- * 导出 PNG 临时文件
+ * 处理导出结果
+ * @param path 导出路径，Web 端为 dataURL
+ * @param shouldSave 是否继续保存到系统相册
  * @returns null
  */
-const toTempFilePath = (): void => {
+const handleExportSuccess = (path: string, shouldSave: boolean): void => {
+   tempFilePath.value = path;
+   // #ifdef WEB
+   if (shouldSave) isH5Save.value = props.h5SaveTip;
+   emit("export", path);
+   return;
+   // #endif
+   // #ifndef WEB
+   if (!shouldSave) {
+      emit("export", path);
+      return;
+   }
+   uni.saveImageToPhotosAlbum({
+      filePath: path,
+      success: (): void => {
+         emit("save", path);
+      },
+      fail: (error): void => {
+         emit("error", error.errMsg);
+      },
+   });
+   // #endif
+};
+
+/**
+ * 关闭 Web 保存提示面板
+ * @returns null
+ */
+const handleCloseSaveTip = (): void => {
+   isH5Save.value = false;
+};
+
+/**
+ * 导出签名并按需保存
+ * @param shouldSave 是否保存到系统相册
+ * @returns null
+ */
+const exportImage = (shouldSave: boolean): void => {
    if (!isReady.value) {
-      emit("error", "signature is not ready");
+      emit("error", "签名板尚未就绪");
       return;
    }
    if (activeStroke != null) finishStroke(inputSource);
    if (isEmpty()) {
-      emit("error", "signature is empty");
+      emit("error", "签名为空，请先签名");
       return;
    }
    if (isExporting.value) {
-      emit("error", "export is already in progress");
+      emit("error", "正在导出中，请稍候");
       return;
    }
    isExporting.value = true;
-   // #if WEB || MP-WEIXIN
+   // #ifdef WEB
+   const currentContext = context;
+   if (currentContext == null) {
+      isExporting.value = false;
+      emit("error", "画布上下文不可用");
+      return;
+   }
+   const dataUrl = currentContext.canvas.toDataURL("image/png");
+   isExporting.value = false;
+   if (dataUrl == "") {
+      emit("error", "导出结果为空");
+      return;
+   }
+   handleExportSuccess(dataUrl, shouldSave);
+   return;
+   // #endif
+   // #ifdef MP-WEIXIN || MP-ALIPAY
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       isExporting.value = false;
-      emit("error", "component is unavailable");
+      emit("error", "组件实例不可用");
       return;
    }
    const currentContext = context;
    if (currentContext == null) {
       isExporting.value = false;
-      emit("error", "canvas context is unavailable");
+      emit("error", "画布上下文不可用");
       return;
    }
    uni.canvasToTempFilePath({
@@ -878,7 +1008,7 @@ const toTempFilePath = (): void => {
       fileType: "png",
       success: (result): void => {
          isExporting.value = false;
-         emit("export", result.tempFilePath);
+         handleExportSuccess(result.tempFilePath, shouldSave);
       },
       fail: (error): void => {
          isExporting.value = false;
@@ -891,7 +1021,7 @@ const toTempFilePath = (): void => {
    const element = uni.getElementById(surfaceId);
    if (element == null) {
       isExporting.value = false;
-      emit("error", "snapshot element is unavailable");
+      emit("error", "快照元素不可用");
       return;
    }
    element!.takeSnapshot({
@@ -899,7 +1029,7 @@ const toTempFilePath = (): void => {
       format: "png",
       success: (result: TakeSnapshotSuccess): void => {
          isExporting.value = false;
-         emit("export", result.tempFilePath);
+         handleExportSuccess(result.tempFilePath, shouldSave);
       },
       fail: (error: TakeSnapshotFail): void => {
          isExporting.value = false;
@@ -907,6 +1037,16 @@ const toTempFilePath = (): void => {
       },
    });
    // #endif
+};
+
+/** 导出签名临时文件。 */
+const toTempFilePath = (): void => {
+   exportImage(false);
+};
+
+/** 保存签名到系统相册。 */
+const save = (): void => {
+   exportImage(true);
 };
 
 watch((): string => props.penColor, (value: string): void => {
@@ -944,7 +1084,7 @@ onUnmounted((): void => {
    context = null;
 });
 
-defineExpose({ init, undo, redo, clear, isEmpty, toTempFilePath });
+defineExpose({ init, undo, redo, clear, isEmpty, toTempFilePath, save });
 </script>
 
 <style lang="scss" scoped>
@@ -1090,4 +1230,38 @@ defineExpose({ init, undo, redo, clear, isEmpty, toTempFilePath });
    border-radius: 50%;
    background-color: var(--uvx-text-main);
 }
+
+/* #ifdef WEB */
+// Web 保存内容
+.uvx-signature__save-content {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   width: 100%;
+   height: 100%;
+}
+
+// Web 保存面板
+.uvx-signature__save-panel {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+// 保存图片（签名横向比例，aspectFit 完整显示）
+.uvx-signature__save-image {
+   width: 640rpx;
+   height: 360rpx;
+   padding: 24rpx;
+}
+
+// 保存提示文字
+.uvx-signature__save-text {
+   margin-top: 20rpx;
+   color: #ffffff;
+   font-size: 32rpx;
+   font-weight: 700;
+}
+/* #endif */
 </style>

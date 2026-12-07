@@ -31,7 +31,7 @@
          <!-- #ifdef MP-WEIXIN || APP -->
          :adjust-position="adjustPosition"
          <!-- #endif -->
-         <!-- #ifdef MP-WEIXIN || APP-ANDROID || APP-IOS || (APP-HARMONY && !VUE3-VAPOR) -->
+         <!-- #ifdef MP-WEIXIN || APP -->
          :hold-keyboard="holdKeyboard"
          <!-- #endif -->
          @input="handleInput"
@@ -378,6 +378,9 @@ onUnmounted((): void => {
 // 输入框布局及边框
 .uvx-input {
    display: flex;
+   // 横向容器（如 uvx-form-item 插槽）里占满剩余宽度
+   // 基准取内容尺寸，纵向父高 auto 时不会被均分压裁（不能用 flex: 1）
+   flex: 1 1 auto;
    flex-direction: row;
    align-items: center;
    min-width: 0;
@@ -416,6 +419,11 @@ onUnmounted((): void => {
       min-width: 0;
       height: 24px;
       padding: 0;
+
+      /* #ifdef WEB */
+      // Web 运行时给内置 input 默认加了白底，会盖住外层容器的背景（如禁用底色）
+      background-color: transparent;
+      /* #endif */
    }
 
    &__prefix {

@@ -361,7 +361,7 @@ defineExpose({ getName, getExpanded, setExpanded, syncFromCollapse });
 
    // 禁用标题文字
    &__title--disabled {
-      color: var(--uvx-disabled);
+      color: var(--uvx-text-disabled);
    }
 
    // 标题右侧文字
@@ -374,7 +374,7 @@ defineExpose({ getName, getExpanded, setExpanded, syncFromCollapse });
 
    // 禁用标题右侧文字
    &__value--disabled {
-      color: var(--uvx-disabled);
+      color: var(--uvx-text-disabled);
    }
 
    // 内容裁剪区域

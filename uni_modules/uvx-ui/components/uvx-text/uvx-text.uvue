@@ -35,9 +35,11 @@
 			@getphonenumber="handlePhoneNumber"
 			@getuserinfo="handleUserInfo"
 			@error="handleOpenTypeError"
-			@opensetting="handleOpenSetting"
 			@launchapp="handleLaunchApp"
+			<!-- #ifndef MP-ALIPAY -->
+			@opensetting="handleOpenSetting"
 			@contact="handleContact"
+			<!-- #endif -->
 			@chooseavatar="handleChooseAvatar"
 		>{{ displayValue }}</button>
 		<uvx-link
@@ -198,7 +200,7 @@ const containerStyle = computed(() : UTSJSONObject => {
 const valueStyle = computed(() : UTSJSONObject => {
 	const style : UTSJSONObject = {};
 	style.set("text-align", props.align);
-	style.set('text-decoration', props.decoration);
+	style.set("text-decoration-line", props.decoration);
 	style.set('font-weight', props.bold ? 'bold' : 'normal');
 	style.set('word-wrap', props.wordWrap);
 	
@@ -398,7 +400,9 @@ const handleChooseAvatar = (event : UniEvent): void => {
 	flex-direction: row;
 	align-items: center;
 	flex-wrap: nowrap;
-	width: 100%;
+	/* 纵向靠交叉轴 stretch 占满(不写 width: 100%,外边距才会生效) */
+	/* 横向按内容宽度、可收缩,不挤占 flex: 1 的兄弟节点 */
+	flex: 0 1 auto;
 	/* #ifdef WEB */
 	min-width: 0;
 	/* #endif */
@@ -415,12 +419,13 @@ const handleChooseAvatar = (event : UniEvent): void => {
 		color: var(--uvx-text-content);
 		display: flex;
 		/* #ifdef WEB || MP */
+		/* 按内容宽度、可收缩;元素默认不收缩,长文本会被撑成单行而不换行 */
+		flex: 0 1 auto;
 		flex-wrap: wrap;
 		align-items: center;
 		/* #endif */
 		/* #ifdef WEB */
 		display: block;
-		flex: 1;
 		min-width: 0;
 		max-width: 100%;
 		white-space: normal;

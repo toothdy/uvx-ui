@@ -338,7 +338,7 @@ const getBarTextStyle = (index: number): UTSJSONObject => {
       "font-style",
       "line-height",
       "text-align",
-      "text-decoration",
+      "text-decoration-line",
    ];
    for (let propertyIndex = 0; propertyIndex < properties.length; propertyIndex++) {
       const property = properties[propertyIndex];
@@ -941,7 +941,7 @@ defineExpose({ init });
 
 // 禁用标签文字
 .uvx-vtabs__bar-text--disabled {
-   color: var(--uvx-disabled);
+   color: var(--uvx-text-disabled);
 }
 
 // 标签徽标容器

@@ -4,10 +4,12 @@
       :class="[border ? 'uvx-list--border' : '', uClass]"
       :style="listStyle"
       direction="vertical"
+      <!-- #ifndef WEB -->
       :bounces="true"
+      <!-- #endif -->
       :show-scrollbar="true"
       @scroll="handleScroll"
-      <!-- #ifndef MP-WEIXIN -->
+      <!-- #ifndef MP-ALIPAY -->
       @scrolltolower="handleScrollToLower"
       <!-- #endif -->
    >

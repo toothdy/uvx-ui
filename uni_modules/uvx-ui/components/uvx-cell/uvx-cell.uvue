@@ -245,7 +245,7 @@ const clickHandler = (e : Event) => {
 			color: var(--uvx-text-main);
 
 			&.uvx-cell--disabled {
-				color: var(--uvx-disabled);
+				color: var(--uvx-text-disabled);
 			}
 
 			&--large {
@@ -261,7 +261,7 @@ const clickHandler = (e : Event) => {
 		color: var(--uvx-text-tips);
 
 		&.uvx-cell--disabled {
-			color: var(--uvx-disabled);
+			color: var(--uvx-text-disabled);
 		}
 
 		&--large {
@@ -276,7 +276,7 @@ const clickHandler = (e : Event) => {
 		color: var(--uvx-text-content);
 
 		&.uvx-cell--disabled {
-			color: var(--uvx-disabled);
+			color: var(--uvx-text-disabled);
 		}
 
 		&--large {

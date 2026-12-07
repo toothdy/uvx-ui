@@ -6,14 +6,14 @@
       @tap="handleClick"
    >
       <slot>
-         <!-- #ifdef MP-WEIXIN || MP-QQ || MP-BAIDU -->
+         <!-- #ifdef MP-WEIXIN -->
          <open-data
             v-if="showMpAvatar"
             type="userAvatarUrl"
             :style="contentStyle"
          />
          <!-- #endif -->
-         <!-- #ifndef MP-WEIXIN || MP-QQ || MP-BAIDU -->
+         <!-- #ifndef MP-WEIXIN -->
          <template v-if="showMpAvatar"></template>
          <!-- #endif -->
 
@@ -322,8 +322,9 @@ watch((): string => props.src, handleSourceChange);
 }
 
 // 有背景的头像
+// 默认底色借用文字禁用色（#c0c4cc，与 uv-ui 默认底色一致），保证白色文字可读
 .uvx-avatar--filled {
-   background-color: var(--uvx-disabled);
+   background-color: var(--uvx-text-disabled);
 }
 
 // 文字头像

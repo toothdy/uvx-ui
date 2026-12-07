@@ -21,7 +21,7 @@
                   name="minus"
                   size="15"
                   bold
-                  :color="minusIconColor"
+                  :color="iconColor"
                   :u-style="iconStyle"
                ></uvx-icon>
             </view>
@@ -35,7 +35,9 @@
             :class="{ 'uvx-number-box__input--disabled': disabled || disabledInput }"
             :value="currentValue"
             :disabled="disabled || disabledInput"
+            <!-- #ifndef WEB || MP-ALIPAY-->
             :cursor-spacing="cursorSpacingValue"
+            <!-- #endif -->
             :style="inputStyle"
             type="number"
             @input="handleInput"
@@ -64,7 +66,7 @@
                   name="plus"
                   size="15"
                   bold
-                  :color="plusIconColor"
+                  :color="iconColor"
                   :u-style="iconStyle"
                ></uvx-icon>
             </view>
@@ -95,6 +97,7 @@
  * @property {String} color 输入文字和按钮图标颜色，空值时跟随主题
  * @property {String | Number} buttonSize 按钮宽高和输入框高度
  * @property {String} bgColor 输入框和按钮背景色，空值时跟随主题
+ * @property {String} disableColor 禁用状态背景色（按钮和输入框），空值时跟随主题
  * @property {String | Number} cursorSpacing 光标与键盘的距离
  * @property {Boolean} disablePlus 是否禁用增加按钮
  * @property {Boolean} disableMinus 是否禁用减少按钮
@@ -144,6 +147,7 @@ const props = withDefaults(defineProps<Props>(), {
    color: "",
    buttonSize: 30,
    bgColor: "",
+   disableColor: "",
    cursorSpacing: 100,
    disablePlus: false,
    disableMinus: false,
@@ -238,26 +242,14 @@ const isMinusDisabled = computed((): boolean => {
  * @returns string
  */
 const inputColor = computed((): string => {
-   return !$uvx.string.empty(props.color)
-      ? props.color
-      : (isDark.value ? "#f5f5f5" : "#303133");
+   return !$uvx.string.empty(props.color) ? props.color : (isDark.value ? "#f5f5f5" : "#303133");
 });
 
 /**
- * 减少图标颜色
+ * 图标颜色
  * @returns string
  */
-const minusIconColor = computed((): string => {
-   if (isMinusDisabled.value) return "main";
-   return !$uvx.string.empty(props.color) ? props.color : "main";
-});
-
-/**
- * 增加图标颜色
- * @returns string
- */
-const plusIconColor = computed((): string => {
-   if (isPlusDisabled.value) return "main";
+const iconColor = computed((): string => {
    return !$uvx.string.empty(props.color) ? props.color : "main";
 });
 
@@ -270,6 +262,7 @@ const minusButtonStyle = computed((): UTSJSONObject => {
       width: $uvx.format.unit(props.buttonSize),
       height: $uvx.format.unit(props.buttonSize),
    };
+   if (isMinusDisabled.value && !$uvx.string.empty(props.disableColor)) style.set("background-color", props.disableColor);
    if (!isMinusDisabled.value && !$uvx.string.empty(props.bgColor)) style.set("background-color", props.bgColor);
    return style;
 });
@@ -283,6 +276,7 @@ const plusButtonStyle = computed((): UTSJSONObject => {
       width: $uvx.format.unit(props.buttonSize),
       height: $uvx.format.unit(props.buttonSize),
    };
+   if (isPlusDisabled.value && !$uvx.string.empty(props.disableColor)) style.set("background-color", props.disableColor);
    if (!isPlusDisabled.value && !$uvx.string.empty(props.bgColor)) style.set("background-color", props.bgColor);
    return style;
 });
@@ -300,6 +294,7 @@ const inputStyle = computed((): UTSJSONObject => {
       color: inputColor.value,
    };
 	
+   if (isInputDisabled && !$uvx.string.empty(props.disableColor)) style.set("background-color", props.disableColor);
    if (!isInputDisabled && !$uvx.string.empty(props.bgColor)) {
 		style.set("background-color", props.bgColor);
 	}

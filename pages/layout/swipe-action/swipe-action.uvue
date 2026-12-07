@@ -237,7 +237,7 @@ const handleDeleteConfirm = (): void => {
 
    // 禁用态文字
    &__cell-text--disabled {
-      color: var(--uvx-disabled);
+      color: var(--uvx-text-disabled);
    }
 }
 </style>

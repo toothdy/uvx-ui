@@ -95,12 +95,25 @@ const getDayClasses = (day: Day): string[] => {
  */
 const getDayStyle = (day: Day): UTSJSONObject => {
    const style: UTSJSONObject = {};
-   if ($uvx.string.empty(props.color) || day.isDisabled) return style;
-   if (isActiveDay(day)) {
-      style.set("background-color", props.color);
-   } else if (day.isInRange) {
-      style.set("background-color", $uvx.color.mix(props.color, "#ffffff", 0.85));
+   // App 端动态 class 增删会残留旧样式，背景/透明度一律内联显式赋值
+   if (day.isDisabled) {
+      style.set("background-color", "var(--uvx-disabled)");
+      style.set("opacity", "0.55");
+      return style;
    }
+   if (isActiveDay(day)) {
+      style.set("background-color", $uvx.string.empty(props.color) ? "var(--uvx-primary)" : props.color);
+      return style;
+   }
+   if (day.isInRange) {
+      style.set("background-color", $uvx.string.empty(props.color)
+         ? "var(--uvx-hover)"
+         : $uvx.color.mix(props.color, "#ffffff", 0.85));
+      return style;
+   }
+   // 普通格给显式终值，避免上一个状态的背景残留
+   style.set("background-color", "var(--uvx-container)");
+   style.set("opacity", "1");
    return style;
 };
 
@@ -137,8 +150,20 @@ const getDateTextClasses = (day: Day): string[] => {
  */
 const getDateTextStyle = (day: Day): UTSJSONObject => {
    const style: UTSJSONObject = {};
-   if ($uvx.string.empty(props.color) || day.isDisabled || isActiveDay(day)) return style;
-   if (day.isInRange || day.isToday) style.set("color", props.color);
+   // 文字颜色内联显式赋值，值与原类样式一致，避免 App 端类更新丢失/残留
+   if (day.isDisabled) {
+      style.set("color", "var(--uvx-text-placeholder)");
+      return style;
+   }
+   if (isActiveDay(day)) {
+      style.set("color", "#ffffff");
+      return style;
+   }
+   if (day.isInRange || day.isToday) {
+      style.set("color", $uvx.string.empty(props.color) ? "var(--uvx-primary)" : props.color);
+      return style;
+   }
+   style.set("color", "var(--uvx-text-main)");
    return style;
 };
 
@@ -191,14 +216,27 @@ const getBottomText = (day: Day): string => {
  */
 const getInfoTextStyle = (day: Day, isTop: boolean): UTSJSONObject => {
    const style: UTSJSONObject = {};
-   if (day.isDisabled || isActiveDay(day)) return style;
-   if (day.isInRange && !$uvx.string.empty(props.color)) {
-      style.set("color", props.color);
+   // 文字颜色内联显式赋值，值与原类样式一致，避免 App 端类更新丢失/残留
+   if (day.isDisabled) {
+      style.set("color", "var(--uvx-text-placeholder)");
       return style;
    }
-   if (day.extraInfo == null) return style;
-   const color = isTop ? day.extraInfo.topinfoColor : day.extraInfo.infoColor;
-   if (color != null && !$uvx.string.empty(color)) style.set("color", color);
+   if (isActiveDay(day)) {
+      style.set("color", "#ffffff");
+      return style;
+   }
+   if (day.isInRange) {
+      style.set("color", $uvx.string.empty(props.color) ? "var(--uvx-primary)" : props.color);
+      return style;
+   }
+   if (day.extraInfo != null) {
+      const color = isTop ? day.extraInfo.topinfoColor : day.extraInfo.infoColor;
+      if (color != null && !$uvx.string.empty(color)) {
+         style.set("color", color);
+         return style;
+      }
+   }
+   style.set("color", "var(--uvx-text-content)");
    return style;
 };
 
