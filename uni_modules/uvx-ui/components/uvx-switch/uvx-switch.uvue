@@ -3,14 +3,13 @@
       class="uvx-switch"
       :class="[
          isActive ? 'uvx-switch--active' : '',
-         disabled ? 'uvx-switch--disabled' : '',
          uClass,
       ]"
       :style="switchStyle"
       @click="handleClick"
    >
       <!-- 关闭状态背景 -->
-      <view class="uvx-switch__background" :style="backgroundStyle"></view>
+      <view class="uvx-switch__background" :class="[disabled ? 'uvx-switch--disabled' : '']" :style="backgroundStyle"></view>
       <!-- 开关圆点 -->
       <view class="uvx-switch__node" :style="nodeStyle">
          <uvx-loading-icon
@@ -252,7 +251,7 @@ watch((): Value => props.modelValue, (value: Value): void => {
 
    // 禁用状态
    &--disabled {
-      opacity: 0.6;
+      background-color: var(--uvx-disabled);
    }
 }
 </style>

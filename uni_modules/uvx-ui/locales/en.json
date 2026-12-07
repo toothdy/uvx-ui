@@ -68,5 +68,6 @@
 	["粗细", "Width"],
 	["清空", "Clear"],
 	["请长按条形码进行保存", "Press and hold the barcode to save"],
+	["请长按签名进行保存", "Press and hold the signature to save"],
 	["选择地区", "Select region"]
 ]

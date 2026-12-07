@@ -106,9 +106,10 @@
                   <uvx-number-box
                      v-model="value10"
                      step="1"
-                     :color="color"
-                     :button-size="buttonSize"
-                     :bg-color="backgroundColor"
+                     color="#fff"
+                     button-size="36"
+                     disable-color="#83b1ff"
+                     bg-color="#2979ff"
                      icon-style="color: #ffffff"
                      @change="handleChange"
                   ></uvx-number-box>
@@ -178,12 +179,6 @@ const min = ref(5);
 const max = ref(8);
 // 是否由外部异步更新
 const isAsyncChange = ref(true);
-// 自定义文字与图标颜色
-const color = ref("#ffffff");
-// 自定义按钮高度
-const buttonSize = ref(36);
-// 自定义背景颜色
-const backgroundColor = ref("#2979ff");
 
 /**
  * 自定义减少按钮是否显示

@@ -12,7 +12,8 @@ $uvx-colors: (
 	'text-content':     ('light': $uvx-text-content,     'dark': $uvx-text-content-dark),
 	'text-tips':        ('light': $uvx-text-tips,        'dark': $uvx-text-tips-dark),
 	'text-placeholder': ('light': $uvx-text-placeholder, 'dark': $uvx-text-placeholder-dark),
-	/* 边框 / 禁用 */
+	'text-disabled':    ('light': $uvx-text-disabled,    'dark': $uvx-text-disabled-dark),
+	/* 边框 / 禁用背景 */
 	'border':           ('light': $uvx-border,           'dark': $uvx-border-dark),
 	'switch-border':    ('light': rgba(0, 0, 0, 0.12),   'dark': rgba(255, 255, 255, 0.12)),
 	'shadow':           ('light': rgba(0, 0, 0, 0.25),   'dark': rgba(255, 255, 255, 0.25)),

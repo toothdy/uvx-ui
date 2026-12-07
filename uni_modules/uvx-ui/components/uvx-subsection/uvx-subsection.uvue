@@ -4,7 +4,15 @@
       :class="[mode == 'button' ? 'uvx-subsection--button' : 'uvx-subsection--subsection', uClass]"
       :style="rootStyle"
    >
-      <view class="uvx-subsection__track">
+      <view :id="trackId" class="uvx-subsection__track">
+         <!-- 选中滑块 -->
+         <view
+            v-if="isBarVisible"
+            class="uvx-subsection__bar"
+            :class="getBarClass()"
+            :style="barStyle"
+         ></view>
+
          <!-- 等宽选项 -->
          <view
             v-for="(item, index) in sectionItems"
@@ -27,7 +35,7 @@
 <script lang="uts" setup>
 /**
  * uvx-subsection 分段器
- * @description 在若干等宽选项中选择一项，支持按钮和分段两种模式。
+ * @description 在若干等宽选项中选择一项，支持按钮和分段两种模式。选中背景由独立滑块位移呈现，选项自身不切换背景。
  * @tutorial https://www.uvxui.cn/components/subsection.html
  * @property {Array<Item>} list 字符串或对象选项列表
  * @property {String | Number} current 当前选项索引，默认 0
@@ -38,7 +46,7 @@
  * @property {Boolean} bold 是否加粗激活文字，默认 true
  * @property {String} bgColor 按钮模式背景颜色，默认跟随主题容器色
  * @property {String} keyName 对象选项的文字字段，默认 name
- * @property {String} uItemStyle 选中项的自定义样式
+ * @property {String} uItemStyle 选中滑块的自定义样式
  * @property {String} uStyle 根节点自定义样式
  * @property {String} uClass 根节点自定义类名
  * @event {Function} change 点击选项时触发，参数为选项索引
@@ -74,12 +82,66 @@ const sectionItems = computed((): Item[] => props.list);
 /** 选项变化事件 */
 const emit = defineEmits<Emits>();
 
+// 组件实例唯一标识
+const instanceId = "uvx-subsection-" + Date.now().toString() + "-" + Math.floor(Math.random() * 100000).toString();
+// 选项轨道元素 id
+const trackId = instanceId + "-track";
+// 滑块是否已完成测量
+const isBarReady = ref(false);
+// 单个选项宽度
+const itemWidth = ref(0);
+// 滑块过渡时长(ms)，激活文字按它延迟切换
+const BAR_DURATION = 300;
+// #ifdef MP
+// 组件实例，用于限定观察器作用范围
+const instance = getCurrentInstance()!.proxy!;
+// 轨道可见性观察器实例
+let observer: IntersectionObserver | null = null;
+// #endif
+
 /**
  * 当前选项索引
  * @returns number
  */
 const currentIndex = computed((): number => {
    return Number(props.current);
+});
+
+// #ifdef APP
+// 激活文字的索引，等滑块到位后才切换
+const textIndex = ref(currentIndex.value);
+// 切换序号，用于丢弃过期的定时器
+let textTimerId = 0;
+// #endif
+// #ifndef APP
+/**
+ * 激活文字的索引
+ * @returns number
+ */
+const textIndex = computed((): number => currentIndex.value);
+// #endif
+
+// #ifdef APP
+/** App 端文字颜色不支持过渡，滑块到位后再切换激活文字 */
+watch((): number => currentIndex.value, (value: number): void => {
+   textIndex.value = -1;
+   textTimerId += 1;
+   const timerId = textTimerId;
+   setTimeout((): void => {
+      if (timerId == textTimerId) textIndex.value = value;
+   }, BAR_DURATION);
+});
+// #endif
+
+/**
+ * 滑块是否可见
+ * @returns boolean
+ */
+const isBarVisible = computed((): boolean => {
+   return isBarReady.value
+      && itemWidth.value > 0
+      && currentIndex.value >= 0
+      && currentIndex.value < props.list.length;
 });
 
 /**
@@ -110,18 +172,49 @@ const getItemText = (item: Item): string => {
 };
 
 /**
+ * 获取滑块类名
+ * @returns string[]
+ */
+const getBarClass = (): string[] => {
+   const classes: string[] = [props.mode == "button" ? "uvx-subsection__bar--button" : "uvx-subsection__bar--subsection"];
+   if (props.mode == "subsection") {
+      // 滑块靠位移切换，两端的圆角需按所在位置单独设置
+      if (currentIndex.value <= 0) classes.push("uvx-subsection__bar--first");
+      if (currentIndex.value >= props.list.length - 1) classes.push("uvx-subsection__bar--last");
+   }
+   return classes;
+};
+
+/**
+ * 获取滑块样式
+ * @returns UTSJSONObject
+ */
+const barStyle = computed((): UTSJSONObject => {
+   const offset = (currentIndex.value * itemWidth.value).toString();
+   // 分段模式滑块向左(末项再向右)多占一个边框宽度，与样式里的外扩保持一致
+   const extraWidth = props.mode == "subsection"
+      ? (currentIndex.value >= props.list.length - 1 ? 2 : 1)
+      : 0;
+   const style: UTSJSONObject = {
+      "width": $uvx.format.unit(itemWidth.value + extraWidth),
+      "transform": `translateX(${offset}px)`,
+      "transition-duration": `${BAR_DURATION.toString()}ms`,
+   };
+   if (props.mode == "subsection" && !$uvx.string.empty(props.activeColor)) {
+      style.set("background-color", props.activeColor);
+   }
+   if ($uvx.string.empty(props.uItemStyle)) return style;
+   return $uvx.object.deepMerge(style, $uvx.style.parse(props.uItemStyle));
+});
+
+/**
  * 获取选项状态类
  * @param index 选项索引
  * @returns string[]
  */
 const getItemClass = (index: number): string[] => {
    const classes: string[] = [];
-   if (index == currentIndex.value) {
-      classes.push(props.mode == "button" ? "uvx-subsection__item--button-active" : "uvx-subsection__item--subsection-active");
-   }
-   if (props.mode == "subsection") {
-      if (index > 0) classes.push("uvx-subsection__item--divided");
-   }
+   if (props.mode == "subsection" && index > 0) classes.push("uvx-subsection__item--divided");
    return classes;
 };
 
@@ -135,12 +228,6 @@ const getItemStyle = (index: number): UTSJSONObject => {
    if (props.mode == "subsection" && index > 0 && !$uvx.string.empty(props.activeColor)) {
       style.set("border-color", props.activeColor);
    }
-   if (props.mode == "subsection" && index == currentIndex.value && !$uvx.string.empty(props.activeColor)) {
-      style.set("background-color", props.activeColor);
-   }
-   if (index == currentIndex.value && !$uvx.string.empty(props.uItemStyle)) {
-      return $uvx.object.deepMerge(style, $uvx.style.parse(props.uItemStyle));
-   }
    return style;
 };
 
@@ -150,7 +237,7 @@ const getItemStyle = (index: number): UTSJSONObject => {
  * @returns string
  */
 const getTextClass = (index: number): string => {
-   if (index != currentIndex.value) return "";
+   if (index != textIndex.value) return "";
    return props.mode == "button" ? "uvx-subsection__text--button-active" : "uvx-subsection__text--subsection-active";
 };
 
@@ -161,15 +248,61 @@ const getTextClass = (index: number): string => {
  */
 const getTextStyle = (index: number): UTSJSONObject => {
    const style: UTSJSONObject = { "font-size": $uvx.format.unit(props.fontSize) };
-   if (props.bold && index == currentIndex.value) style.set("font-weight", "bold");
-   if (index != currentIndex.value && !$uvx.string.empty(props.inactiveColor)) {
+   if (props.bold && index == textIndex.value) style.set("font-weight", "bold");
+   if (index != textIndex.value && !$uvx.string.empty(props.inactiveColor)) {
       style.set("color", props.inactiveColor);
    }
-   if (props.mode == "button" && index == currentIndex.value && !$uvx.string.empty(props.activeColor)) {
+   if (props.mode == "button" && index == textIndex.value && !$uvx.string.empty(props.activeColor)) {
       style.set("color", props.activeColor);
    }
    return style;
 };
+
+/**
+ * 测量单个选项宽度
+ * @returns null
+ */
+const measureLayout = (): void => {
+   if (props.list.length == 0) {
+      itemWidth.value = 0;
+      return;
+   }
+   const trackElement = uni.getElementById<UniElement>(trackId);
+   if (trackElement == null) return;
+   try {
+      const trackRect = trackElement.getBoundingClientRect();
+      // 节点处于隐藏状态时量不到宽度，保留待测状态
+      if (trackRect.width <= 0) return;
+      itemWidth.value = trackRect.width / props.list.length;
+      isBarReady.value = true;
+   } catch (_error) {
+      // 原生节点尚未完成布局时保留现状，等待下一次同步
+   }
+};
+
+/**
+ * 下一渲染周期同步布局
+ * @returns null
+ */
+const syncLayout = (): void => {
+   nextTick((): void => {
+      measureLayout();
+   });
+};
+
+// #ifdef MP
+/**
+ * 监听轨道可见性，隐藏状态下挂载的节点等显示后再测量
+ * @returns null
+ */
+const observeTrack = (): void => {
+   observer = uni.createIntersectionObserver(instance);
+   observer.relativeToViewport();
+   observer.observe("#" + trackId, (result: ObserveResult): void => {
+      if (result.intersectionRatio > 0) syncLayout();
+   });
+};
+// #endif
 
 /**
  * 点击选项
@@ -179,6 +312,34 @@ const getTextStyle = (index: number): UTSJSONObject => {
 const handleClick = (index: number): void => {
    emit("change", index);
 };
+
+/** 选项数据变化时重新测量 */
+watch(() => props.list, (): void => {
+   syncLayout();
+}, { deep: true });
+
+/** 模式变化时重新测量 */
+watch(() => props.mode, (): void => {
+   syncLayout();
+});
+
+/** 挂载后测量选项宽度 */
+onMounted((): void => {
+   syncLayout();
+   // #ifdef MP
+   observeTrack();
+   // #endif
+});
+
+// #ifdef MP
+/** 卸载时断开轨道可见性观察器 */
+onUnmounted((): void => {
+   if (observer != null) {
+      observer.disconnect();
+      observer = null;
+   }
+});
+// #endif
 </script>
 
 <style lang="scss">
@@ -186,6 +347,7 @@ const handleClick = (index: number): void => {
 
 // 分段器容器
 .uvx-subsection {
+   position: relative;
    display: flex;
    flex-direction: row;
    align-items: stretch;
@@ -213,6 +375,8 @@ const handleClick = (index: number): void => {
    // 描边分段模式
    &--subsection {
       height: 30px;
+      // 不裁切子节点，让滑块能盖到边框上，遮住边框与裁切边界之间的亚像素缝隙
+      overflow: visible;
       border-width: 1px;
       border-style: solid;
       border-color: var(--uvx-primary);
@@ -221,6 +385,7 @@ const handleClick = (index: number): void => {
 
    // 等宽选项布局
    &__track {
+      position: relative;
       display: flex;
       flex-direction: row;
       flex: 1;
@@ -229,6 +394,44 @@ const handleClick = (index: number): void => {
       /* #ifdef APP-ANDROID */
       overflow: visible;
       /* #endif */
+   }
+
+   // 选中滑块(过渡时长由行内样式下发，与激活文字的切换时机共用同一个常量)
+   &__bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      transition-property: transform;
+      transition-timing-function: ease-in-out;
+   }
+
+   // 按钮模式滑块
+   &__bar--button {
+      border-radius: 3px;
+      background-color: var(--uvx-page);
+   }
+
+   // 分段模式滑块
+   &__bar--subsection {
+      // 向边框一侧外扩一个边框宽度，把抗锯齿边缘藏到容器裁切区外，避免与边框之间露出细缝
+      top: -1px;
+      bottom: -1px;
+      left: -1px;
+      background-color: var(--uvx-primary);
+   }
+
+   // 分段模式首项滑块
+   &__bar--first {
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+   }
+
+   // 分段模式末项滑块
+   &__bar--last {
+      border-top-right-radius: 3px;
+      border-bottom-right-radius: 3px;
    }
 
    // 等宽选项
@@ -242,9 +445,6 @@ const handleClick = (index: number): void => {
       justify-content: center;
       box-sizing: border-box;
       z-index: 1;
-      transition-property: background-color, border-radius, border-color;
-      transition-duration: 0.3s;
-      transition-timing-function: ease-in-out;
    }
 
    // 分段线
@@ -252,17 +452,6 @@ const handleClick = (index: number): void => {
       border-left-width: 1px;
       border-left-style: solid;
       border-color: var(--uvx-primary);
-   }
-
-   // 激活选项
-   &__item--button-active {
-      background-color: var(--uvx-page);
-      border-radius: 3px;
-   }
-
-   // 分段模式激活选项
-   &__item--subsection-active {
-      background-color: var(--uvx-primary);
    }
 
    // 选项文字

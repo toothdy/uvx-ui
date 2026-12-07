@@ -43,6 +43,9 @@
                <view class="color-demo__color-item color-demo__color-item--text-placeholder">
                   <text class="color-demo__color-label color-demo__color-label--text-placeholder">占位文字</text>
                </view>
+               <view class="color-demo__color-item color-demo__color-item--text-disabled">
+                  <text class="color-demo__color-label color-demo__color-label--text-disabled">禁用文字</text>
+               </view>
             </view>
          </view>
 
@@ -74,7 +77,7 @@
                   <text class="color-demo__color-label">边框颜色</text>
                </view>
                <view class="color-demo__color-item color-demo__color-item--disabled">
-                  <text class="color-demo__color-label">禁用颜色</text>
+                  <text class="color-demo__color-label">禁用背景</text>
                </view>
             </view>
          </view>
@@ -145,6 +148,10 @@
          background-color: var(--uvx-container);
       }
 
+      &--text-disabled {
+         background-color: var(--uvx-container);
+      }
+
       // 表面色
       &--page {
          background-color: var(--uvx-page);
@@ -191,6 +198,10 @@
 
       &--text-placeholder {
          color: var(--uvx-text-placeholder);
+      }
+
+      &--text-disabled {
+         color: var(--uvx-text-disabled);
       }
    }
 }

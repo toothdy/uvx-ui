@@ -18,7 +18,7 @@
             @cancel="handleCancel"
             @confirm="handleConfirm"
          ></uvx-toolbar>
-
+         <uvx-line></uvx-line>
          <!-- 滚轮选择区域 -->
          <view class="uvx-picker__view-wrap">
             <picker-view
@@ -192,7 +192,13 @@ const visibleItemCountValue = computed((): number => {
  */
 const indicatorStyle = computed((): string => {
    const height = $uvx.format.unit(itemHeightValue.value);
+   // #ifdef APP
+   // App 原生指示层自带浅色填充和边线，暗色下越界拖拽会被拉开的选项露出，统一置透明
+   return `height: ${height};background-color: transparent;border-top-color: transparent;border-bottom-color: transparent;`;
+   // #endif
+   // #ifndef APP
    return `height: ${height};`;
+   // #endif
 });
 
 /**
@@ -200,8 +206,9 @@ const indicatorStyle = computed((): string => {
  * @returns string
  */
 const maskStyle = computed((): string => {
-   const startColor = isDark.value ? "rgba(31, 31, 31, 0.95)" : "rgba(255, 255, 255, 0.95)";
-   const endColor = isDark.value ? "rgba(31, 31, 31, 0.6)" : "rgba(255, 255, 255, 0.6)";
+   // 蒙层取容器背景色（#141414 / #f7f8fa），滚轮两端才能与工具栏、安全区无缝衔接
+   const startColor = isDark.value ? "rgba(20, 20, 20, 0.95)" : "rgba(247, 248, 250, 0.95)";
+   const endColor = isDark.value ? "rgba(20, 20, 20, 0.6)" : "rgba(247, 248, 250, 0.6)";
    return `background-image: linear-gradient(to bottom, ${startColor}, ${endColor}), linear-gradient(to top, ${startColor}, ${endColor});`;
 });
 
@@ -210,8 +217,8 @@ const maskStyle = computed((): string => {
  * @returns string
  */
 const maskTopStyle = computed((): string => {
-   const startColor = isDark.value ? "rgba(31, 31, 31, 0.95)" : "rgba(255, 255, 255, 0.95)";
-   const endColor = isDark.value ? "rgba(31, 31, 31, 0.6)" : "rgba(255, 255, 255, 0.6)";
+   const startColor = isDark.value ? "rgba(20, 20, 20, 0.95)" : "rgba(247, 248, 250, 0.95)";
+   const endColor = isDark.value ? "rgba(20, 20, 20, 0.6)" : "rgba(247, 248, 250, 0.6)";
    return `background-image: linear-gradient(to bottom, ${startColor}, ${endColor});`;
 });
 
@@ -220,8 +227,8 @@ const maskTopStyle = computed((): string => {
  * @returns string
  */
 const maskBottomStyle = computed((): string => {
-   const startColor = isDark.value ? "rgba(31, 31, 31, 0.95)" : "rgba(255, 255, 255, 0.95)";
-   const endColor = isDark.value ? "rgba(31, 31, 31, 0.6)" : "rgba(255, 255, 255, 0.6)";
+   const startColor = isDark.value ? "rgba(20, 20, 20, 0.95)" : "rgba(247, 248, 250, 0.95)";
+   const endColor = isDark.value ? "rgba(20, 20, 20, 0.6)" : "rgba(247, 248, 250, 0.6)";
    return `background-image: linear-gradient(to top, ${startColor}, ${endColor});`;
 });
 

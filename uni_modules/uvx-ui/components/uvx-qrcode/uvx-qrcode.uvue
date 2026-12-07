@@ -12,6 +12,9 @@
          class="uvx-qrcode__canvas"
          :style="canvasStyle"
          @click="handleClick"
+         <!-- #ifdef MP-ALIPAY -->
+         @ready="handleCanvasReady"
+         <!-- #endif -->
       ></canvas>
 
       <!-- 加载效果 -->
@@ -118,6 +121,14 @@ const tempFilePath = ref("");
 let context: CanvasRenderingContext2D | null = null;
 // 绘制令牌：重绘时递增，防止旧 logo 图片异步加载完成后覆盖新二维码
 let drawToken: number = 0;
+// #ifdef MP-ALIPAY
+// 画布是否已 ready
+let isCanvasReady = false;
+// 画布布局宽度
+let canvasLayoutWidth = 0;
+// 画布布局高度
+let canvasLayoutHeight = 0;
+// #endif
 
 /**
  * 二维码尺寸单位值
@@ -169,7 +180,9 @@ const drawCanvas = (): void => {
    }
    uni.createCanvasContextAsync({
       id: canvasId,
+      // #ifndef MP-ALIPAY
       component,
+      // #endif
       success: (canvasContext: CanvasContext): void => {
          drawToken = drawToken + 1;
          const currentContext = canvasContext.getContext("2d");
@@ -181,8 +194,14 @@ const drawCanvas = (): void => {
          context = currentContext;
          const canvas = currentContext.canvas;
          const dpr = uni.getWindowInfo().pixelRatio;
+         // #ifdef MP-ALIPAY
+         canvas.width = canvasLayoutWidth * dpr;
+         canvas.height = canvasLayoutHeight * dpr;
+         // #endif
+         // #ifndef MP-ALIPAY
          canvas.width = canvas.offsetWidth * dpr;
          canvas.height = canvas.offsetHeight * dpr;
+         // #endif
          const marginValue = props.options.margin == null ? 0 : Math.max(0, props.options.margin);
          const marginPixels = Math.round(marginValue * dpr);
          const canvasPixels = Math.min(canvas.width, canvas.height);
@@ -304,6 +323,50 @@ const drawCanvas = (): void => {
    });
 };
 
+// #ifdef MP-ALIPAY
+/**
+ * 量出画布布局尺寸后绘制
+ * 支付宝端 canvas 的 offsetWidth/offsetHeight 为部分支持，改用选择器测量
+ * @returns null
+ */
+const measureAndDraw = (): void => {
+   // 画布未 ready 时无法获取上下文，等 ready 事件回调后再绘制
+   if (!isCanvasReady) return;
+   const component = instance == null ? null : instance.proxy;
+   if (component == null) {
+      isMaking.value = false;
+      emit("error", "component is unavailable");
+      return;
+   }
+   uni.createSelectorQuery()
+      .in(component)
+      .select(`#${canvasId}`)
+      .boundingClientRect()
+      .exec((result: Array<any>): void => {
+         const rect = result.length > 0 ? (result[0] as NodeInfo) : null;
+         const rectWidth: number | null = rect == null ? null : rect.width;
+         const rectHeight: number | null = rect == null ? null : rect.height;
+         canvasLayoutWidth = rectWidth == null ? 0 : rectWidth;
+         canvasLayoutHeight = rectHeight == null ? 0 : rectHeight;
+         drawCanvas();
+      });
+};
+
+/**
+ * 画布就绪（支付宝端首次获取上下文必须在此回调中进行）
+ * @returns null
+ */
+const handleCanvasReady = (): void => {
+   isCanvasReady = true;
+   measureAndDraw();
+};
+
+// 画布节点销毁后重建时，需要重新等待 ready
+watch(matrix, (value: Matrix | null): void => {
+   if (value == null) isCanvasReady = false;
+});
+// #endif
+
 /** 生成二维码。 */
 const make = (): void => {
    isMaking.value = true;
@@ -331,7 +394,12 @@ const make = (): void => {
    }
    // Canvas 节点需要在下一轮布局后获取上下文。
    nextTick((): void => {
+      // #ifdef MP-ALIPAY
+      measureAndDraw();
+      // #endif
+      // #ifndef MP-ALIPAY
       drawCanvas();
+      // #endif
    });
 };
 
@@ -394,7 +462,7 @@ const exportImage = (shouldSave: boolean): void => {
    handleExportSuccess(dataUrl, shouldSave);
    return;
    // #endif
-   // #ifdef MP-WEIXIN
+   // #ifdef MP-WEIXIN || MP-ALIPAY
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       emit("error", "component is unavailable");

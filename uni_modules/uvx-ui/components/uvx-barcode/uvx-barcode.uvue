@@ -12,6 +12,9 @@
          class="uvx-barcode__canvas"
          :style="canvasStyle"
          @click="handleClick"
+         <!-- #ifdef MP-ALIPAY -->
+         @ready="handleCanvasReady"
+         <!-- #endif -->
       ></canvas>
 
       <!-- 加载效果 -->
@@ -119,6 +122,14 @@ const isH5Save = ref(false);
 const tempFilePath = ref("");
 let context: CanvasRenderingContext2D | null = null;
 let drawToken = 0;
+// #ifdef MP-ALIPAY
+// 画布是否已 ready
+let isCanvasReady = false;
+// 画布布局宽度
+let canvasLayoutWidth = 0;
+// 画布布局高度
+let canvasLayoutHeight = 0;
+// #endif
 
 /**
  * 条形码布局宽度
@@ -213,7 +224,9 @@ const drawCanvas = (token: number): void => {
    }
    uni.createCanvasContextAsync({
       id: canvasId,
+      // #ifndef MP-ALIPAY
       component,
+      // #endif
       success: (canvasContext: CanvasContext): void => {
          if (token != drawToken) return;
          const currentContext = canvasContext.getContext("2d");
@@ -224,8 +237,14 @@ const drawCanvas = (token: number): void => {
          const canvas = currentContext.canvas;
          const pixelRatioValue = uni.getWindowInfo().pixelRatio;
          const pixelRatio = pixelRatioValue > 0 ? pixelRatioValue : 1;
+         // #ifdef MP-ALIPAY
+         const canvasWidth = Math.round(canvasLayoutWidth * pixelRatio);
+         const canvasHeight = Math.round(canvasLayoutHeight * pixelRatio);
+         // #endif
+         // #ifndef MP-ALIPAY
          const canvasWidth = Math.round(canvas.offsetWidth * pixelRatio);
          const canvasHeight = Math.round(canvas.offsetHeight * pixelRatio);
+         // #endif
          if (canvasWidth <= 0 || canvasHeight <= 0) {
             handleMakeError("canvas size is invalid");
             return;
@@ -294,6 +313,50 @@ const drawCanvas = (token: number): void => {
    });
 };
 
+// #ifdef MP-ALIPAY
+/**
+ * 量出画布布局尺寸后绘制
+ * 支付宝端 canvas 的 offsetWidth/offsetHeight 为部分支持，改用选择器测量
+ * @param token 当前绘制令牌
+ * @returns null
+ */
+const measureAndDraw = (token: number): void => {
+   // 画布未 ready 时无法获取上下文，等 ready 事件回调后再绘制
+   if (!isCanvasReady) return;
+   const component = instance == null ? null : instance.proxy;
+   if (component == null) {
+      handleMakeError("component is unavailable");
+      return;
+   }
+   uni.createSelectorQuery()
+      .in(component)
+      .select(`#${canvasId}`)
+      .boundingClientRect()
+      .exec((result: Array<any>): void => {
+         const rect = result.length > 0 ? (result[0] as NodeInfo) : null;
+         const rectWidth: number | null = rect == null ? null : rect.width;
+         const rectHeight: number | null = rect == null ? null : rect.height;
+         canvasLayoutWidth = rectWidth == null ? 0 : rectWidth;
+         canvasLayoutHeight = rectHeight == null ? 0 : rectHeight;
+         drawCanvas(token);
+      });
+};
+
+/**
+ * 画布就绪（支付宝端首次获取上下文必须在此回调中进行）
+ * @returns null
+ */
+const handleCanvasReady = (): void => {
+   isCanvasReady = true;
+   measureAndDraw(drawToken);
+};
+
+// 画布节点销毁后重建时，需要重新等待 ready
+watch(result, (value: BarcodeResult | null): void => {
+   if (value == null) isCanvasReady = false;
+});
+// #endif
+
 /**
  * 生成条形码
  * @returns null
@@ -318,7 +381,12 @@ const make = (): void => {
       return;
    }
    nextTick((): void => {
+      // #ifdef MP-ALIPAY
+      measureAndDraw(token);
+      // #endif
+      // #ifndef MP-ALIPAY
       drawCanvas(token);
+      // #endif
    });
 };
 
@@ -389,7 +457,7 @@ const exportImage = (shouldSave: boolean): void => {
    handleExportSuccess(dataUrl, shouldSave);
    return;
    // #endif
-   // #ifdef MP-WEIXIN
+   // #ifdef MP-WEIXIN || MP-ALIPAY
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       isExporting.value = false;

@@ -90,7 +90,7 @@
             </view>
          </view>
 
-         <!-- #ifdef MP-WEIXIN || MP-QQ || MP-BAIDU -->
+         <!-- #ifdef MP-WEIXIN -->
          <!-- 小程序开放头像 -->
          <view class="uvx-demo-block">
             <view class="uvx-demo-block__title">

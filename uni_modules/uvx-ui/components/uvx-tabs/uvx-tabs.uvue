@@ -683,7 +683,7 @@ onMounted((): void => {
 
 // 禁用文字
 .uvx-tabs__text--disabled {
-   color: var(--uvx-disabled) !important;
+   color: var(--uvx-text-disabled) !important;
 }
 
 // 当前标签滑块

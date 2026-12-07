@@ -390,6 +390,9 @@ onUnmounted((): void => {
 // 搜索框整体布局
 .uvx-search {
    display: flex;
+   // 横向容器（如与按钮并排）里占满剩余宽度
+   // 基准取内容尺寸，纵向父高 auto 时不会被均分压裁（不能用 flex: 1）
+   flex: 1 1 auto;
    flex-direction: row;
    align-items: center;
 
@@ -431,6 +434,11 @@ onUnmounted((): void => {
       padding: 0;
       color: var(--uvx-text-content);
       font-size: 14px;
+
+      /* #ifdef WEB */
+      // Web 运行时给内置 input 默认加了白底，会盖住外层搜索框的背景
+      background-color: transparent;
+      /* #endif */
    }
 
    // 后置插槽

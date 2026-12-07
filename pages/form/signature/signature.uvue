@@ -12,22 +12,17 @@
                   @ready="handleReady"
                   @change="handleChange"
                   @export="handleExport"
+                  @save="handleSave"
                   @error="handleError"
                ></uvx-signature>
                <text class="signature-demo__status">{{ statusText }}</text>
                <view class="signature-demo__actions">
                   <uvx-button size="small" text="判空" @click="checkEmpty"></uvx-button>
                   <uvx-button size="small" text="撤销" @click="handleUndo"></uvx-button>
-                  <uvx-button size="small" text="重做" @click="handleRedo"></uvx-button>
+                  <uvx-button size="small" text="恢复" @click="handleRedo"></uvx-button>
                   <uvx-button size="small" text="清空" @click="handleClear"></uvx-button>
-                  <uvx-button type="primary" size="small" text="导出 PNG" @click="handleExportClick"></uvx-button>
+                  <uvx-button type="primary" size="small" text="保存到相册" @click="handleSaveClick"></uvx-button>
                </view>
-               <image
-                  v-if="tempFilePath != ''"
-                  class="signature-demo__preview"
-                  :src="tempFilePath"
-                  mode="widthFix"
-               ></image>
             </view>
          </view>
 
@@ -58,16 +53,6 @@
                <uvx-signature height="150" :disabled="true"></uvx-signature>
             </view>
          </view>
-
-         <!-- 隐藏工具栏与多实例 -->
-         <view class="uvx-demo-block">
-            <view class="uvx-demo-block__title">
-               <uvx-text text="隐藏工具栏"></uvx-text>
-            </view>
-            <view class="signature-demo__content">
-               <uvx-signature height="150" :show-toolbar="false"></uvx-signature>
-            </view>
-         </view>
       </view>
    </uvx-page>
 </template>
@@ -79,8 +64,6 @@ import type { SignatureChangeEvent } from "@/uni_modules/uvx-ui/components/uvx-s
 const signatureRef = ref<UvxSignatureComponentPublicInstance | null>(null);
 // 签名状态文案
 const statusText = ref("等待初始化");
-// 导出图片路径
-const tempFilePath = ref("");
 // 自定义预设颜色
 const customColors: string[] = ["#7c3aed", "#0f766e", "#c2410c", "#111827"];
 // 自定义预设宽度
@@ -105,12 +88,20 @@ const handleChange = (event: SignatureChangeEvent): void => {
 
 /**
  * 处理导出成功
- * @param path 临时文件路径
+ * @param path 导出路径，Web 端为 dataURL
  * @returns null
  */
 const handleExport = (path: string): void => {
-   tempFilePath.value = path;
    uni.showToast({ title: "导出成功", icon: "success" });
+};
+
+/**
+ * 保存到系统相册成功
+ * @param path 文件路径
+ * @returns null
+ */
+const handleSave = (path: string): void => {
+   uni.showToast({ title: "已保存到相册", icon: "success" });
 };
 
 /**
@@ -154,15 +145,14 @@ const handleRedo = (): void => {
  */
 const handleClear = (): void => {
    signatureRef.value?.clear();
-   tempFilePath.value = "";
 };
 
 /**
- * 导出签名图片
+ * 保存签名到系统相册
  * @returns null
  */
-const handleExportClick = (): void => {
-   signatureRef.value?.toTempFilePath();
+const handleSaveClick = (): void => {
+   signatureRef.value?.save();
 };
 </script>
 
@@ -195,13 +185,5 @@ const handleExportClick = (): void => {
    flex-direction: row;
    flex-wrap: wrap;
    margin-top: 6px;
-}
-
-// 导出图片预览
-.signature-demo__preview {
-   width: 100%;
-   margin-top: 12px;
-   border: 1px solid var(--uvx-border);
-   border-radius: 8px;
 }
 </style>
