@@ -173,6 +173,10 @@ const scrollWidth = ref(0);
 const contentWidth = ref(0);
 // 滑块是否已完成首次定位
 const isLineReady = ref(false);
+// #ifdef MP
+// 组件实例，用于限定选择器作用范围
+const instance = getCurrentInstance()!.proxy!;
+// #endif
 
 /**
  * 归一化选中索引
@@ -488,6 +492,38 @@ const measureLayout = (): void => {
       updatePosition();
       return;
    }
+   // #ifdef MP
+   // 小程序端不支持同步的 getBoundingClientRect，改用选择器测量
+   const count = props.list.length;
+   const query = uni.createSelectorQuery().in(instance);
+   query.select("#" + scrollId).boundingClientRect();
+   query.select("#" + navId).boundingClientRect();
+   for (let index = 0; index < count; index++) {
+      query.select("#" + getItemId(index)).boundingClientRect();
+   }
+   query.exec((result): void => {
+      if (result.length < count + 2 || result[0] == null || result[1] == null) return;
+      const scrollRect = result[0] as NodeInfo;
+      const navRect = result[1] as NodeInfo;
+      if (scrollRect.width == null || navRect.left == null) return;
+      const rects: ItemRect[] = [];
+      let totalWidth = 0;
+      for (let index = 0; index < count; index++) {
+         if (result[index + 2] == null) return;
+         const itemRect = result[index + 2] as NodeInfo;
+         if (itemRect.width == null || itemRect.left == null) return;
+         const left = itemRect.left - navRect.left;
+         rects.push({ left, width: itemRect.width });
+         totalWidth = Math.max(totalWidth, left + itemRect.width);
+      }
+      itemRects.value = rects;
+      scrollWidth.value = scrollRect.width;
+      contentWidth.value = totalWidth;
+      updatePosition();
+   });
+   // #endif
+
+   // #ifndef MP
    const scrollElement = uni.getElementById<UniScrollViewElement>(scrollId);
    const navElement = uni.getElementById<UniElement>(navId);
    if (scrollElement == null || navElement == null) return;
@@ -512,6 +548,7 @@ const measureLayout = (): void => {
       // 原生节点尚未完成布局时保留现状，等待下一次同步
       return;
    }
+   // #endif
 };
 
 /**

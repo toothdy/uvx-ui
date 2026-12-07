@@ -84,6 +84,10 @@ const emit = defineEmits<Emits>();
 
 // 相册根节点
 const albumRoot = ref<UniElement | null>(null);
+// #ifdef MP
+// 组件实例，用于限定选择器作用范围
+const instance = getCurrentInstance()!.proxy!;
+// #endif
 // 单图实际宽度
 const singleWidth = ref(0);
 // 单图实际高度
@@ -314,8 +318,28 @@ const isMoreItem = (originalIndex: number): boolean => {
 const setSingleFallback = (requestId: number): void => {
    nextTick((): void => {
       if (requestId != imageRequestId) return;
-      const root = albumRoot.value;
       const defaultSize = getPxSize(props.singleSize, 180);
+      // #ifdef MP
+      // 小程序端不支持同步的 getBoundingClientRect，改用选择器测量
+      uni.createSelectorQuery()
+         .in(instance)
+         .select(".uvx-album")
+         .boundingClientRect()
+         .exec((result): void => {
+            if (requestId != imageRequestId) return;
+            // 量不到容器时按 0 处理，回退到默认尺寸
+            let width = 0;
+            if (result.length > 0 && result[0] != null) {
+               const rect = result[0] as NodeInfo;
+               if (rect.width != null) width = rect.width;
+            }
+            singleWidth.value = width > 0 ? width * 0.6 : defaultSize;
+            singleHeight.value = 0;
+         });
+      // #endif
+
+      // #ifndef MP
+      const root = albumRoot.value;
       if (root == null) {
          singleWidth.value = defaultSize;
          singleHeight.value = 0;
@@ -324,6 +348,7 @@ const setSingleFallback = (requestId: number): void => {
       const width = root.getBoundingClientRect().width;
       singleWidth.value = width > 0 ? width * 0.6 : defaultSize;
       singleHeight.value = 0;
+      // #endif
    });
 };
 

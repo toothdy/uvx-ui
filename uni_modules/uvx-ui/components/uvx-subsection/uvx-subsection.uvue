@@ -259,6 +259,18 @@ const getTextStyle = (index: number): UTSJSONObject => {
 };
 
 /**
+ * 应用轨道宽度
+ * @param width 轨道宽度
+ * @returns null
+ */
+const applyTrackWidth = (width: number): void => {
+   // 节点处于隐藏状态时量不到宽度，保留待测状态
+   if (width <= 0) return;
+   itemWidth.value = width / props.list.length;
+   isBarReady.value = true;
+};
+
+/**
  * 测量单个选项宽度
  * @returns null
  */
@@ -267,17 +279,29 @@ const measureLayout = (): void => {
       itemWidth.value = 0;
       return;
    }
+   // #ifdef MP
+   // 小程序端不支持同步的 getBoundingClientRect，改用选择器测量
+   uni.createSelectorQuery()
+      .in(instance)
+      .select("#" + trackId)
+      .boundingClientRect()
+      .exec((result): void => {
+         if (result.length == 0 || result[0] == null) return;
+         const rect = result[0] as NodeInfo;
+         if (rect.width != null) applyTrackWidth(rect.width);
+      });
+   // #endif
+
+   // #ifndef MP
    const trackElement = uni.getElementById<UniElement>(trackId);
    if (trackElement == null) return;
    try {
-      const trackRect = trackElement.getBoundingClientRect();
-      // 节点处于隐藏状态时量不到宽度，保留待测状态
-      if (trackRect.width <= 0) return;
-      itemWidth.value = trackRect.width / props.list.length;
-      isBarReady.value = true;
+      applyTrackWidth(trackElement.getBoundingClientRect().width);
    } catch (_error) {
       // 原生节点尚未完成布局时保留现状，等待下一次同步
+      return;
    }
+   // #endif
 };
 
 /**
