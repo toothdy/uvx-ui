@@ -14,7 +14,7 @@
 
 | 微信小程序 | 安卓 APP | 移动端 H5 |
 | :---: | :---: | :---: |
-| <img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="150" /> | <a href="https://www.pgyer.com/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="150" /></a> | <a href="https://h5.uvxui.cn"><img src="docs/qrcode-h5.png" alt="uvx-ui 移动端 H5 演示二维码" width="150" /></a> |
+| <img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="150" /> | <a href="https://www.pgyer.com/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="150" /></a> | <a href="https://h5.uvxui.cn"><img src="static/qrcode-h5.png" alt="uvx-ui 移动端 H5 演示二维码" width="150" /></a> |
 | 微信扫码体验 | 扫码下载 APK | 在线体验 |
 | — | https://www.pgyer.com/uvxui | https://h5.uvxui.cn |
 
