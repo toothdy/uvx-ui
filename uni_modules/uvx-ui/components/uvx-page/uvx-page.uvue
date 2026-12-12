@@ -15,7 +15,9 @@
 		@scrolltolower="onScrollToLower"
 		@scrollend="onScrollEnd"
 	>
-		<slot></slot>
+		<view :class="direction == 'none' ? 'uvx-page--fill' : ''">
+			<slot></slot>
+		</view>
 	</scroll-view>
 	<!-- #endif -->
 	<!-- #ifndef APP -->
@@ -131,9 +133,9 @@ defineExpose({ toast });
 @import '../../core/scss/common.scss';
 
 .uvx-page {
-	// #ifdef APP
+	/* #ifdef APP */
 	flex: 1;
-	// #endif
+	/* #endif */
 	/* #ifdef WEB */
 	min-height: calc(100vh - 44px);
 	/* #endif */
@@ -141,5 +143,11 @@ defineExpose({ toast });
 	min-height: 100vh;
 	/* #endif */
 	background-color: var(--uvx-page);
+
+	/* #ifdef APP */
+	&--fill {
+		flex: 1;
+	}
+	/* #endif */
 }
 </style>

@@ -1,3 +1,5 @@
+@import './color.scss';
+
 /* H5的时候，隐藏滚动条 */
 ::-webkit-scrollbar {
    display: none;
@@ -11,4 +13,13 @@ html, body {
 	margin: 0;
 	padding: 0;
 	height: 100%;
+}
+
+/* 框架页面容器背景与页面底色一致,页面高度不足时底部不露白 */
+uni-page-body {
+	background-color: $uvx-page;
+}
+
+html.dark uni-page-body {
+	background-color: $uvx-page-dark;
 }

@@ -205,6 +205,6 @@ defineExpose({ register, unregister, toggle });
 .uvx-collapse {
    display: flex;
    flex-direction: column;
-   width: 100%;
+   width: auto;
 }
 </style>

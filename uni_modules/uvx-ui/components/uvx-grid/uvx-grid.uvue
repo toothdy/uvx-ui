@@ -172,6 +172,6 @@ defineExpose({ register, unregister, childClick });
    flex-wrap: wrap;
    align-items: center;
    box-sizing: border-box;
-   width: 100%;
+   width: auto;
 }
 </style>

@@ -358,7 +358,7 @@ onUnmounted(() => {
 <style lang="scss">
 // 骨架屏根节点
 .uvx-skeleton {
-   width: 100%;
+   flex: auto;
 }
 
 // 基础占位色

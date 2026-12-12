@@ -50,7 +50,7 @@ const gapStyle = computed((): UTSJSONObject => {
 <style lang="scss">
 // 间隔槽主体
 .uvx-gap {
-   width: 100%;
+   flex: auto;
    flex-shrink: 0;
    background-color: var(--uvx-page);
 }

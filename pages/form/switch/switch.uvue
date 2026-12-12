@@ -110,6 +110,31 @@
                </view>
             </view>
          </view>
+         <!-- 自定义图标 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="自定义图标"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <view class="switch-item">
+                  <uvx-switch
+                     v-model="value14"
+                     active-icon="eye"
+                     inactive-icon="eye-off"
+                  ></uvx-switch>
+               </view>
+               <view class="switch-item">
+                  <uvx-switch v-model="value15">
+                     <template #active-icon>
+                        <uvx-icon name="star-fill" :size="14" color="#f9ae3d"></uvx-icon>
+                     </template>
+                     <template #inactive-icon>
+                        <uvx-icon name="star" :size="14" color="#c8c9cc"></uvx-icon>
+                     </template>
+                  </uvx-switch>
+               </view>
+            </view>
+         </view>
       </view>
 
       <!-- 异步切换确认框 -->
@@ -145,6 +170,10 @@ const value11 = ref(false);
 const value12 = ref(true);
 // 异步控制案例
 const value13 = ref(true);
+// 图标案例(属性)
+const value14 = ref(false);
+// 图标案例(插槽)
+const value15 = ref(true);
 // 待确认的开关值
 const pendingSwitchValue = ref<Value>(false);
 // 异步切换确认文案

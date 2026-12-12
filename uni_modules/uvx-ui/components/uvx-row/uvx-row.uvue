@@ -80,7 +80,7 @@ provide('uvx-row-ctx', {
 
 <style lang="scss" scoped>
 .uvx-row {
-	width: 100%;
-	flex-shrink: 0;
+	width: auto;
+	// flex-shrink: 0;
 }
 </style>

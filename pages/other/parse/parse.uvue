@@ -46,7 +46,7 @@ const content = "<title>富文本解析器</title><h2 id=\"top\">uvx-parse</h2><
 // 标签默认样式
 const tagStyle: UTSJSONObject = {
    p: "margin: 8px 0;",
-   img: "max-width: 100%;",
+   img: "max-width: 100%; width: 100%",
 };
 // 事件状态
 const statusText = ref("等待内容加载");

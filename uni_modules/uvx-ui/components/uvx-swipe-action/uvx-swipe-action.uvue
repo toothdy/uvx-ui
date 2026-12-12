@@ -69,7 +69,6 @@ defineExpose({ register, unregister, closeOther });
 <style lang="scss">
 // 滑动单元格组
 .uvx-swipe-action {
-   width: 100%;
    border-top-width: 0.5px;
    border-top-style: solid;
    border-top-color: var(--uvx-border);

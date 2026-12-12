@@ -400,8 +400,6 @@ const handleChooseAvatar = (event : UniEvent): void => {
 	flex-direction: row;
 	align-items: center;
 	flex-wrap: nowrap;
-	/* 纵向靠交叉轴 stretch 占满(不写 width: 100%,外边距才会生效) */
-	/* 横向按内容宽度、可收缩,不挤占 flex: 1 的兄弟节点 */
 	flex: 0 1 auto;
 	/* #ifdef WEB */
 	min-width: 0;
@@ -419,7 +417,6 @@ const handleChooseAvatar = (event : UniEvent): void => {
 		color: var(--uvx-text-content);
 		display: flex;
 		/* #ifdef WEB || MP */
-		/* 按内容宽度、可收缩;元素默认不收缩,长文本会被撑成单行而不换行 */
 		flex: 0 1 auto;
 		flex-wrap: wrap;
 		align-items: center;
@@ -430,6 +427,7 @@ const handleChooseAvatar = (event : UniEvent): void => {
 		max-width: 100%;
 		white-space: normal;
 		overflow-wrap: break-word;
+		
 		&.uvx-line-1 {
 			white-space: nowrap;
 		}

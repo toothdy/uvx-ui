@@ -153,8 +153,8 @@ defineExpose({ register, unregister });
 // 原生列表容器
 .uvx-list {
    display: flex;
-   flex: 1;
-   width: 100%;
+   flex: auto;
+   // width: 100%;
    box-sizing: border-box;
 }
 

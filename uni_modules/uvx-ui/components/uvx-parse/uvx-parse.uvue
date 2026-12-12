@@ -336,7 +336,7 @@ defineExpose({ setContent, getText, getRect, navigateTo });
 <style lang="scss">
 // 富文本根节点
 .uvx-parse {
-   width: 100%;
+   flex: auto;
 
    // 原生富文本内容
    &__content {

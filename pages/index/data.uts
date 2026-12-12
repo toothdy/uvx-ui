@@ -1,7 +1,7 @@
 // 定义数据项类型
 export type ListItem = {
 	path: string
-	icon: string
+	icon?: string
 	title: string
 	isNew?: boolean
 }
@@ -317,7 +317,7 @@ const data: GroupItem[] = [
 			{
 				path: '/pages/feedback/notify/notify',
 				icon: 'notify',
-				title: '消息提示',
+				title: '弹出通知',
 			},
 			{
 				path: '/pages/feedback/no-network/no-network',

@@ -334,7 +334,7 @@ onUnmounted((): void => {
    display: flex;
    flex-direction: row;
    align-items: center;
-   width: 100%;
+   width: auto;
    box-sizing: border-box;
    overflow: hidden;
    padding: 9px 12px;

@@ -370,7 +370,7 @@ onUnmounted((): void => {
 
    // 按压反馈
    &--hover {
-      background-color: var(--uvx-hover);
+      opacity: 0.7;
    }
 }
 

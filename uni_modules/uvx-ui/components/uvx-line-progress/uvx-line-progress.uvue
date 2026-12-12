@@ -11,8 +11,9 @@
       >
          <slot>
             <text
-               v-if="isTextVisible"
+               v-if="showText"
                class="uvx-line-progress__text"
+               :max-lines="1"
             >{{ percentageText }}</text>
          </slot>
       </view>
@@ -83,14 +84,6 @@ const heightValue = computed((): number => {
 });
 
 /**
- * 是否显示默认百分比文字
- * @returns boolean
- */
-const isTextVisible = computed((): boolean => {
-   return props.showText && percentageValue.value >= 10;
-});
-
-/**
  * 百分比文字
  * @returns string
  */
@@ -135,7 +128,7 @@ const lineStyle = computed((): UTSJSONObject => {
    display: flex;
    flex-direction: row;
    align-items: stretch;
-   width: 100%;
+   width: auto;
    overflow: hidden;
    border-radius: 100px;
    background-color: var(--uvx-border);

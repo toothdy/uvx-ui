@@ -383,8 +383,7 @@ defineExpose({ clear, remove });
 // 瀑布流根容器
 .uvx-waterfall {
    display: flex;
-   flex: 1;
-   width: 100%;
+   flex: auto;
    box-sizing: border-box;
 }
 

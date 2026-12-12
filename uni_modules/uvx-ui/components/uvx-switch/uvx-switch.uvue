@@ -12,6 +12,18 @@
       <view class="uvx-switch__background" :class="[disabled ? 'uvx-switch--disabled' : '']" :style="backgroundStyle"></view>
       <!-- 开关圆点 -->
       <view class="uvx-switch__node" :style="nodeStyle">
+         <!-- 打开态图标 -->
+         <view class="uvx-switch__icon" :class="[isActive && !loading ? 'uvx-switch__icon--show' : '']">
+            <slot name="active-icon">
+               <uvx-icon v-if="!$uvx.string.empty(activeIconName)" :name="activeIconName" :size="iconSize" :color="activeIconColorValue"></uvx-icon>
+            </slot>
+         </view>
+         <!-- 关闭态图标 -->
+         <view class="uvx-switch__icon" :class="[!isActive && !loading ? 'uvx-switch__icon--show' : '']">
+            <slot name="inactive-icon">
+               <uvx-icon v-if="!$uvx.string.empty(inactiveIconName)" :name="inactiveIconName" :size="iconSize" :color="inactiveIconColorValue"></uvx-icon>
+            </slot>
+         </view>
          <uvx-loading-icon
             :show="loading"
             mode="circle"
@@ -38,8 +50,14 @@
  * @property {String | Number | Boolean} inactiveValue 关闭时的值，默认 false
  * @property {Boolean} asyncChange 是否由外部异步更新绑定值，默认 false
  * @property {String | Number} space 圆点与边框的距离，单位 px，默认 0
+ * @property {String} activeIcon 打开时圆点上显示的图标名，空值不显示
+ * @property {String} inactiveIcon 关闭时圆点上显示的图标名，空值不显示
+ * @property {String} activeIconColor 打开态图标颜色，空值跟随 uvx-icon 默认
+ * @property {String} inactiveIconColor 关闭态图标颜色，空值跟随 uvx-icon 默认
  * @property {String} uStyle 自定义样式
  * @property {String} uClass 自定义类名
+ * @slot active-icon 打开态圆点上自定义内容，优先级高于 activeIcon
+ * @slot inactive-icon 关闭态圆点上自定义内容，优先级高于 inactiveIcon
  * @event {Function} input 非异步模式下值变化时触发
  * @event {Function} change 点击可用开关时触发
  * @event {Function} update:modelValue 非异步模式下更新双向绑定值
@@ -62,6 +80,10 @@ const props = withDefaults(defineProps<Props>(), {
    inactiveValue: false,
    asyncChange: false,
    space: 0,
+   activeIcon: "",
+   inactiveIcon: "",
+   activeIconColor: "",
+   inactiveIconColor: "",
    uStyle: "",
    uClass: "",
 });
@@ -169,6 +191,38 @@ const loadingColor = computed((): string => {
 });
 
 /**
+ * 两态图标尺寸
+ * @returns number
+ */
+const iconSize = computed((): number => {
+   return (sizeValue.value - spaceValue.value) * 0.7;
+});
+
+/**
+ * 打开态图标名(属性)
+ * @returns string
+ */
+const activeIconName = computed((): string => props.activeIcon);
+
+/**
+ * 关闭态图标名(属性)
+ * @returns string
+ */
+const inactiveIconName = computed((): string => props.inactiveIcon);
+
+/**
+ * 打开态图标颜色(属性)
+ * @returns string
+ */
+const activeIconColorValue = computed((): string => props.activeIconColor);
+
+/**
+ * 关闭态图标颜色(属性)
+ * @returns string
+ */
+const inactiveIconColorValue = computed((): string => props.inactiveIconColor);
+
+/**
  * 点击切换开关
  * @returns null
  */
@@ -247,6 +301,28 @@ watch((): Value => props.modelValue, (value: Value): void => {
       transition-property: transform;
       transition-duration: 0.4s;
       transition-timing-function: ease;
+   }
+
+   // 两态图标盒(铺满圆点,淡入淡出)
+   &__icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition-property: opacity;
+      transition-duration: 0.4s;
+      transition-timing-function: ease;
+
+      // 当前态显示
+      &--show {
+         opacity: 1;
+      }
    }
 
    // 禁用状态

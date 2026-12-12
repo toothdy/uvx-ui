@@ -59,9 +59,11 @@
  * @property {String} effect 色调，light 或 dark，默认 light
  * @property {Boolean} center 文字是否居中，默认 false
  * @property {String | Number} fontSize 文字字号，默认 14px
+ * @property {Boolean} show 是否显示，默认 true，外部更新可重新显示提示
  * @property {String} uStyle 自定义样式字符串
  * @property {String} uClass 自定义类名
  * @event {Function} click 点击提示时触发，无参数
+ * @event {Function} close 点击关闭按钮时触发，无参数
  * @example <uvx-alert title="温馨提示" description="请检查输入" show-icon closable></uvx-alert>
  */
 
@@ -83,6 +85,7 @@ const props = withDefaults(defineProps<Props>(), {
    effect: "light",
    center: false,
    fontSize: 14,
+   show: true,
    uStyle: "",
    uClass: "",
 });
@@ -90,6 +93,13 @@ const emit = defineEmits<Emits>();
 
 // 当前实例是否显示
 const isShown = ref(true);
+
+/**
+ * 外部 show 变化时同步显隐状态
+ */
+watch((): boolean => props.show, (value: boolean): void => {
+   isShown.value = value;
+});
 
 /**
  * 提示容器样式
@@ -153,6 +163,7 @@ const handleClick = (): void => {
  */
 const handleClose = (): void => {
    isShown.value = false;
+   emit("close");
 };
 </script>
 

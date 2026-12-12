@@ -382,7 +382,7 @@ defineExpose({ open, close });
 
    // 标题关闭按钮按压态
    &__close--hover {
-      background-color: var(--uvx-hover);
+      opacity: 0.7;
    }
 
    // 描述文字
@@ -423,7 +423,7 @@ defineExpose({ open, close });
 
    // 操作项按压态
    &__item--hover {
-      background-color: var(--uvx-hover);
+      opacity: 0.7;
    }
 
    // 禁用操作项
@@ -465,7 +465,7 @@ defineExpose({ open, close });
 
    // 取消区域按压态
    &__cancel--hover {
-      background-color: var(--uvx-hover);
+      opacity: 0.7;
    }
 
    // 取消文字

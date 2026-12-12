@@ -217,7 +217,7 @@ const handleChange = (event: UniSliderChangeEvent): void => {
 <style lang="scss">
 // 滑块外层布局
 .uvx-slider {
-   width: 100%;
+   flex: auto;
 }
 
 // 原生滑块宽度

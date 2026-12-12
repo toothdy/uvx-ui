@@ -11,6 +11,10 @@ export type Props = {
    inactiveValue?: Value;
    asyncChange?: boolean;
    space?: string | number;
+   activeIcon?: string;
+   inactiveIcon?: string;
+   activeIconColor?: string;
+   inactiveIconColor?: string;
    uStyle?: string;
    uClass?: string;
 };

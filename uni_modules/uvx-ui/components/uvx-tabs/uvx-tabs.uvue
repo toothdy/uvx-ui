@@ -624,7 +624,7 @@ onMounted((): void => {
 // 标签根节点
 .uvx-tabs {
    display: flex;
-   width: 100%;
+   flex: initial;
    overflow: visible;
 }
 

@@ -131,7 +131,7 @@ const clickHandler = () => {
    display: flex;
    flex-direction: row;
    align-items: center;
-   width: 100%;
+   flex: auto;
    margin: 15px 0;
 }
 

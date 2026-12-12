@@ -183,7 +183,7 @@ const textStyle = computed((): UTSJSONObject => {
    flex-direction: column;
    align-items: center;
    justify-content: center;
-   width: 100%;
+   width: auto;
    box-sizing: border-box;
 }
 

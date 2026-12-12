@@ -191,11 +191,11 @@ const clickHandler = (e : Event) => {
 		flex-direction: row;
 		align-items: center;
 		box-sizing: border-box;
-		padding: 10px 15px;
+		padding: 20rpx;
 
 		&__content {
 			display: flex;
-			flex: 1;
+			flex: 1 0 auto;
 			flex-direction: row;
 			align-items: center;
 		}
@@ -285,7 +285,7 @@ const clickHandler = (e : Event) => {
 	}
 
 	&--clickable {
-		background-color: var(--uvx-hover);
+		opacity: 0.7;
 	}
 
 	&--disabled {

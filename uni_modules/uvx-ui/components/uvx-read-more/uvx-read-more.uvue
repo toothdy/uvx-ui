@@ -270,7 +270,7 @@ defineExpose({ init });
 .uvx-read-more {
    display: flex;
    flex-direction: column;
-   width: 100%;
+   flex: auto;
 }
 
 // 内容裁剪区域

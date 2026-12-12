@@ -892,7 +892,7 @@ defineExpose({ init });
 .uvx-vtabs {
    display: flex;
    flex-direction: row;
-   width: 100%;
+   width: auto;
    overflow: hidden;
    background-color: var(--uvx-container);
 }
@@ -930,7 +930,7 @@ defineExpose({ init });
 
 // 左侧标签按压态
 .uvx-vtabs__bar-item--hover {
-   background-color: var(--uvx-hover);
+   opacity: 0.7;
 }
 
 // 左侧标签激活态

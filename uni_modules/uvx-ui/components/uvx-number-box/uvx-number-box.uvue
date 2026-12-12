@@ -13,9 +13,9 @@
             <view
                class="uvx-number-box__button uvx-number-box__button--minus"
                :class="{ 'uvx-number-box__button--disabled': isMinusDisabled }"
-               :style="minusButtonStyle"
-               :hover-class="isMinusDisabled ? 'none' : 'uvx-number-box__button--hover'"
+               hover-class="uvx-number-box__button--hover"
                :hover-stay-time="150"
+               :style="minusButtonStyle"
             >
                <uvx-icon
                   name="minus"
@@ -58,9 +58,9 @@
             <view
                class="uvx-number-box__button uvx-number-box__button--plus"
                :class="{ 'uvx-number-box__button--disabled': isPlusDisabled }"
-               :style="plusButtonStyle"
-               :hover-class="isPlusDisabled ? 'none' : 'uvx-number-box__button--hover'"
+               hover-class="uvx-number-box__button--hover"
                :hover-stay-time="150"
+               :style="plusButtonStyle"
             >
                <uvx-icon
                   name="plus"
@@ -287,18 +287,17 @@ const plusButtonStyle = computed((): UTSJSONObject => {
  */
 const inputStyle = computed((): UTSJSONObject => {
    const isInputDisabled = props.disabled || props.disabledInput;
-	
+
    const style: UTSJSONObject = {
       width: $uvx.format.unit(props.inputWidth),
       height: $uvx.format.unit(props.buttonSize),
       color: inputColor.value,
    };
-	
+
    if (isInputDisabled && !$uvx.string.empty(props.disableColor)) style.set("background-color", props.disableColor);
-   if (!isInputDisabled && !$uvx.string.empty(props.bgColor)) {
-		style.set("background-color", props.bgColor);
-	}
-	
+   if (!isInputDisabled && !$uvx.string.empty(props.bgColor)) style.set("background-color", props.bgColor);
+
+
    return style;
 });
 
@@ -546,7 +545,7 @@ onUnmounted(clearLongPressTimers);
       }
 
       &--hover {
-         background-color: var(--uvx-border);
+         opacity: 0.7;
       }
 
       &--disabled {

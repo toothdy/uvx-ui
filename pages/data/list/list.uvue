@@ -7,70 +7,70 @@
             padding="12px 16px"
             @scrolltolower="handleScrollToLower"
          >
-         <!-- 基础列表项 -->
-         <uvx-list-item
-            title="列表文字"
-            note="列表描述信息"
-            :border="true"
-         ></uvx-list-item>
-         <uvx-list-item
-            title="列表禁用状态"
-            note="禁用后不会响应点击"
-            :disabled="true"
-            :border="true"
-         ></uvx-list-item>
-
-         <!-- 徽标与开关 -->
-         <uvx-list-item
-            title="列表右侧显示徽标"
-            right-text="未读"
-            :show-badge="true"
-            :badge="UNREAD_BADGE"
-            :border="true"
-         ></uvx-list-item>
-         <uvx-list-item
-            title="列表右侧显示开关"
-            :show-switch="true"
-            :switch-checked="isSwitchChecked"
-            :border="true"
-            @switch-change="handleSwitchChange"
-         ></uvx-list-item>
-
-         <!-- 缩略图与扩展图标 -->
-         <uvx-list-item
-            title="列表左侧带缩略图"
-            note="缩略图支持三种尺寸"
-            thumb="https://cdn.uviewui.com/uview/album/1.jpg"
-            thumb-size="lg"
-            right-text="详情"
-            :border="true"
-         ></uvx-list-item>
-         <uvx-list-item
-            title="列表左侧带扩展图标"
-            :show-extra-icon="true"
-            :extra-icon="EXTRA_ICON"
-            :border="true"
-         ></uvx-list-item>
-
-         <!-- 点击反馈与跳转 -->
-         <uvx-list-item
-            title="打开单元格演示"
-            link="navigateTo"
-            to="/pages/layout/cell/cell"
-            :border="true"
-         ></uvx-list-item>
-
-         <!-- 动态长列表 -->
-         <uvx-list-item
-            v-for="item in items"
-            :key="item.id"
-            :title="item.title"
-            :note="item.note"
-            :thumb="item.imageUrl"
-            thumb-size="base"
-            :ellipsis="2"
-            :border="true"
-         ></uvx-list-item>
+            <!-- 基础列表项 -->
+            <uvx-list-item
+               title="列表文字"
+               note="列表描述信息"
+               :border="true"
+            ></uvx-list-item>
+            <uvx-list-item
+               title="列表禁用状态"
+               note="禁用后不会响应点击"
+               :disabled="true"
+               :border="true"
+            ></uvx-list-item>
+         
+            <!-- 徽标与开关 -->
+            <uvx-list-item
+               title="列表右侧显示徽标"
+               right-text="未读"
+               :show-badge="true"
+               :badge="UNREAD_BADGE"
+               :border="true"
+            ></uvx-list-item>
+            <uvx-list-item
+               title="列表右侧显示开关"
+               :show-switch="true"
+               :switch-checked="isSwitchChecked"
+               :border="true"
+               @switch-change="handleSwitchChange"
+            ></uvx-list-item>
+         
+            <!-- 缩略图与扩展图标 -->
+            <uvx-list-item
+               title="列表左侧带缩略图"
+               note="缩略图支持三种尺寸"
+               thumb="https://cdn.uviewui.com/uview/album/1.jpg"
+               thumb-size="lg"
+               right-text="详情"
+               :border="true"
+            ></uvx-list-item>
+            <uvx-list-item
+               title="列表左侧带扩展图标"
+               :show-extra-icon="true"
+               :extra-icon="EXTRA_ICON"
+               :border="true"
+            ></uvx-list-item>
+         
+            <!-- 点击反馈与跳转 -->
+            <uvx-list-item
+               title="打开单元格演示"
+               link="navigateTo"
+               to="/pages/layout/cell/cell"
+               :border="true"
+            ></uvx-list-item>
+         
+            <!-- 动态长列表 -->
+            <uvx-list-item
+               v-for="item in items"
+               :key="item.id"
+               :title="item.title"
+               :note="item.note"
+               :thumb="item.imageUrl"
+               thumb-size="base"
+               :ellipsis="2"
+               :border="true"
+            ></uvx-list-item>
          </uvx-list>
       </view>
    </uvx-page>

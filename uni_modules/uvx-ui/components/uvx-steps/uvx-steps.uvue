@@ -141,7 +141,7 @@ defineExpose({ register, unregister });
 // 步骤条容器
 .uvx-steps {
    display: flex;
-   width: 100%;
+   flex: auto;
    overflow: visible;
 }
 

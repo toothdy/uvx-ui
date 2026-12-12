@@ -23,10 +23,8 @@
          <!-- #ifdef APP | WEB -->
          :current-item-id="currentItemId"
          <!-- #endif -->
-         <!-- #ifdef APP | MP -->
          :previous-margin="$uvx.format.unit(previousMargin)"
          :next-margin="$uvx.format.unit(nextMargin)"
-         <!-- #endif -->
          <!-- #ifdef MP-ALIPAY -->
          :acceleration="acceleration"
          <!-- #endif -->

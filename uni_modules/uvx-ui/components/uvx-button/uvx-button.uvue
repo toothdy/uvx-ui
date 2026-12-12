@@ -441,14 +441,9 @@ const handleLiveActivity = (event: UniEvent): void => { emit("createliveactivity
    justify-content: center;
    border-width: 1px;
    border-style: solid;
-}
-
-/* #ifdef APP-ANDROID */
-// Android 为边框预留绘制空间
-.uvx-button {
+   // Android 为边框预留绘制空间
    margin: 1px;
 }
-/* #endif */
 
 // 信息按钮
 .uvx-button--info {

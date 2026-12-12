@@ -22,11 +22,6 @@
                   <uvx-steps-item title="已出库" desc="10:35"></uvx-steps-item>
                   <uvx-steps-item title="运输中" desc="11:40"></uvx-steps-item>
                </uvx-steps>
-               <uvx-steps :current="1" :dot="true" direction="column" u-class="steps-demo__stack-gap">
-                  <uvx-steps-item title="已下单" desc="10:30"></uvx-steps-item>
-                  <uvx-steps-item title="已出库" desc="10:35"></uvx-steps-item>
-                  <uvx-steps-item title="运输中" desc="11:40"></uvx-steps-item>
-               </uvx-steps>
             </view>
          </view>
 

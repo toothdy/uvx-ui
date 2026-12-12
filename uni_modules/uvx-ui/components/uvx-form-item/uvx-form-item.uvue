@@ -272,7 +272,7 @@ defineExpose({ getProp, setMessage });
 .uvx-form-item {
    display: flex;
    flex-direction: column;
-   width: 100%;
+   flex: auto;
    min-width: 0;
    overflow: visible;
    color: var(--uvx-text-main);
