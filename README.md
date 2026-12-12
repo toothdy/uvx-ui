@@ -16,6 +16,12 @@
 
 <img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="220" />
 
+安卓 APP 演示包（蒲公英分发，扫码或点击链接下载安装）：
+
+<a href="https://www.pgyer.com/app/qrcode/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="220" /></a>
+
+下载地址：<https://www.pgyer.com/app/qrcode/uvxui>
+
 ## 相关链接
 
 - [Gitee 仓库](https://gitee.com/toothdy/uvx-ui)
