@@ -12,15 +12,11 @@
 
 ## 扫码体验
 
-使用微信扫描下方小程序码，体验 uvx-ui 组件示例：
-
-<img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="220" />
-
-安卓 APP 演示包（蒲公英分发，扫码或点击链接下载安装）：
-
-<a href="https://www.pgyer.com/app/qrcode/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="220" /></a>
-
-下载地址：<https://www.pgyer.com/app/qrcode/uvxui>
+| 微信小程序 | 安卓 APP | 移动端 H5 |
+| :---: | :---: | :---: |
+| <img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="150" /> | <a href="https://www.pgyer.com/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="150" /></a> | <a href="https://h5.uvxui.cn"><img src="docs/qrcode-h5.png" alt="uvx-ui 移动端 H5 演示二维码" width="150" /></a> |
+| 微信扫码体验 | 扫码下载 APK | 在线体验 |
+| — | https://www.pgyer.com/uvxui | https://h5.uvxui.cn |
 
 ## 相关链接
 
@@ -29,14 +25,15 @@
 
 ## 环境要求
 
-本仓库没有 Node.js 工程配置，使用 HBuilderX 打开和运行。
+本仓库没有 Node.js 工程配置，使用 HBuilderX 或 HBuilderV 打开和运行。
 
 | 环境 | 最低版本 | 说明 |
 | --- | --- | --- |
 | HBuilderX | 4.14 | 取依赖模块声明的最高要求 |
+| HBuilderV | 最新版 | 也可使用 HBuilderV 打开、运行和发布 |
 | Vue | 3 | 项目使用 Vue 3 与组合式 API |
 
-建议使用最新稳定版 HBuilderX。不同发行目标还需要安装相应的模拟器、SDK 或开发者工具。
+建议使用最新稳定版 HBuilderX 或 HBuilderV。不同发行目标还需要安装相应的模拟器、SDK 或开发者工具。
 
 ## 快速体验
 
@@ -156,7 +153,7 @@ const handleClick = () => {
 └── pages.json                  # 页面路由与 easycom 配置
 ```
 
-## 开发说明
+## 开发规范
 
 - 页面使用 `.uvue`，脚本使用 UTS，并保持显式、严格的类型声明。
 - 跨平台差异使用 uni-app x 条件编译隔离。

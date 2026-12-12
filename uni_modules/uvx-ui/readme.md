@@ -7,20 +7,23 @@
 
 ## 扫码体验
 
-使用微信扫描下方小程序码，体验 uvx-ui 组件示例：
-
-<img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="220" />
+| 微信小程序 | 安卓 APP | 移动端 H5 |
+| :---: | :---: | :---: |
+| <img src="https://www.uvxui.cn/common/mpqrcode.jpg" alt="uvx-ui 演示小程序码" width="150" /> | <a href="https://www.pgyer.com/uvxui"><img src="https://www.pgyer.com/app/qrcode/uvxui" alt="uvx-ui 安卓 APP 下载二维码" width="150" /></a> | <a href="https://h5.uvxui.cn"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;data=https://h5.uvxui.cn" alt="uvx-ui 移动端 H5 演示二维码" width="150" /></a> |
+| 微信扫码体验 | 扫码下载 APK | 在线体验 |
+| — | [https://www.pgyer.com/uvxui](https://www.pgyer.com/uvxui) | [https://h5.uvxui.cn](https://h5.uvxui.cn) |
 
 ## 环境要求
 
 - HBuilderX 3.9.0 及以上版本
+- HBuilderV 最新版亦可使用
 - uni-app x 5.21 及以上版本
 
-建议使用最新稳定版 HBuilderX。各组件的属性、事件和平台兼容性请查看[官方文档](https://www.uvxui.cn/)
+建议使用最新稳定版 HBuilderX 或 HBuilderV。各组件的属性、事件和平台兼容性请查看[官方文档](https://www.uvxui.cn/)
 
 ## 安装
 
-访问 [插件市场](https://ext.dcloud.net.cn/plugin?name=uvx-ui)，点击“使用 HBuilderX 导入插件”，选择目标 uni-app x 项目完成安装。如有依赖安装提示，请按照 HBuilderX 的提示一并安装。
+在插件市场页面点击“使用 HBuilderX 导入插件”，选择目标 uni-app x 项目完成安装。导入时会提示同时安装依赖的 uvx-tools，按提示确认即可。
 
 当前版本会读取项目根目录中的业务语言包，请同时准备：
 
