@@ -129,7 +129,7 @@ onPageScroll((e) => {
 /**
  * 获取图标名称的函数
  */
-const getIcon = (path: string): string => {
+const getIcon = (path?: string): string => {
 	return `https://cdn.uviewui.com/uview/example/${path}.png`;
 }
 </script>
