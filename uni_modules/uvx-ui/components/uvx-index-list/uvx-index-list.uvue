@@ -135,6 +135,8 @@ const indexBarPageTop = ref(0);
 const indexItemHeight = ref(18);
 // 是否正在触摸索引栏
 const isTouching = ref(false);
+// 可用窗口高度（支付宝端 setup 早期读数偏大，onMounted 后延迟校正）
+const windowHeight = ref(uni.getWindowInfo().windowHeight);
 // 提示隐藏计时器
 let indicatorTimer = 0;
 
@@ -179,7 +181,7 @@ const resolvedIndexList = computed((): Value[] => {
  * @returns number
  */
 const listHeight = computed((): number => {
-   return Math.max(0, uni.getWindowInfo().windowHeight - getPixelValue(props.customNavHeight));
+   return Math.max(0, windowHeight.value - getPixelValue(props.customNavHeight));
 });
 
 /**
@@ -348,7 +350,13 @@ const selectIndex = (index: number): void => {
    if (index >= itemLayouts.value.length) return;
    const layout = itemLayouts.value[index];
    if (!layout.isReady) return;
+   // #ifdef MP-ALIPAY
+   // 支付宝端 scroll-top 与上次值相同时不重新滚动，附加微小正偏移强制生效
+   scrollTarget.value = layout.top + Math.random() * 4 + 1;
+   // #endif
+   // #ifndef MP-ALIPAY
    scrollTarget.value = layout.top;
+   // #endif
    const element = uni.getElementById<UniScrollViewElement>(scrollId);
    if (element == null) return;
    element.scrollTop = layout.top;
@@ -490,6 +498,13 @@ watch((): Value[] => props.indexList, (): void => {
 /** 组件挂载后执行首次布局测量 */
 onMounted((): void => {
    init();
+   // #ifdef MP-ALIPAY
+   // 支付宝端 setup 早期 windowHeight 未扣除导航栏，待页面布局稳定后重读矫正并重测布局
+   setTimeout((): void => {
+      windowHeight.value = uni.getWindowInfo().windowHeight;
+      init();
+   }, 300);
+   // #endif
 });
 
 /** 组件卸载时清理提示计时器 */

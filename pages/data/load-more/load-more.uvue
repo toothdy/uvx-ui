@@ -1,5 +1,5 @@
 <template>
-   <uvx-page>
+   <uvx-page ref="uPage">
       <view class="uvx-page-demo">
          <!-- 基础使用 -->
          <view class="uvx-demo-block">
@@ -104,15 +104,15 @@
 </template>
 
 <script lang="uts" setup>
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
+
 /**
  * 展示加载更多事件反馈
  * @returns null
  */
 const handleLoadMore = (): void => {
-   uni.showToast({
-      title: "加载更多",
-      icon: "none",
-   });
+   uPage.value?.toast({ message: "加载更多" });
 };
 </script>
 

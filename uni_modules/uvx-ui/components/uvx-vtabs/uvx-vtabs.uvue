@@ -205,6 +205,10 @@ const contentViewportTop = ref(0);
 const programmaticIndex = ref(-1);
 // 等待布局后滚动的下标
 const pendingScrollIndex = ref(-1);
+// #ifdef MP-ALIPAY
+// 程序滚动停止检测计时器
+let programmaticSettleTimer = 0;
+// #endif
 // #ifdef MP
 // 组件实例，用于限定选择器作用范围
 const instance = getCurrentInstance()!.proxy!;
@@ -566,6 +570,19 @@ const setActiveIndex = (index: number, shouldEmit: boolean): void => {
    if (shouldEmit) emit("change", normalized);
 };
 
+// #ifdef MP-ALIPAY
+/**
+ * 清除程序滚动停止检测计时器
+ * @returns null
+ */
+const clearProgrammaticSettleTimer = (): void => {
+   if (programmaticSettleTimer != 0) {
+      clearTimeout(programmaticSettleTimer);
+      programmaticSettleTimer = 0;
+   }
+};
+// #endif
+
 /**
  * 滚动到指定内容项
  * @param index 内容项下标
@@ -580,8 +597,17 @@ const scrollToContent = (index: number): void => {
    }
    const target = Math.max(0, layout.top - getPxSize(props.hdHeight, 0));
    pendingScrollIndex.value = -1;
+   // #ifdef MP-ALIPAY
+   clearProgrammaticSettleTimer();
+   // #endif
    programmaticIndex.value = Math.abs(contentScrollPosition.value - target) <= 1 ? -1 : index;
+   // #ifdef MP-ALIPAY
+   // 支付宝端 scroll-top 与上次值相同时不重新滚动，附加微小正偏移强制生效
+   contentScrollTarget.value = target + Math.random() * 4 + 1;
+   // #endif
+   // #ifndef MP-ALIPAY
    contentScrollTarget.value = target;
+   // #endif
    const element = uni.getElementById<UniScrollViewElement>(contentScrollId);
    if (element != null) element.scrollTop = target;
 };
@@ -591,7 +617,13 @@ const scrollToContent = (index: number): void => {
  * @returns null
  */
 const resetContentScroll = (): void => {
+   // #ifdef MP
+   // 小程序端 scroll-top 与上次值相同时不重新滚动，附加微小负偏移强制回顶
+   contentScrollTarget.value = 0 - Math.random() * 4 - 4;
+   // #endif
+   // #ifndef MP
    contentScrollTarget.value = 0;
+   // #endif
    const element = uni.getElementById<UniScrollViewElement>(contentScrollId);
    if (element != null) element.scrollTop = 0;
 };
@@ -619,9 +651,9 @@ const measureBarItems = (): void => {
          if (result[index + 1] == null) return;
          const itemRect = result[index + 1] as NodeInfo;
          if (itemRect.top == null || itemRect.height == null) return;
-         const top = itemRect.top - barRect.top + barScrollPosition.value;
-         rects.push({ top, height: itemRect.height });
-         contentHeight = Math.max(contentHeight, top + itemRect.height);
+         const itemTop = itemRect.top - barRect.top + barScrollPosition.value;
+         rects.push({ top: itemTop, height: itemRect.height });
+         contentHeight = Math.max(contentHeight, itemTop + itemRect.height);
       }
       barItemRects.value = rects;
       barViewportHeight.value = barRect.height;
@@ -641,9 +673,9 @@ const measureBarItems = (): void => {
          const itemElement = uni.getElementById<UniElement>(getBarItemId(index));
          if (itemElement == null) return;
          const itemRect = itemElement.getBoundingClientRect();
-         const top = itemRect.top - barRect.top + barScrollPosition.value;
-         rects.push({ top, height: itemRect.height });
-         contentHeight = Math.max(contentHeight, top + itemRect.height);
+         const itemTop = itemRect.top - barRect.top + barScrollPosition.value;
+         rects.push({ top: itemTop, height: itemRect.height });
+         contentHeight = Math.max(contentHeight, itemTop + itemRect.height);
       }
       barItemRects.value = rects;
       barViewportHeight.value = barRect.height;
@@ -765,6 +797,24 @@ const updateActiveFromContent = (currentTop: number): void => {
    if (matchedIndex != -1) setActiveIndex(matchedIndex, true);
 };
 
+// #ifdef MP-ALIPAY
+/**
+ * 程序滚动停止后结算：已到位则仅解锁，未到位视为用户滚动并联动激活项
+ * @returns null
+ */
+const refreshProgrammaticSettleTimer = (): void => {
+   clearProgrammaticSettleTimer();
+   programmaticSettleTimer = setTimeout((): void => {
+      programmaticSettleTimer = 0;
+      if (programmaticIndex.value == -1) return;
+      programmaticIndex.value = -1;
+      if (Math.abs(contentScrollPosition.value - contentScrollTarget.value) > 6 && props.chain) {
+         updateActiveFromContent(contentScrollPosition.value);
+      }
+   }, 150);
+};
+// #endif
+
 /**
  * 处理左侧标签栏滚动
  * @param event 滚动事件
@@ -781,10 +831,22 @@ const handleBarScroll = (event: UniScrollEvent): void => {
  */
 const handleContentScroll = (event: UniScrollEvent): void => {
    contentScrollPosition.value = Math.max(0, event.detail.scrollTop);
-   // Web 和微信端由 scroll 事件负责解除程序滚动锁定
    // #if WEB || MP-WEIXIN
+   // WEB 端程序滚动瞬时完成，微信端沿用首事件解锁（原行为）
    if (programmaticIndex.value != -1) {
       programmaticIndex.value = -1;
+      return;
+   }
+   // #endif
+   // #if MP-ALIPAY
+   // 支付宝端程序滚动带动画：滚动到位或停止前保持锁定，防止动画途中激活项逐个闪过
+   if (programmaticIndex.value != -1) {
+      if (Math.abs(contentScrollPosition.value - contentScrollTarget.value) <= 6) {
+         clearProgrammaticSettleTimer();
+         programmaticIndex.value = -1;
+         return;
+      }
+      refreshProgrammaticSettleTimer();
       return;
    }
    // #endif
@@ -883,6 +945,13 @@ watch((): string => props.keyName, (): void => {
 onMounted((): void => {
    init();
 });
+
+// #ifdef MP-ALIPAY
+/** 组件卸载时清理程序滚动计时器 */
+onUnmounted((): void => {
+   clearProgrammaticSettleTimer();
+});
+// #endif
 
 defineExpose({ init });
 </script>

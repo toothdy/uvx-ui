@@ -16,6 +16,12 @@ const data: GroupItem[] = [
 		groupName: '最新组件',
 		list: [
 			{
+				path: '/pages/data/circle-progress/circle-progress',
+				icon: 'progress',
+				title: '圆形进度条',
+				isNew: true,
+			},
+			{
 				path: '/pages/form/region-picker/region-picker',
 				icon: 'picker',
 				title: '地区选择',
@@ -233,6 +239,11 @@ const data: GroupItem[] = [
 				path: '/pages/data/progress/progress',
 				icon: 'progress',
 				title: '进度条',
+			},
+			{
+				path: '/pages/data/circle-progress/circle-progress',
+				icon: 'progress',
+				title: '圆形进度条',
 			},
 			{
 				path: '/pages/data/badge/badge',

@@ -46,8 +46,13 @@
 import type { Item } from "@/uni_modules/uvx-ui/components/uvx-vtabs/types/index.uts";
 import { VTABS_CONTENTS, VTABS_LIST } from "./data.uts";
 
-// 页面可用高度
+// 页面可用高度（支付宝端 setup 早期 windowHeight 未扣除导航栏，onReady 后重读）
+// #ifdef MP-ALIPAY
+const pageHeight = ref(uni.getWindowInfo().windowHeight);
+// #endif
+// #ifndef MP-ALIPAY
 const pageHeight = uni.getWindowInfo().windowHeight;
+// #endif
 // 异步加载后的标签列表
 const tabs = ref<Item[]>([]);
 
@@ -64,11 +69,14 @@ const getGroupName = (index: number): string => {
 
 /** 模拟接口返回标签数据 */
 onReady((): void => {
-   uni.showLoading({ title: "加载中" });
-   setTimeout((): void => {
-      tabs.value = VTABS_LIST;
-      uni.hideLoading();
-   }, 300);
+   // #ifdef MP-ALIPAY
+   // 窗口尺寸此时已稳定，刷新高度触发组件重新测量
+   pageHeight.value = uni.getWindowInfo().windowHeight;
+   // #endif
+});
+
+onMounted(() => {
+   tabs.value = VTABS_LIST;
 });
 
 /**

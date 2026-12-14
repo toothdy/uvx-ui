@@ -1,0 +1,200 @@
+<template>
+   <uvx-page>
+      <view class="uvx-page-demo circle-demo">
+         <!-- 基础功能 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="基础功能"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <uvx-circle-progress :percentage="basicPercentage"></uvx-circle-progress>
+            </view>
+         </view>
+
+         <!-- 自定义尺寸 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="自定义尺寸"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <uvx-circle-progress
+                  :percentage="sizePercentage"
+                  :size="120"
+                  :border-width="10"
+                  :show-text="false"
+               ></uvx-circle-progress>
+            </view>
+         </view>
+
+         <!-- 自定义颜色 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="自定义颜色"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <uvx-circle-progress
+                  active-color="#19be6b"
+                  inactive-color="#f3f4f6"
+                  :percentage="colorPercentage"
+               ></uvx-circle-progress>
+            </view>
+         </view>
+
+         <!-- 边界进度 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="边界进度"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <view class="circle-demo__item">
+                  <uvx-circle-progress :percentage="0"></uvx-circle-progress>
+                  <text class="circle-demo__label">0%</text>
+               </view>
+               <view class="circle-demo__item">
+                  <uvx-circle-progress :percentage="50"></uvx-circle-progress>
+                  <text class="circle-demo__label">50%</text>
+               </view>
+               <view class="circle-demo__item">
+                  <uvx-circle-progress :percentage="100"></uvx-circle-progress>
+                  <text class="circle-demo__label">100%</text>
+               </view>
+            </view>
+         </view>
+
+         <!-- 自定义中心内容 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="自定义中心内容"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <uvx-circle-progress
+                  :percentage="slotPercentage"
+                  :show-text="false"
+               >
+                  <text class="circle-demo__slot">{{ slotPercentage }}%</text>
+               </uvx-circle-progress>
+            </view>
+         </view>
+
+         <!-- 手动加减 -->
+         <view class="uvx-demo-block">
+            <view class="uvx-demo-block__title">
+               <uvx-text type="main" text="手动加减"></uvx-text>
+            </view>
+            <view class="uvx-demo-block__content">
+               <uvx-circle-progress
+                  active-color="#3c9cff"
+                  inactive-color="#f3f4f6"
+                  :percentage="manualPercentage"
+                  :size="80"
+               ></uvx-circle-progress>
+            </view>
+                           <view class="circle-demo__actions">
+                  <view
+                     class="circle-demo__action"
+                     hover-class="uvx-hover-class"
+                     @click="handleDecrease"
+                  >
+                     <text class="circle-demo__action-text">减少</text>
+                  </view>
+                  <view
+                     class="circle-demo__action"
+                     hover-class="uvx-hover-class"
+                     @click="handleIncrease"
+                  >
+                     <text class="circle-demo__action-text">增加</text>
+                  </view>
+               </view>
+         </view>
+      </view>
+   </uvx-page>
+</template>
+
+<script lang="uts" setup>
+
+// 基础示例进度
+const basicPercentage = ref<number>(30);
+// 自定义尺寸示例进度
+const sizePercentage = ref<number>(60);
+// 自定义颜色示例进度
+const colorPercentage = ref<number>(60);
+// 自定义插槽示例进度
+const slotPercentage = ref<number>(70);
+// 手动控制示例进度
+const manualPercentage = ref<number>(50);
+
+/**
+ * 减少手动进度
+ * @returns null
+ */
+const handleDecrease = (): void => {
+   manualPercentage.value = Math.max(0, manualPercentage.value - 1);
+};
+
+/**
+ * 增加手动进度
+ * @returns null
+ */
+const handleIncrease = (): void => {
+   manualPercentage.value = Math.min(100, manualPercentage.value + 1);
+};
+</script>
+
+<style lang="scss">
+@import "@/common/demo.scss";
+
+// 圆形进度条演示页面
+.circle-demo {
+   // 边界进度条目
+   &__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 15px;
+   }
+
+   // 边界进度标签
+   &__label {
+      margin-top: 8px;
+      color: var(--uvx-text-content);
+      font-size: 12px;
+      line-height: 1.2em;
+   }
+
+   // 自定义中心内容
+   &__slot {
+      color: var(--uvx-primary);
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.2em;
+   }
+
+   // 手动操作区域
+   &__actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+   }
+
+   // 手动操作按钮
+   &__action {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      margin: 30px;
+      border-radius: 100px;
+      background-color: #dbfbdb;
+   }
+
+   // 手动操作文字
+   &__action-text {
+      color: rgb(25, 190, 107);
+      font-size: 13px;
+      line-height: 1.2em;
+   }
+}
+</style>

@@ -431,10 +431,13 @@ const handleVideoPopupChange = (event: ChangeEvent): void => {
 // 上传容器
 .uvx-upload {
    overflow: visible;
+   // 吸收横向父容器剩余宽度,保证内部宽度链不断(flex-wrap 依赖确定容器宽)
+   flex: 1 1 auto;
 }
 
 // 文件列表
 .uvx-upload__list {
+   display: flex;
    flex-direction: row;
    flex-wrap: wrap;
    overflow: visible;

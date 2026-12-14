@@ -37,6 +37,9 @@
          <!-- #ifdef MP-WEIXIN || APP-ANDROID || APP-IOS || (APP-HARMONY && !VUE3-VAPOR) -->
          :hold-keyboard="holdKeyboard"
          <!-- #endif -->
+         <!-- #ifdef MP-ALIPAY -->
+         :show-count="false"
+         <!-- #endif -->
          @input="handleInput"
          @focus="handleFocus"
          @blur="handleBlur"
@@ -366,8 +369,6 @@ onUnmounted((): void => {
 .uvx-textarea {
    position: relative;
    display: flex;
-   // 横向容器（如 uvx-form-item 插槽）里占满剩余宽度
-   // 基准取内容尺寸，纵向父高 auto 时不会被均分压裁（不能用 flex: 1）
    flex: 1 1 auto;
    flex-direction: row;
    padding: 9px;

@@ -49,6 +49,7 @@ import type {
    RegionNode,
    RegionValue,
 } from "@/uni_modules/uvx-ui/components/uvx-region-picker/types/index.uts";
+import { REGION_OPTIONS } from "./region-data.uts";
 
 // 页面容器实例
 const uPage = ref<UvxPageComponentPublicInstance | null>(null);
@@ -76,55 +77,6 @@ const resultLabels = ref<string[]>([
    "暂无数据",
    "请选择",
 ]);
-
-// 示例地区树
-const REGION_OPTIONS: RegionNode[] = [
-   {
-      value: "beijing",
-      label: "北京市",
-      children: [
-         { value: "chaoyang", label: "朝阳区" },
-         { value: "haidian", label: "海淀区" },
-      ],
-   },
-   {
-      value: "guangdong",
-      label: "广东省",
-      children: [
-         {
-            value: "shenzhen",
-            label: "深圳市",
-            children: [
-               {
-                  value: "nanshan",
-                  label: "南山区",
-                  children: [
-                     { value: "yuehai", label: "粤海街道" },
-                     { value: "shahe", label: "沙河街道", disabled: true },
-                  ],
-               },
-               { value: "futian", label: "福田区" },
-            ],
-         },
-         { value: "guangzhou", label: "广州市", disabled: true },
-      ],
-   },
-   {
-      value: "zhejiang",
-      label: "浙江省",
-      children: [
-         {
-            value: "hangzhou",
-            label: "杭州市",
-            children: [
-               { value: "xihu", label: "西湖区" },
-               { value: "gongshu", label: "拱墅区" },
-            ],
-         },
-      ],
-   },
-   { value: "disabled", label: "禁用地区", disabled: true },
-];
 
 /**
  * 打开选择器

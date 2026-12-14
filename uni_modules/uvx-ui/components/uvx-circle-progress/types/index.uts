@@ -1,0 +1,22 @@
+/** 进度条数值 */
+export type ProgressValue = string | number;
+
+/** 圆形进度条属性 */
+export type Props = {
+   /** 激活弧颜色，空值时跟随主题 */
+   activeColor?: string;
+   /** 背景轨道颜色，空值时跟随主题 */
+   inactiveColor?: string;
+   /** 当前进度，范围为 0 至 100 */
+   percentage?: ProgressValue;
+   /** 是否在中心显示默认百分比文字 */
+   showText?: boolean;
+   /** 圆环直径，单位 px */
+   size?: ProgressValue;
+   /** 圆环宽度，单位 px */
+   borderWidth?: ProgressValue;
+   /** 根节点自定义样式 */
+   uStyle?: string;
+   /** 根节点自定义类名 */
+   uClass?: string;
+};

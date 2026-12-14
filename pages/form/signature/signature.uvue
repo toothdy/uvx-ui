@@ -1,5 +1,5 @@
 <template>
-   <uvx-page>
+   <uvx-page ref="uPage">
       <view class="uvx-page-demo signature-demo">
          <!-- 基础使用 -->
          <view class="uvx-demo-block">
@@ -11,7 +11,6 @@
                   ref="signatureRef"
                   @ready="handleReady"
                   @change="handleChange"
-                  @export="handleExport"
                   @save="handleSave"
                   @error="handleError"
                ></uvx-signature>
@@ -59,7 +58,8 @@
 
 <script lang="uts" setup>
 import type { SignatureChangeEvent } from "@/uni_modules/uvx-ui/components/uvx-signature/types/index.uts";
-
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
 // 基础签名板实例
 const signatureRef = ref<UvxSignatureComponentPublicInstance | null>(null);
 // 签名状态文案
@@ -87,21 +87,18 @@ const handleChange = (event: SignatureChangeEvent): void => {
 };
 
 /**
- * 处理导出成功
- * @param path 导出路径，Web 端为 dataURL
- * @returns null
- */
-const handleExport = (path: string): void => {
-   uni.showToast({ title: "导出成功", icon: "success" });
-};
-
-/**
  * 保存到系统相册成功
  * @param path 文件路径
  * @returns null
  */
 const handleSave = (path: string): void => {
-   uni.showToast({ title: "已保存到相册", icon: "success" });
+   // #ifndef MP-ALIPAY
+   // 支付宝客户端存相册成功自带提示，不重复弹
+   uPage.value?.toast({
+		type: 'success',
+		message: '保存成功'
+	});
+   // #endif
 };
 
 /**
@@ -111,7 +108,10 @@ const handleSave = (path: string): void => {
  */
 const handleError = (message: string): void => {
    console.error(`[uvx-signature] ${message}`);
-   uni.showToast({ title: message, icon: "none" });
+   uPage.value?.toast({
+		type: 'error',
+		message
+	});
 };
 
 /**
@@ -120,7 +120,7 @@ const handleError = (message: string): void => {
  */
 const checkEmpty = (): void => {
    const isEmpty = signatureRef.value?.isEmpty() ?? true;
-   uni.showToast({ title: isEmpty ? "签名为空" : "已有签名", icon: "none" });
+   uPage.value?.toast({ type: "warning", message: isEmpty ? "签名为空" : "已有签名" });
 };
 
 /**

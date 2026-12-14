@@ -1,5 +1,5 @@
 <template>
-   <uvx-page>
+   <uvx-page ref="uPage">
       <view class="uvx-page-demo qrcode-demo">
          <!-- 基本使用 -->
          <view class="uvx-demo-block">
@@ -72,6 +72,8 @@ const options3 = ref({
    style: "round",
    foregroundImageSrc: "/static/logo.jpeg",
 });
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
 // 自定义风格二维码实例
 const uQrcode = ref<UvxQrcodeComponentPublicInstance | null>(null);
 
@@ -100,7 +102,10 @@ const handleExportSuccess = (tempFilePath: string): void => {
  * @returns null
  */
 const handleSaveSuccess = (_tempFilePath: string): void => {
-   uni.showToast({ title: "保存成功", icon: "success" });
+   // #ifndef MP-ALIPAY
+   // 支付宝客户端存相册成功自带提示，不重复弹
+   uPage.value?.toast({ type: "success", message: "保存成功" });
+   // #endif
 };
 
 /**
@@ -110,7 +115,7 @@ const handleSaveSuccess = (_tempFilePath: string): void => {
  */
 const handleError = (message: string): void => {
    console.error(message);
-   uni.showToast({ title: "保存失败", icon: "none" });
+   uPage.value?.toast({ type: "error", message: "保存失败" });
 };
 </script>
 

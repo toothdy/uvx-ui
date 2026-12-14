@@ -50,6 +50,7 @@
                      @error="handleOpenTypeError"
                      @launchapp="handleLaunchApp"
                      @opensetting="handleOpenSetting"
+                     @click="handleSelect(index)"
                   >
                   <!-- #endif -->
                      <view

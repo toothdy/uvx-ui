@@ -13,7 +13,6 @@
             :right-gap="12"
             :lower-threshold="80"
             :load-status="loadStatus"
-            u-style="flex: 1;"
             @loadmore="handleLoadMore"
          >
             <template #default="{ item, index }">
@@ -169,13 +168,6 @@ const handleLoadMore = (): void => {
    }, 500);
 };
 
-// #ifdef MP-WEIXIN
-/** 微信页面触底后加载更多瀑布流数据 */
-onReachBottom((): void => {
-   handleLoadMore();
-});
-// #endif
-
 /** 页面挂载后创建首批数据 */
 onMounted((): void => {
    items.value = createItems(16);
@@ -189,15 +181,12 @@ onUnmounted((): void => {
 
 <style lang="scss">
 // 瀑布流演示页
-// WEB 端 uvx-page 高度不定(仅 min-height),flex: 1 的百分比 basis 会退化为内容高度
-// 覆盖 height,导致 scroll-view 被撑开、内部不滚动、scrolltolower 不触发,
-// 因此 WEB 端不使用 flex: 1,仅靠确定高度约束内部滚动
 .waterfall-demo {
    display: flex;
    flex-direction: column;
    width: 100%;
    background-color: var(--uvx-page);
-   /* #ifndef WEB */
+   /* #ifdef APP */
    flex: 1;
    /* #endif */
    /* #ifdef WEB */

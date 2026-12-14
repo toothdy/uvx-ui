@@ -66,6 +66,34 @@
       >{{ loading && !$uvx.string.empty(loadingText) ? loadingText : text }}</button>
       <!-- #endif -->
 
+      <!-- 支付宝小程序原生交互层 -->
+      <!-- #ifdef MP-ALIPAY -->
+      <button
+         class="uvx-button__native uvx-reset-button"
+         :style="nativeStyle"
+         :disabled="disabled || loading"
+         :hover-class="disabled || loading ? 'none' : 'uvx-button--active'"
+         :hover-start-time="Number(hoverStartTime)"
+         :hover-stay-time="Number(hoverStayTime)"
+         :hover-stop-propagation="hoverStopPropagation"
+         :form-type="formType"
+         :open-type="openType"
+         @click="handleClick"
+         @getphonenumber="handlePhoneNumber"
+         @getuserinfo="handleUserInfo"
+         @error="handleError"
+         @opensetting="handleOpenSetting"
+         @launchapp="handleLaunchApp"
+         @contact="handleContact"
+         @chooseavatar="handleChooseAvatar"
+         @agreeprivacyauthorization="handlePrivacyAgree"
+         @addgroupapp="handleAddGroupApp"
+         @chooseaddress="handleChooseAddress"
+         @subscribe="handleSubscribe"
+         @login="handleLogin"
+      >{{ loading && !$uvx.string.empty(loadingText) ? loadingText : text }}</button>
+      <!-- #endif -->
+
       <!-- APP 原生交互层 -->
       <!-- #ifdef APP -->
       <button
@@ -112,7 +140,7 @@
  * @property {String} loadingText 加载状态文字（默认 加载中）
  * @property {String} loadingMode 加载图标模式：spinner | circle | semicircle（默认 spinner）
  * @property {Number} loadingSize 加载图标尺寸，单位 px（默认 15）
- * @property {String} openType 开放能力，APP 仅支持 agreePrivacyAuthorization，Web 不支持
+ * @property {String} openType 开放能力，APP 仅支持 agreePrivacyAuthorization，Web 不支持，支付宝传原生开放能力值（如 getAuthorize、lifestyle、login、subscribe 等）
  * @property {String} formType 表单类型：submit | reset
  * @property {String} appParameter 打开 APP 时传递的参数
  * @property {Boolean} hoverStopPropagation 是否阻止祖先节点出现点击态（默认 true）
@@ -124,8 +152,8 @@
  * @property {Boolean} showMessageCard 是否显示会话内消息卡片（默认 false）
  * @property {Boolean} phoneNumberNoQuotaToast 手机号验证额度用尽时是否显示提示（默认 true）
  * @property {Number} throttleTime 点击事件节流时间，单位毫秒（默认 0）
- * @property {String | Number} hoverStartTime 按住后出现点击态的时间，单位毫秒（默认 0）
- * @property {String | Number} hoverStayTime 松开后点击态保留时间，单位毫秒（默认 200）
+ * @property {String | Number} hoverStartTime 按住后出现点击态的时间，单位毫秒（默认 20）
+ * @property {String | Number} hoverStayTime 松开后点击态保留时间，单位毫秒（默认 70）
  * @property {String | Number} text 按钮文字
  * @property {String} icon 按钮图标
  * @property {String | Number} iconSize 图标尺寸
@@ -146,6 +174,10 @@
  * @event {Function} chooseavatar 选择头像事件
  * @event {Function} agreeprivacyauthorization 同意隐私协议事件
  * @event {Function} createliveactivity 一次性订阅消息下发机制回调，获取下发 code
+ * @event {Function} addgroupapp 添加群应用事件（支付宝）
+ * @event {Function} chooseaddress 选择收货地址事件（支付宝）
+ * @event {Function} subscribe 订阅消息授权事件（支付宝）
+ * @event {Function} login 登录事件（支付宝）
  */
 
 import { $uvx } from "../../index.uts";
@@ -178,8 +210,8 @@ const props = withDefaults(defineProps<Props>(), {
    showMessageCard: false,
    phoneNumberNoQuotaToast: true,
    throttleTime: 0,
-   hoverStartTime: 0,
-   hoverStayTime: 200,
+   hoverStartTime: 20,
+   hoverStayTime: 70,
    text: "",
    icon: "",
    iconSize: "",
@@ -425,6 +457,34 @@ const handleRealtimePhone = (event: UniEvent): void => { emit("getrealtimephonen
  * @returns null
  */
 const handleLiveActivity = (event: UniEvent): void => { emit("createliveactivity", event); };
+
+/**
+ * 转发添加群应用事件
+ * @param event 原生事件
+ * @returns null
+ */
+const handleAddGroupApp = (event: UniEvent): void => { emit("addgroupapp", event); };
+
+/**
+ * 转发选择收货地址事件
+ * @param event 原生事件
+ * @returns null
+ */
+const handleChooseAddress = (event: UniEvent): void => { emit("chooseaddress", event); };
+
+/**
+ * 转发订阅消息授权事件
+ * @param event 原生事件
+ * @returns null
+ */
+const handleSubscribe = (event: UniEvent): void => { emit("subscribe", event); };
+
+/**
+ * 转发登录事件
+ * @param event 原生事件
+ * @returns null
+ */
+const handleLogin = (event: UniEvent): void => { emit("login", event); };
 </script>
 
 <style lang="scss">

@@ -20,7 +20,7 @@
          ></uvx-toolbar>
          <uvx-line></uvx-line>
          <!-- 滚轮选择区域 -->
-         <view class="uvx-picker__view-wrap">
+         <view v-if="isPickerMounted" class="uvx-picker__view-wrap">
             <picker-view
                class="uvx-picker__view"
                :indicator-style="indicatorStyle"
@@ -163,6 +163,14 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 // 弹层实例
 const uPopup = ref<UvxPopupComponentPublicInstance | null>(null);
+// #ifdef MP-ALIPAY
+// 支付宝端原生滚轮在隐藏弹层里初始化会布局错乱：初始不挂载，弹层开启即挂载，挂载后常驻
+const isPickerMounted = ref(false);
+// #endif
+// #ifndef MP-ALIPAY
+// 非支付宝端恒挂载
+const isPickerMounted = ref(true);
+// #endif
 // 上一次选择索引
 const lastIndex = ref<number[]>([]);
 // 当前选择索引
@@ -445,6 +453,13 @@ const close = (): void => {
  * @returns null
  */
 const handlePopupChange = (event: PopupChangeEvent): void => {
+   // #ifdef MP-ALIPAY
+   if (event.show) {
+      $uvx.sleep().then(() => {
+         isPickerMounted.value = true;
+      });
+   }
+   // #endif
    if (!event.show) emit("close");
 };
 

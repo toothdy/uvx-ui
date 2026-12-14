@@ -197,6 +197,12 @@
 					"style": {
 						"navigationBarTitleText": "条形码"
 					}
+				},
+				{
+					"path": "circle-progress/circle-progress",
+					"style": {
+						"navigationBarTitleText": "圆形进度条"
+					}
 				}
 			]
 		},
@@ -482,7 +488,10 @@
 					"path": "navbar/navbar",
 					"style": {
 						"navigationBarTitleText": "导航栏",
-						"navigationStyle": "custom"
+						"navigationStyle": "custom",
+						"mp-alipay": {
+							"transparentTitle": "always"
+						}
 					}
 				},
 				{

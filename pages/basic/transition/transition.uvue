@@ -6,8 +6,8 @@
 					v-for="(item, index) in list"
 					:key="index"
 					:title="item.title"
-					:isLink="true"
-					@tap="openTransition(item.mode)"
+					:is-link="true"
+					@click="openTransition(item.mode)"
 				>
 					<template v-slot:icon>
 						<image class="uvx-cell-icon" :src="item.iconUrl" mode="widthFix"></image>

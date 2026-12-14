@@ -20,7 +20,6 @@
       </flow-item>
 
        <!-- 原生瀑布流整行加载区 -->
-       <!-- @vue-ignore：slot="load-more" 是 waterflow 官方特殊插槽，当前语言服务元数据未声明。 -->
        <flow-item
          slot="load-more"
          :type="2"
@@ -28,6 +27,7 @@
       >
          <slot name="loadmore">
             <uvx-load-more
+               v-if="isShowLoadMore"
                :status="loadStatus"
                @loadmore="handleLoadMore"
             ></uvx-load-more>
@@ -41,8 +41,10 @@
       class="uvx-waterfall"
       :class="[uClass]"
       :style="rootStyle"
+      <!-- #ifndef MP-ALIPAY -->
       direction="vertical"
       :show-scrollbar="showScrollbar"
+      <!-- #endif -->
       :lower-threshold="lowerThreshold"
       @scrolltolower="handleScrollToLower"
    >
@@ -55,12 +57,12 @@
             :style="getColumnStyle(columnIndex)"
          >
             <view
-               v-for="renderItem in column"
-               :key="getItemKey(renderItem.item, renderItem.index)"
+               v-for="datas in column"
+               :key="getItemKey(datas.item, datas.index)"
                class="uvx-waterfall__item"
                :style="fallbackItemStyle"
             >
-               <slot :item="renderItem.item" :index="renderItem.index"></slot>
+               <slot :item="datas.item" :index="datas.index"></slot>
             </view>
          </view>
       </view>
@@ -69,6 +71,7 @@
       <view class="uvx-waterfall__loadmore">
          <slot name="loadmore">
             <uvx-load-more
+               v-if="isShowLoadMore"
                :status="loadStatus"
                @loadmore="handleLoadMore"
             ></uvx-load-more>
@@ -144,8 +147,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 
 defineSlots<{
-   default(props: SlotProps): void;
-   loadmore(): void;
+   default(props: SlotProps): any;
 }>();
 
 /**
@@ -165,13 +167,19 @@ const getPixelValue = (value: string | number, fallback: number): number => {
 };
 
 /**
+ * 是否显示加载
+ * @returns boolean
+ */
+const isShowLoadMore = computed((): boolean => {
+   return props.modelValue.length ? true : false;
+});
+
+/**
  * 有效列数
  * @returns 1–5 的整数
  */
 const columnCountValue = computed((): number => {
-   const value = typeof props.columnCount == "number"
-      ? props.columnCount
-      : parseFloat(props.columnCount);
+   const value = typeof props.columnCount == "number" ? props.columnCount : parseFloat(props.columnCount);
    if (isNaN(value)) return 2;
    return Math.max(1, Math.min(5, Math.floor(value)));
 });
@@ -307,16 +315,6 @@ const getColumnStyle = (index: number): UTSJSONObject => {
 };
 
 /**
- * 通知当前布局完成
- * @returns null
- */
-const emitFinish = (): void => {
-   nextTick((): void => {
-      emit("finish");
-   });
-};
-
-/**
  * 请求加载更多数据
  * @returns null
  */
@@ -368,12 +366,14 @@ const remove = (id: string | number): void => {
 
 /** 数据长度变化后通知布局完成 */
 watch((): number => props.modelValue.length, (): void => {
-   emitFinish();
+   emit("finish");
 });
 
 /** 组件挂载后通知首次布局完成 */
 onMounted((): void => {
-   emitFinish();
+   nextTick((): void => {
+      emit("finish");
+   });
 });
 
 defineExpose({ clear, remove });

@@ -2,8 +2,8 @@
 	"name": "uvx-ui 组件库",
 	"appid": "__UNI__8654F0B",
 	"description": "",
-	"versionName": "1.0.3",
-	"versionCode": 103,
+	"versionName": "1.0.4",
+	"versionCode": 104,
 	"uni-app-x": {
 		"vapor": true,
 		"styleIsolationVersion": "2",
@@ -25,7 +25,11 @@
 		"mergeVirtualHostAttributes": true
 	},
 	"mp-alipay": {
-		"usingComponents": true
+		"usingComponents": true,
+		"window": {
+			"defaultTitle": "uvx-ui",
+			"allowsBounceVertical": false
+		}
 	},
 	"mp-baidu": {
 		"usingComponents": true

@@ -3,6 +3,9 @@
       class="uvx-code-input"
       :class="uClass"
       :style="$uvx.style.parse(uStyle)"
+      <!-- #ifdef MP-WEIXIN -->
+      @click="handleTap"
+      <!-- #endif -->
    >
       <!-- 验证码格子 -->
       <view
@@ -42,7 +45,12 @@
          type="number"
          :value="inputValue"
          :maxlength="maxLength"
+         <!-- #ifdef MP-WEIXIN -->
+         :focus="focusState"
+         <!-- #endif -->
+         <!-- #ifndef MP-WEIXIN -->
          :focus="focus"
+         <!-- #endif -->
          :disabled="disabledKeyboard"
          <!-- #ifdef MP-WEIXIN || APP -->
          :adjust-position="adjustPosition"
@@ -322,6 +330,26 @@ const handleBlur = (): void => {
    isFocused.value = false;
 };
 
+// #ifdef MP-WEIXIN
+const focusState = ref(props.focus);
+watch((): boolean => props.focus, (value: boolean): void => {
+   focusState.value = value;
+});
+
+/**
+ * 点击格子区唤起键盘(微信端)
+ * @returns null
+ */
+const handleTap = (): void => {
+   if (props.disabledKeyboard == true) return;
+   if (isFocused.value == true) return;
+   focusState.value = false;
+   nextTick((): void => {
+      focusState.value = true;
+   });
+};
+// #endif
+
 inputValue.value = normalizeValue(externalValue.value);
 </script>
 
@@ -384,6 +412,10 @@ inputValue.value = normalizeValue(externalValue.value);
       left: 0;
       width: 100%;
       opacity: 0;
+      /* #ifdef MP-WEIXIN */
+      left: -750rpx;
+      width: 1500rpx;
+      /* #endif */
    }
 }
 </style>

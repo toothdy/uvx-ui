@@ -6,7 +6,11 @@ export type FormType = "submit" | "reset" | "";
 export type Language = "zh_CN" | "zh_TW" | "en";
 export type OpenType = "feedback" | "share" | "getUserInfo" | "contact"
    | "getPhoneNumber" | "getRealtimePhoneNumber" | "launchApp" | "openSetting"
-   | "chooseAvatar" | "agreePrivacyAuthorization" | "liveActivity" | "";
+   | "chooseAvatar" | "agreePrivacyAuthorization" | "liveActivity"
+   // 支付宝小程序开放能力
+   | "getAuthorize" | "lifestyle" | "contactShare" | "addFriend" | "addColorSign"
+   | "addGroupApp" | "addToFavorites" | "chooseAddress" | "chooseInvoiceTitle"
+   | "login" | "subscribe" | "favorite" | "watchLater" | "openProfile" | "";
 
 export type Props = {
    hairline?: boolean;
@@ -55,4 +59,8 @@ export type Emits = {
    agreeprivacyauthorization: [event: UniEvent];
    getrealtimephonenumber: [event: UniEvent];
    createliveactivity: [event: UniEvent];
+   addgroupapp: [event: UniEvent];
+   chooseaddress: [event: UniEvent];
+   subscribe: [event: UniEvent];
+   login: [event: UniEvent];
 };

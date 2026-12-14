@@ -9,9 +9,7 @@
       <!-- #endif -->
       :show-scrollbar="true"
       @scroll="handleScroll"
-      <!-- #ifndef MP-ALIPAY -->
       @scrolltolower="handleScrollToLower"
-      <!-- #endif -->
    >
       <slot></slot>
    </list-view>
@@ -154,7 +152,6 @@ defineExpose({ register, unregister });
 .uvx-list {
    display: flex;
    flex: auto;
-   // width: 100%;
    box-sizing: border-box;
 }
 

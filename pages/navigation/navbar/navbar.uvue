@@ -5,7 +5,13 @@
          <uvx-navbar
             ref="uNavbar"
             title="滚动透明度"
+            <!-- #ifdef MP-ALIPAY -->
+            left-icon=""
+            :auto-back="false"
+            <!-- #endif -->
+            <!-- #ifndef MP-ALIPAY -->
             :auto-back="true"
+            <!-- #endif -->
             :placeholder="false"
             :scroll-transparent="true"
          ></uvx-navbar>

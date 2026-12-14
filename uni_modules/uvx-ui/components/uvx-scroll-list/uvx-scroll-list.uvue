@@ -297,4 +297,14 @@ defineExpose({ init });
    background-color: var(--uvx-primary);
    border-radius: 100px;
 }
+
+/* #ifdef MP-ALIPAY */
+// 滚动条默认隐藏，仅在滑动时展示。
+// iOS 下不支持自定义修改，在 Android 下允许通过 ::-webkit-scrollbar 自定义滚动条样式。
+::-webkit-scrollbar {
+   width: 0;
+   height: 0;
+   display: none;
+}
+/* #endif */
 </style>

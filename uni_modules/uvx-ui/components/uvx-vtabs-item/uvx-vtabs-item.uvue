@@ -2,6 +2,7 @@
    <!-- 垂直选项卡内容项 -->
    <view
       ref="itemElement"
+      :id="rootId"
       class="uvx-vtabs-item"
       :class="uClass"
       :style="itemStyle"
@@ -45,6 +46,8 @@ const vtabs = inject<Context | null>("uvx-vtabs-context", null);
 if (vtabs == null) throw new Error("uvx-vtabs-item 必须在 uvx-vtabs 内使用");
 // 内容项根节点
 const itemElement = ref<UniElement | null>(null);
+// 根节点唯一元素 id（支付宝端节点查询按 id 全局进行，多实例必须唯一；其余平台无害）
+const rootId = "uvx-vtabs-item-" + Date.now().toString() + "-" + Math.floor(Math.random() * 100000).toString();
 
 /**
  * 内容项根节点样式

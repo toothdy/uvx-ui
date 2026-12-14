@@ -174,7 +174,6 @@ const appendItems = (): void => {
    }
 };
 
-// #ifndef MP-WEIXIN
 /**
  * 处理列表容器触底
  * @param event 滚动触底事件
@@ -183,10 +182,8 @@ const appendItems = (): void => {
 const handleScrollToLower = (_event: UniScrollToLowerEvent): void => {
    appendItems();
 };
-// #endif
 
-// #ifdef MP-WEIXIN
-/** 处理微信页面触底 */
+// #ifdef MP
 onReachBottom((): void => {
    appendItems();
 });

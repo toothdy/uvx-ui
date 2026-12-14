@@ -1,0 +1,469 @@
+<template>
+   <view
+      class="uvx-circle-progress"
+      :class="uClass"
+      :style="rootStyle"
+   >
+      <!-- 画布 -->
+      <canvas
+         :id="canvasId"
+         class="uvx-circle-progress__canvas"
+         :style="canvasStyle"
+         <!-- #ifdef MP-ALIPAY -->
+         @ready="handleCanvasReady"
+         <!-- #endif -->
+      ></canvas>
+      <!-- 中心内容 -->
+      <view
+         class="uvx-circle-progress__content"
+         :style="contentStyle"
+      >
+         <slot>
+            <text
+               v-if="showText"
+               class="uvx-circle-progress__text"
+               :style="textStyle"
+               :max-lines="1"
+            >{{ percentageText }}</text>
+         </slot>
+      </view>
+   </view>
+</template>
+
+<script lang="uts" setup>
+/**
+ * uvx-circle-progress 圆形进度条
+ * @description 展示任务或操作的当前进度，Canvas 绘制环形轨道与进度弧，支持自定义颜色、尺寸和中心内容。
+ * @tutorial https://www.uvxui.cn/components/circle-progress.html
+ * @property {String} activeColor 激活弧颜色，空值时使用主题默认色
+ * @property {String} inactiveColor 背景轨道颜色，空值时使用主题默认色
+ * @property {String | Number} percentage 当前进度，范围为 0 至 100
+ * @property {Boolean} showText 是否在中心显示默认百分比文字
+ * @property {String | Number} size 圆环直径，单位 px
+ * @property {String | Number} borderWidth 圆环宽度，单位 px
+ * @property {String} uStyle 根节点自定义样式
+ * @property {String} uClass 根节点自定义类名
+ * @slot default 自定义圆环中心内容
+ * @example <uvx-circle-progress :percentage="50"></uvx-circle-progress>
+ */
+
+import { $uvx } from "../../index.uts";
+import type { Props, ProgressValue } from "./types/index.uts";
+
+defineOptions({
+   name: "uvx-circle-progress",
+   options: { virtualHost: true },
+   externalClasses: ["u-class"],
+});
+
+const props = withDefaults(defineProps<Props>(), {
+   activeColor: "",
+   inactiveColor: "",
+   percentage: 0,
+   showText: true,
+   size: 100,
+   borderWidth: 6,
+   uStyle: "",
+   uClass: "",
+});
+
+const instance = getCurrentInstance();
+const canvasId = "uvx-circle-progress-" + Date.now().toString() + "-" + Math.floor(Math.random() * 100000).toString();
+
+// 进度插值动画时长，对齐线型进度条的过渡时间
+const ANIMATE_DURATION = 500;
+
+// 当前显示的进度角度，动画插值期间逐步逼近目标值
+let displayDeg: number = 0;
+// 进度插值动画定时器
+let animateTimer: number = -1;
+// 动画起始角度
+let animateFromDeg: number = 0;
+// 动画起始时间戳
+let animateStartTime: number = 0;
+// 画布 2D 上下文缓存
+let context: CanvasRenderingContext2D | null = null;
+// #ifdef MP-ALIPAY
+// 画布是否已 ready，ready 前取上下文会失败
+let isCanvasReady = false;
+// 画布布局宽度
+let canvasLayoutWidth = 0;
+// 画布布局高度
+let canvasLayoutHeight = 0;
+// #endif
+
+/**
+ * 转换数值属性
+ * @param value 待转换值
+ * @param fallback 无效值回退结果
+ * @returns number
+ */
+const toNumber = (value: ProgressValue, fallback: number): number => {
+   const numberValue = Number(value);
+   return isNaN(numberValue) ? fallback : numberValue;
+};
+
+/**
+ * 规范化后的进度
+ * @returns number
+ */
+const percentageValue = computed((): number => {
+   return Math.max(0, Math.min(100, toNumber(props.percentage, 0)));
+});
+
+/**
+ * 规范化后的圆环直径
+ * @returns number
+ */
+const sizeValue = computed((): number => {
+   const value = toNumber(props.size, 100);
+   return value > 0 ? value : 100;
+});
+
+/**
+ * 规范化后的圆环宽度，不超过半径
+ * @returns number
+ */
+const borderWidthValue = computed((): number => {
+   const value = toNumber(props.borderWidth, 6);
+   if (value <= 0) return 6;
+   return Math.min(value, sizeValue.value / 2);
+});
+
+/**
+ * 百分比文字
+ * @returns string
+ */
+const percentageText = computed((): string => {
+   return `${percentageValue.value}%`;
+});
+
+/**
+ * 默认百分比文字字号，随直径缩放
+ * @returns number
+ */
+const textFontSize = computed((): number => {
+   return Math.max(10, Math.round(sizeValue.value / 7));
+});
+
+/**
+ * 进度对应的角度
+ * @returns number
+ */
+const degValue = computed((): number => {
+   return percentageValue.value * 3.6;
+});
+
+/**
+ * 解析激活弧颜色，空值回退主题默认色
+ * @returns string
+ */
+const resolveActiveColor = (): string => {
+   return $uvx.string.empty(props.activeColor) ? "#3c9cff" : props.activeColor;
+};
+
+/**
+ * 解析背景轨道颜色，空值回退主题默认色
+ * @returns string
+ */
+const resolveInactiveColor = (): string => {
+   return $uvx.string.empty(props.inactiveColor) ? "#ebedf0" : props.inactiveColor;
+};
+
+/**
+ * 绘制环形轨道与进度弧，画布经 scale 后坐标为逻辑像素
+ * @param deg 当前显示角度
+ * @returns null
+ */
+const drawRing = (deg: number): void => {
+   const currentContext = context;
+   if (currentContext == null) return;
+   // #ifdef MP-ALIPAY
+   // 支付宝端 offsetWidth 部分支持，改用选择器量出的布局尺寸
+   const logicalWidth = canvasLayoutWidth;
+   const logicalHeight = canvasLayoutHeight;
+   // #endif
+   // #ifndef MP-ALIPAY
+   const logicalWidth = currentContext.canvas.offsetWidth;
+   const logicalHeight = currentContext.canvas.offsetHeight;
+   // #endif
+   if (logicalWidth <= 0) return;
+   const center = Math.min(logicalWidth, logicalHeight) / 2;
+   const radius = center - borderWidthValue.value / 2;
+   if (radius <= 0) return;
+   currentContext.clearRect(0, 0, logicalWidth, logicalHeight);
+   // 背景轨道整圆
+   currentContext.lineWidth = borderWidthValue.value;
+   currentContext.strokeStyle = resolveInactiveColor();
+   currentContext.beginPath();
+   currentContext.arc(center, center, radius, 0, Math.PI * 2, false);
+   currentContext.stroke();
+   // 进度弧，从 12 点方向顺时针，端点圆头
+   if (deg > 0) {
+      currentContext.strokeStyle = resolveActiveColor();
+      currentContext.lineCap = "round";
+      currentContext.beginPath();
+      const start = -Math.PI / 2;
+      currentContext.arc(center, center, radius, start, start + (deg * Math.PI) / 180, false);
+      currentContext.stroke();
+   }
+};
+
+/**
+ * 初始化画布物理尺寸，并按高清屏缩放坐标
+ * @param currentContext 画布上下文
+ * @returns boolean 尺寸是否有效
+ */
+const setupCanvas = (currentContext: CanvasRenderingContext2D): boolean => {
+   const dpr = uni.getWindowInfo().pixelRatio;
+   const canvas = currentContext.canvas;
+   // #ifdef MP-ALIPAY
+   canvas.width = canvasLayoutWidth * dpr;
+   canvas.height = canvasLayoutHeight * dpr;
+   // #endif
+   // #ifndef MP-ALIPAY
+   canvas.width = canvas.offsetWidth * dpr;
+   canvas.height = canvas.offsetHeight * dpr;
+   // #endif
+   // 画布尺寸赋值会重置变换矩阵，scale 需重新调用
+   currentContext.scale(dpr, dpr);
+   return canvas.width > 0;
+};
+
+/**
+ * 获取画布上下文并绘制当前帧
+ * @returns null
+ */
+const prepareAndDraw = (): void => {
+   // #ifdef MP-ALIPAY
+   // 支付宝端画布 ready 前取上下文必失败，等 ready 回调再进来
+   if (!isCanvasReady) return;
+   // #endif
+   const component = instance == null ? null : instance.proxy;
+   if (component == null) return;
+   uni.createCanvasContextAsync({
+      id: canvasId,
+      // #ifndef MP-ALIPAY
+      component,
+      // #endif
+      success: (canvasContext: CanvasContext): void => {
+         const currentContext = canvasContext.getContext("2d");
+         if (currentContext == null) return;
+         context = currentContext;
+         if (!setupCanvas(currentContext)) return;
+         // 首次绘制直接对齐目标进度，动画仅在进度变化时触发
+         displayDeg = degValue.value;
+         drawRing(displayDeg);
+      },
+      fail: (_error: UniError): void => {
+         // #ifdef MP-ALIPAY
+         console.log("[circle-progress] 支付宝: createCanvasContextAsync 失败: " + _error.errMsg);
+         // #endif
+      },
+   });
+};
+
+/**
+ * 取消进行中的插值动画
+ * @returns null
+ */
+const cancelAnimate = (): void => {
+   if (animateTimer != -1) {
+      clearInterval(animateTimer);
+      animateTimer = -1;
+   }
+};
+
+/**
+ * 启动进度插值动画，逐步逼近目标角度
+ * @returns null
+ */
+const animateTo = (): void => {
+   const currentContext = context;
+   if (currentContext == null) return;
+   cancelAnimate();
+   // 目标与显示值一致时无需动画
+   if (Math.abs(degValue.value - displayDeg) < 0.1) {
+      displayDeg = degValue.value;
+      drawRing(displayDeg);
+      return;
+   }
+   animateFromDeg = displayDeg;
+   animateStartTime = Date.now();
+   animateTimer = setInterval((): void => {
+      const progress = Math.min(1, (Date.now() - animateStartTime) / ANIMATE_DURATION);
+      // easeOutCubic 缓动
+      const eased = 1 - Math.pow(1 - progress, 3);
+      displayDeg = animateFromDeg + (degValue.value - animateFromDeg) * eased;
+      drawRing(displayDeg);
+      if (progress >= 1) {
+         cancelAnimate();
+      }
+   }, 16);
+};
+
+/**
+ * 尺寸相关属性变化后重设画布并重绘
+ * @returns null
+ */
+const redraw = (): void => {
+   const currentContext = context;
+   if (currentContext == null) {
+      prepareAndDraw();
+      return;
+   }
+   if (!setupCanvas(currentContext)) return;
+   drawRing(displayDeg);
+};
+
+// #ifdef MP-ALIPAY
+/**
+ * 量出画布布局尺寸后绘制
+ * 支付宝端 canvas 的 offsetWidth/offsetHeight 为部分支持，改用选择器测量
+ * @returns null
+ */
+const measureAndDraw = (): void => {
+   const component = instance == null ? null : instance.proxy;
+   if (component == null) return;
+   uni.createSelectorQuery()
+      .in(component)
+      .select(`#${canvasId}`)
+      .boundingClientRect()
+      .exec((result: Array<any>): void => {
+         const rect = result.length > 0 ? (result[0] as NodeInfo) : null;
+         const rectWidth: number | null = rect == null ? null : rect.width;
+         const rectHeight: number | null = rect == null ? null : rect.height;
+         canvasLayoutWidth = rectWidth == null ? 0 : rectWidth;
+         canvasLayoutHeight = rectHeight == null ? 0 : rectHeight;
+         prepareAndDraw();
+      });
+};
+
+/**
+ * 画布就绪（支付宝端首次获取上下文必须在此回调中进行）
+ * @returns null
+ */
+const handleCanvasReady = (): void => {
+   isCanvasReady = true;
+   measureAndDraw();
+};
+// #endif
+
+/**
+ * 根节点样式
+ * @returns UTSJSONObject
+ */
+const rootStyle = computed((): UTSJSONObject => {
+   const size = `${sizeValue.value}px`;
+   const style: UTSJSONObject = {
+      width: size,
+      height: size,
+   };
+   if (!$uvx.string.empty(props.uStyle)) {
+      return $uvx.object.deepMerge(style, $uvx.style.parse(props.uStyle));
+   }
+   return style;
+});
+
+/**
+ * 画布样式
+ * @returns UTSJSONObject
+ */
+const canvasStyle = computed((): UTSJSONObject => {
+   const size = `${sizeValue.value}px`;
+   const style: UTSJSONObject = {
+      width: size,
+      height: size,
+   };
+   return style;
+});
+
+/**
+ * 中心内容样式，四周留出环宽
+ * @returns UTSJSONObject
+ */
+const contentStyle = computed((): UTSJSONObject => {
+   const inset = `${borderWidthValue.value}px`;
+   const style: UTSJSONObject = {
+      top: inset,
+      left: inset,
+      right: inset,
+      bottom: inset,
+   };
+   return style;
+});
+
+/**
+ * 默认百分比文字样式
+ * @returns UTSJSONObject
+ */
+const textStyle = computed((): UTSJSONObject => {
+   const style: UTSJSONObject = {
+      fontSize: `${textFontSize.value}px`,
+   };
+   return style;
+});
+
+// 组件内不触发页面级 onReady 生命周期，沿用 mounted 时机（qrcode 同款）
+onMounted((): void => {
+   // #ifdef MP-ALIPAY
+   // 等一轮布局后再测量；ready 未触发前 measureAndDraw 会被闸门挡住
+   nextTick((): void => {
+      measureAndDraw();
+   });
+   // #endif
+   // #ifndef MP-ALIPAY
+   prepareAndDraw();
+   // #endif
+});
+
+onUnmounted((): void => {
+   cancelAnimate();
+});
+
+watch(
+   (): number => percentageValue.value,
+   (): void => {
+      if (context == null) {
+         prepareAndDraw();
+         return;
+      }
+      animateTo();
+   },
+);
+watch(
+   (): number => sizeValue.value,
+   (): void => {
+      redraw();
+   },
+);
+watch(
+   (): number => borderWidthValue.value,
+   (): void => {
+      redraw();
+   },
+);
+</script>
+
+<style lang="scss">
+// 圆形进度条根节点
+.uvx-circle-progress {
+   position: relative;
+}
+
+// 中心内容
+.uvx-circle-progress__content {
+   position: absolute;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   overflow: hidden;
+}
+
+// 默认百分比文字
+.uvx-circle-progress__text {
+   color: var(--uvx-text-content);
+   line-height: 1.2em;
+}
+</style>

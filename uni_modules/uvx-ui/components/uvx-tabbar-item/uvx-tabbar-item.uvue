@@ -4,7 +4,7 @@
       :class="[uClass]"
       :style="itemStyle"
       :hover-class="raised ? 'none' : 'uvx-tabbar-item--hover'"
-      :hover-stay-time="120"
+      :hover-stay-time="100"
       @click="handleClick"
    >
       <!-- 图标和徽标 -->
@@ -43,11 +43,7 @@
       <slot name="text">
          <text
             class="uvx-tabbar-item__text"
-            :class="
-               isActive
-                  ? 'uvx-tabbar-item__text--active'
-                  : 'uvx-tabbar-item__text--inactive'
-            "
+            :class="isActive ? 'uvx-tabbar-item__text--active' : 'uvx-tabbar-item__text--inactive'"
             :style="textStyle"
          >{{ text }}</text>
       </slot>
@@ -57,7 +53,8 @@
 <script lang="uts" setup>
 /**
  * uvx-tabbar-item 底部导航项
- * @description 搭配 uvx-tabbar 使用，支持图标、插槽和徽标。
+ * @description 搭配 uvx-tabbar 使用，支持图标、插槽和徽标
+ * @tutorial https://www.uvxui.cn/components/tabbar.html
  * @property {String | Number} name 导航项名称，未设置时使用索引
  * @property {String} icon uvx-icon 图标名称或图片地址
  * @property {String | Number} iconSize 当前项图标尺寸，空值时继承父级配置

@@ -19,7 +19,7 @@
             v-else
             :mode="loadingMode"
             :size="iconSize"
-            :color="loadingColorValue"
+            :color="loadingColor"
          ></uvx-loading-icon>
 
          <!-- 默认提示文字，可由插槽替换 -->
@@ -71,14 +71,6 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 /**
- * 加载图标语义颜色
- * @returns string
- */
-const loadingColorValue = computed((): string => {
-   return $uvx.string.empty(props.loadingColor) ? "placeholder" : props.loadingColor;
-});
-
-/**
  * 加载页根样式
  * @returns UTSJSONObject
  */
@@ -91,6 +83,9 @@ const pageStyle = computed((): UTSJSONObject => {
       "left": "0",
       "z-index": 999,
    };
+   // #ifdef MP-ALIPAY
+   if ($uvx.string.empty(props.bgColor)) style.set("background-color", "var(--uvx-page)");
+   // #endif
    if (!$uvx.string.empty(props.bgColor)) style.set("background-color", props.bgColor);
    if ($uvx.string.empty(props.uStyle)) return style;
    return $uvx.object.deepMerge(style, $uvx.style.parse(props.uStyle));

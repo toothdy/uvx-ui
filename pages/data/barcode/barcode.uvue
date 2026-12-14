@@ -1,5 +1,5 @@
 <template>
-   <uvx-page>
+   <uvx-page ref="uPage">
       <view class="uvx-page-demo barcode-demo">
          <!-- 基础使用 -->
          <view class="uvx-demo-block">
@@ -124,6 +124,8 @@ const customOptions = ref({
 const hiddenTextOptions = ref({
    showText: false,
 });
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
 // 手动条形码实例
 const barcodeRef = ref<UvxBarcodeComponentPublicInstance | null>(null);
 // 实例方法示例内容
@@ -174,7 +176,10 @@ const handleComplete = (): void => {
  * @returns null
  */
 const handleSaveSuccess = (_tempFilePath: string): void => {
-   uni.showToast({ title: "保存成功", icon: "success" });
+   // #ifndef MP-ALIPAY
+   // 支付宝客户端存相册成功自带提示，不重复弹
+   uPage.value?.toast({ type: "success", message: "保存成功" });
+   // #endif
 };
 
 /**
@@ -184,7 +189,7 @@ const handleSaveSuccess = (_tempFilePath: string): void => {
  */
 const handleError = (message: string): void => {
    console.error(message);
-   uni.showToast({ title: message, icon: "none" });
+   uPage.value?.toast({ type: "error", message: "保存失败" });
 };
 
 onMounted((): void => {

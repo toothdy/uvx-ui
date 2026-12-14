@@ -1,5 +1,5 @@
 <template>
-   <uvx-page>
+   <uvx-page ref="uPage">
       <view class="action-sheet-demo">
          <!-- ActionSheet 演示列表 -->
          <uvx-cell-group>
@@ -133,6 +133,8 @@ const ITEMS: DemoItem[] = [
       iconUrl: "https://cdn.uviewui.com/uview/demo/actionSheet/open.png",
    },
 ];
+// 页面容器实例
+const uPage = ref<UvxPageComponentPublicInstance | null>(null);
 // 六个 ActionSheet 实例
 const uSheet1 = ref<UvxActionSheetComponentPublicInstance | null>(null);
 const uSheet2 = ref<UvxActionSheetComponentPublicInstance | null>(null);
@@ -149,7 +151,7 @@ const uSheet6 = ref<UvxActionSheetComponentPublicInstance | null>(null);
 const openSheet = (index: number): void => {
    // #ifndef MP-WEIXIN
    if (index == 5) {
-      uni.showToast({ title: "请在微信内预览", icon: "none" });
+      uPage.value?.toast({ type: "warning", message: "请在微信内预览" });
       return;
    }
    // #endif
@@ -167,7 +169,7 @@ const openSheet = (index: number): void => {
  * @returns null
  */
 const handleSelect = (item: Item): void => {
-   uni.showToast({ title: `选择了${item.name}`, icon: "none" });
+   uPage.value?.toast({ message: `选择了${item.name}` });
 };
 
 /**
@@ -185,7 +187,7 @@ const handleClose = (): void => {
  */
 const handleUserInfo = (event: UniEvent): void => {
    console.log(event);
-   uni.showToast({ title: "已获取用户信息", icon: "none" });
+   uPage.value?.toast({ type: "success", message: "已获取用户信息" });
 };
 </script>
 

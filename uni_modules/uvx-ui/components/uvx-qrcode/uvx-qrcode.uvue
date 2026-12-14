@@ -4,6 +4,9 @@
       :id="rootId"
       :class="[uClass, { 'uvx-qrcode--hidden': hide }]"
       :style="rootStyle"
+      <!-- #ifdef MP-ALIPAY -->
+      @click="handleClick"
+      <!-- #endif -->
    >
       <!-- 画布 -->
        <canvas
@@ -11,7 +14,9 @@
          :id="canvasId"
          class="uvx-qrcode__canvas"
          :style="canvasStyle"
+         <!-- #ifndef MP-ALIPAY -->
          @click="handleClick"
+         <!-- #endif -->
          <!-- #ifdef MP-ALIPAY -->
          @ready="handleCanvasReady"
          <!-- #endif -->
@@ -169,13 +174,13 @@ const drawCanvas = (): void => {
    const currentMatrix = matrix.value;
    if (currentMatrix == null) {
       isMaking.value = false;
-      emit("error", "matrix is unavailable");
+      emit("error", "二维码矩阵不可用");
       return;
    }
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       isMaking.value = false;
-      emit("error", "component is unavailable");
+      emit("error", "组件实例不可用");
       return;
    }
    uni.createCanvasContextAsync({
@@ -188,7 +193,7 @@ const drawCanvas = (): void => {
          const currentContext = canvasContext.getContext("2d");
          if (currentContext == null) {
             isMaking.value = false;
-            emit("error", "canvas context is unavailable");
+            emit("error", "画布上下文不可用");
             return;
          }
          context = currentContext;
@@ -221,7 +226,7 @@ const drawCanvas = (): void => {
          }
          if (cellPixels <= 0) {
             isMaking.value = false;
-            emit("error", "canvas size is invalid");
+            emit("error", "画布尺寸无效");
             return;
          }
          const moduleStyle = props.options.style;
@@ -258,7 +263,6 @@ const drawCanvas = (): void => {
          currentContext.fill();
          const src = props.options.foregroundImageSrc;
          if (src != null && src != "") {
-            // 默认占内容区四分之一并居中，所有逻辑像素乘 dpr 转为物理像素
             const contentPixels = canvasPixels - marginPixels * 2;
             const logoWidth = props.options.foregroundImageWidth == null ? contentPixels / 4 : props.options.foregroundImageWidth * dpr;
             const logoHeight = props.options.foregroundImageHeight == null ? contentPixels / 4 : props.options.foregroundImageHeight * dpr;
@@ -335,7 +339,7 @@ const measureAndDraw = (): void => {
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       isMaking.value = false;
-      emit("error", "component is unavailable");
+      emit("error", "组件实例不可用");
       return;
    }
    uni.createSelectorQuery()
@@ -375,21 +379,21 @@ const make = (): void => {
    const value = getValue();
    if (value == "") {
       isMaking.value = false;
-      emit("error", "value must be set");
+      emit("error", "二维码内容未设置");
       return;
    }
    const foreground = getColor(props.options.foregroundColor, "#000000");
    const background = getColor(props.options.backgroundColor, "#ffffff");
    if (foreground == background) {
       isMaking.value = false;
-      emit("error", "foregroundColor and backgroundColor cannot be the same");
+      emit("error", "前景色与背景色不能相同");
       return;
    }
    try {
       matrix.value = createMatrix(value, props.options);
    } catch (_error) {
       isMaking.value = false;
-      emit("error", "value is too long for the selected QR version");
+      emit("error", "内容过长，超出二维码版本容量");
       return;
    }
    // Canvas 节点需要在下一轮布局后获取上下文。
@@ -446,35 +450,63 @@ const handleExportSuccess = (path: string, shouldSave: boolean): void => {
  */
 const exportImage = (shouldSave: boolean): void => {
    if (matrix.value == null) {
-      emit("error", "make() has not completed");
+      emit("error", "二维码尚未生成");
       return;
    }
+
    // #ifdef WEB
    if (context == null) {
-      emit("error", "canvas context is unavailable");
+      emit("error", "画布上下文不可用");
       return;
    }
    const dataUrl = context!.canvas.toDataURL(props.fileType == "jpg" ? "image/jpeg" : "image/png");
    if (dataUrl == "") {
-      emit("error", "canvas export returned an empty path");
+      emit("error", "导出结果为空");
       return;
    }
    handleExportSuccess(dataUrl, shouldSave);
    return;
    // #endif
-   // #ifdef MP-WEIXIN || MP-ALIPAY
+
+   // #ifdef MP
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
-      emit("error", "component is unavailable");
+      emit("error", "组件实例不可用");
       return;
    }
+   // #ifdef MP-WEIXIN
+   uni.createSelectorQuery().in(component).select("#" + canvasId).node((ret: any): void => {
+      const canvasNode: any = ret == null ? null : (ret as NodeInfo).node;
+      if (canvasNode == null) {
+         emit("error", "画布节点不可用");
+         return;
+      }
+      uni.canvasToTempFilePath({
+         canvasId,
+         canvas: canvasNode,
+         fileType: props.fileType,
+         success: (result): void => {
+            if (result.tempFilePath == "") {
+               emit("error", "导出结果为空");
+               return;
+            }
+            handleExportSuccess(result.tempFilePath, shouldSave);
+         },
+         fail: (result): void => {
+            emit("error", result.errMsg);
+         },
+      }, component);
+   }).exec();
+   return;
+   // #endif
+
+   // #ifdef MP-ALIPAY
    uni.canvasToTempFilePath({
-      canvasId,
       canvas: context!.canvas,
       fileType: props.fileType,
       success: (result): void => {
          if (result.tempFilePath == "") {
-            emit("error", "canvas export returned an empty path");
+            emit("error", "导出结果为空");
             return;
          }
          handleExportSuccess(result.tempFilePath, shouldSave);
@@ -485,10 +517,12 @@ const exportImage = (shouldSave: boolean): void => {
    }, component);
    return;
    // #endif
-   // #if APP-ANDROID || APP-IOS || APP-HARMONY
+   // #endif
+
+   // #if APP
    const element = uni.getElementById(rootId);
    if (element == null) {
-      emit("error", "root element is unavailable");
+      emit("error", "根元素不可用");
       return;
    }
    element!.takeSnapshot({

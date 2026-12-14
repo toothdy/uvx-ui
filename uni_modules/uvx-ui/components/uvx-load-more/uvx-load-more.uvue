@@ -30,7 +30,7 @@
          <text
             :class="[isDotState ? 'uvx-load-more__dot' : 'uvx-load-more__text']"
             :style="textStyle"
-            @tap="handleLoadMore"
+            @click="handleLoadMore"
          >{{ currentText }}</text>
       </view>
 
@@ -156,7 +156,7 @@ const currentText = computed((): string => {
       return $uvx.string.empty(props.loadmoreText) ? t("加载更多") : props.loadmoreText;
    }
    if (props.status == "loading") {
-      return $uvx.string.empty(props.loadingText) ? t("正在加载...") : props.loadingText;
+      return $uvx.string.empty(props.loadingText) ? t("正在加载") : props.loadingText;
    }
    if (props.isDot) return "●";
    return $uvx.string.empty(props.nomoreText) ? t("没有更多了") : props.nomoreText;
@@ -175,8 +175,6 @@ const handleLoadMore = (): void => {
 // 加载更多主体
 .uvx-load-more {
    display: flex;
-   // 纵向靠交叉轴 stretch、横向靠伸长占满，不写 width: 100%（会挤出横向容器里的兄弟节点）
-   // 基准取内容尺寸，父高 auto 时不会被均分压裁（不能用 flex: 1）
    flex: 1 1 auto;
    flex-direction: row;
    align-items: center;

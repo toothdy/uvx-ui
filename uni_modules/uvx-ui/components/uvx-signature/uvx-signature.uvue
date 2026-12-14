@@ -36,6 +36,7 @@
       <view :id="surfaceId" ref="surfaceRef" class="uvx-signature__surface">
          <canvas
             :id="canvasId"
+            :disable-scroll="true"
             class="uvx-signature__canvas"
             :style="canvasStyle"
             @ready="handleCanvasReady"
@@ -592,8 +593,15 @@ const refreshCanvasRect = async (): Promise<boolean> => {
 const normalizePoint = (clientX: number, clientY: number): SignaturePoint | null => {
    const rect = canvasRect;
    if (rect == null || canvasWidth <= 0 || canvasHeight <= 0) return null;
+   // #ifdef MP-ALIPAY
+   // 支付宝 canvas 触点 x/y 为画布本地坐标，直接使用（减容器偏移会整体偏左上）
+   const x = Math.max(0, Math.min(canvasWidth, clientX));
+   const y = Math.max(0, Math.min(canvasHeight, clientY));
+   // #endif
+   // #ifndef MP-ALIPAY
    const x = Math.max(0, Math.min(canvasWidth, clientX - rect.left));
    const y = Math.max(0, Math.min(canvasHeight, clientY - rect.top));
+   // #endif
    return { x: x / canvasWidth, y: y / canvasHeight };
 };
 
@@ -684,6 +692,22 @@ const getTouch = (event: UniTouchEvent, touchId: number): UniTouch | null => {
    return null;
 };
 
+// #ifdef MP-ALIPAY
+/**
+ * 读取触点坐标。支付宝 canvas 原生事件触点只有 x/y（视口坐标），没有 clientX/clientY
+ * @param touch 触点
+ * @returns number[] 长度 2：x, y，缺失时回退 clientX/clientY
+ */
+const readTouchPos = (touch: UniTouch): number[] => {
+   const obj = JSON.parseObject(JSON.stringify(touch));
+   const xValue = obj == null ? null : obj["x"];
+   const yValue = obj == null ? null : obj["y"];
+   const x = xValue == null ? touch.clientX : xValue as number;
+   const y = yValue == null ? touch.clientY : yValue as number;
+   return [x, y];
+};
+// #endif
+
 /**
  * 处理触摸开始
  * @param event 触摸事件
@@ -702,7 +726,13 @@ const handleTouchStart = async (event: UniTouchEvent): Promise<void> => {
       if (activeTouchId == touch.identifier) activeTouchId = -1;
       return;
    }
+   // #ifdef MP-ALIPAY
+   const touchPos = readTouchPos(touch);
+   beginStroke(touchPos[0], touchPos[1], "touch");
+   // #endif
+   // #ifndef MP-ALIPAY
    beginStroke(touch.clientX, touch.clientY, "touch");
+   // #endif
 };
 
 /**
@@ -714,7 +744,13 @@ const handleTouchMove = (event: UniTouchEvent): void => {
    const touch = getTouch(event, activeTouchId);
    if (touch == null) return;
    lastTouchTime = Date.now();
+   // #ifdef MP-ALIPAY
+   const touchPos = readTouchPos(touch);
+   appendStroke(touchPos[0], touchPos[1], "touch");
+   // #endif
+   // #ifndef MP-ALIPAY
    appendStroke(touch.clientX, touch.clientY, "touch");
+   // #endif
 };
 
 /**
@@ -732,7 +768,13 @@ const handleTouchEnd = (event: UniTouchEvent): void => {
    }
    if (touch == null) return;
    inputToken = inputToken + 1;
+   // #ifdef MP-ALIPAY
+   const touchPos = readTouchPos(touch);
+   appendStroke(touchPos[0], touchPos[1], "touch");
+   // #endif
+   // #ifndef MP-ALIPAY
    appendStroke(touch.clientX, touch.clientY, "touch");
+   // #endif
    lastTouchTime = Date.now();
    if (activeStroke == null) {
       activeTouchId = -1;
@@ -973,6 +1015,7 @@ const exportImage = (shouldSave: boolean): void => {
       return;
    }
    isExporting.value = true;
+   
    // #ifdef WEB
    const currentContext = context;
    if (currentContext == null) {
@@ -989,7 +1032,8 @@ const exportImage = (shouldSave: boolean): void => {
    handleExportSuccess(dataUrl, shouldSave);
    return;
    // #endif
-   // #ifdef MP-WEIXIN || MP-ALIPAY
+
+   // #ifdef MP
    const component = instance == null ? null : instance.proxy;
    if (component == null) {
       isExporting.value = false;
@@ -1002,8 +1046,34 @@ const exportImage = (shouldSave: boolean): void => {
       emit("error", "画布上下文不可用");
       return;
    }
+
+   // #ifdef MP-WEIXIN
+   uni.createSelectorQuery().in(component).select("#" + canvasId).node((ret: any): void => {
+      const canvasNode: any = ret == null ? null : (ret as NodeInfo).node;
+      if (canvasNode == null) {
+         isExporting.value = false;
+         emit("error", "画布节点不可用");
+         return;
+      }
+      uni.canvasToTempFilePath({
+         canvasId,
+         canvas: canvasNode,
+         fileType: "png",
+         success: (result): void => {
+            isExporting.value = false;
+            handleExportSuccess(result.tempFilePath, shouldSave);
+         },
+         fail: (error): void => {
+            isExporting.value = false;
+            emit("error", error.errMsg);
+         },
+      }, component);
+   }).exec();
+   return;
+   // #endif
+
+   // #ifdef MP-ALIPAY
    uni.canvasToTempFilePath({
-      canvasId,
       canvas: currentContext.canvas,
       fileType: "png",
       success: (result): void => {
@@ -1017,7 +1087,9 @@ const exportImage = (shouldSave: boolean): void => {
    }, component);
    return;
    // #endif
-   // #if APP-ANDROID || APP-IOS || APP-HARMONY
+   // #endif
+
+   // #if APP
    const element = uni.getElementById(surfaceId);
    if (element == null) {
       isExporting.value = false;

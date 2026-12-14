@@ -5,3 +5,8 @@
 /* #ifdef WEB */
 @import './core/scss/h5.scss';
 /* #endif */
+
+/* #ifdef MP */
+@import './core/scss/mp.scss';
+/* #endif */
+

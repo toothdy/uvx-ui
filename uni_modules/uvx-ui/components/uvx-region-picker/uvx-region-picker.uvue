@@ -63,10 +63,12 @@
                class="uvx-region-picker__list"
                direction="vertical"
                :show-scrollbar="false"
+               :scroll-into-view="listScrollIntoView"
             >
                <view
                   v-for="(item, index) in currentOptions"
                   :key="index"
+                  :id="'uvx-region-option-' + index"
                   class="uvx-region-picker__option"
                   :class="getOptionClass(item)"
                   :hover-class="item.disabled == true ? 'none' : 'uvx-region-picker__option--hover'"
@@ -149,6 +151,8 @@ const uPopup = ref<UvxPopupComponentPublicInstance | null>(null);
 const selectedOptions = ref<RegionNode[]>([]);
 // 当前展示的地区层级
 const activeLevel = ref(0);
+// 列表滚动定位目标
+const listScrollIntoView = ref("");
 
 /**
  * 弹层标题
@@ -242,6 +246,37 @@ const isSelected = (item: RegionNode): boolean => {
 };
 
 /**
+ * 当前层已选中项的索引，未选中返回 0
+ * @returns number
+ */
+const getSelectedIndex = (): number => {
+   if (activeLevel.value >= selectedOptions.value.length) return 0;
+   const SELECTED = selectedOptions.value[activeLevel.value];
+   const OPTIONS = currentOptions.value;
+   for (let i = 0; i < OPTIONS.length; i++) {
+      if (OPTIONS[i].value == SELECTED.value && typeof OPTIONS[i].value == typeof SELECTED.value) return i;
+   }
+   return 0;
+};
+
+/**
+ * 滚动列表定位到当前层已选中项，未选中则回到第一项
+ * @returns null
+ */
+const scrollListToPosition = (): void => {
+   // 先清空再设置，保证目标值未变时也能触发滚动
+   listScrollIntoView.value = "";
+   nextTick((): void => {
+      listScrollIntoView.value = `uvx-region-option-${getSelectedIndex()}`;
+   });
+};
+
+// 切换层级时列表内容更换，定位到当前层已选中项或第一项
+watch(activeLevel, (): void => {
+   scrollListToPosition();
+});
+
+/**
  * 获取地区项容器类名
  * @param item 地区节点
  * @returns string
@@ -318,7 +353,12 @@ const handleCancel = (): void => {
  * @returns null
  */
 const handlePopupChange = (event: PopupChangeEvent): void => {
-   if (!event.show) emit("close");
+   if (!event.show) {
+      emit("close");
+      return;
+   }
+   // 弹层显示后定位到当前层已选中项，未选中则回到第一项
+   scrollListToPosition();
 };
 
 /**
